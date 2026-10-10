@@ -54,9 +54,13 @@ def test_reply_page_names_its_discussion(client):
         "connect_to": root, "edge_type": "refute"})
     assert r.status_code == 200, r.text
     reply = r.json()["id"]
-    html = client.get(f"/n/{reply}").text
+    html = client.get(f"/n/{reply}", headers={"Accept-Language": "ru"}).text
     assert "Скрытый отказ так не поймать" in html
     assert "в обсуждении «Третий вариант»" in html
+    # превью на языке того, кто открыл ссылку; текст людей не переводится
+    en = client.get(f"/n/{reply}", headers={"Accept-Language": "en-GB,en;q=0.9"})
+    assert '<html lang="en">' in en.text and "Accept-Language" in en.headers["vary"]
+    assert "in the discussion «Третий вариант»" in en.text
 
 
 @needs_db
@@ -67,8 +71,10 @@ def test_retracted_reply_is_marked_in_preview(client):
         "connect_to": root, "edge_type": "refute"}).json()["id"]
     r = client.post(f"/api/nodes/{reply}/retract", json={"note": "передумал"})
     assert r.status_code == 200, r.text
-    html = client.get(f"/n/{reply}").text
+    html = client.get(f"/n/{reply}", headers={"Accept-Language": "ru"}).text
     assert "Довод отозван автором." in html
+    html = client.get(f"/n/{reply}", headers={"Accept-Language": "uk"}).text
+    assert "Довід відкликано автором." in html
 
 
 @needs_db

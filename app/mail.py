@@ -1,8 +1,8 @@
 """Transactional mail (Resend).
 
-Only two kinds of letter exist here, and both are the difference between an
-account being recoverable or lost: confirm your address, and reset your
-password. Nothing marketing-shaped belongs in this module.
+Every letter here is the difference between an account being recoverable or
+lost: confirm your address, reset your password, a changed address. Nothing
+marketing-shaped belongs in this module.
 
 Failure policy is fail-open, on purpose. A registration that 500s because the
 mail provider is down loses a person forever; a registration that succeeds with
@@ -19,11 +19,15 @@ Blocking urllib on purpose, matching app/poi.py: callers are async and wrap the
 call in asyncio.to_thread, so the single worker does not stall.
 """
 
+import html
 import json
 import logging
 import os
+import re
 import urllib.error
 import urllib.request
+
+from . import i18n
 
 log = logging.getLogger("noosphere.mail")
 
@@ -109,108 +113,112 @@ def send(to: str, subject: str, text: str, html: str | None = None,
 
 # ---- letters -------------------------------------------------------------
 #
-# Kept as functions rather than templates in files: there are two of them, both
-# are short, and a link that has to survive a template engine is a link that
-# can break silently.
+# Kept as functions rather than templates in files: a link that has to survive
+# a template engine is a link that can break silently.
+#
+# Letters go out in the language of the request that caused them (docs/I18N.md):
+# every sentence is a catalog key via i18n.tr(lang, "…"), so a new language is a
+# new locales/<code>.json, not a code change. Plain text and HTML are built from
+# the same translated paragraphs — one wording, two renderings. The letter to
+# the operator (send_balance_request) stays in the source language.
+
+_TAG = re.compile(r"<[^>]+>")
+_BUTTON = ('<p><a href="{href}" style="display:inline-block;padding:12px 20px;'
+           'background:#1a1a1a;color:#fff;text-decoration:none;border-radius:6px">'
+           '{label}</a></p>')
 
 
-def _wrap(title: str, body_html: str) -> str:
+def _fill(text: str, *args) -> str:
+    for i, a in enumerate(args):
+        text = text.replace("{%d}" % i, str(a))
+    return text
+
+
+def _wrap(lang: str, title: str, body_html: str) -> str:
     """Minimal, table-free HTML. Mail clients mangle modern CSS, so this stays
     deliberately plain — the letter must be legible even when styling is
     stripped entirely."""
+    foot = i18n.tr(lang, "Если вы этого не запрашивали — просто не отвечайте на "
+                         "письмо, ничего не произойдёт.")
     return f"""<!doctype html>
-<html><body style="margin:0;padding:24px;background:#f6f6f4;
+<html lang="{html.escape(lang)}"><body style="margin:0;padding:24px;background:#f6f6f4;
   font:16px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
   color:#1a1a1a">
   <div style="max-width:520px;margin:0 auto;background:#fff;padding:28px;
     border-radius:10px">
     <h1 style="margin:0 0 16px;font-size:20px">{title}</h1>
     {body_html}
-    <p style="margin-top:28px;color:#777;font-size:13px">
-      Если вы этого не запрашивали — просто не отвечайте на письмо,
-      ничего не произойдёт.
-    </p>
+    <p style="margin-top:28px;color:#777;font-size:13px">{foot}</p>
   </div>
 </body></html>"""
 
 
-def send_verification(to: str, link: str) -> bool:
-    text = (
-        "Подтвердите адрес, чтобы публиковать в Noosphere.\n\n"
-        f"{link}\n\n"
-        "Ссылка действует 48 часов. Читать можно и без подтверждения.\n"
-        "Если вы не регистрировались — просто не отвечайте на письмо."
-    )
-    html = _wrap("Подтвердите адрес", f"""
-    <p>Читать Noosphere можно сразу. Чтобы <b>публиковать и голосовать</b>,
-       подтвердите, что адрес ваш.</p>
-    <p><a href="{link}" style="display:inline-block;padding:12px 20px;
-       background:#1a1a1a;color:#fff;text-decoration:none;border-radius:6px">
-       Подтвердить адрес</a></p>
-    <p style="color:#777;font-size:14px">Ссылка действует 48 часов.
-       Если кнопка не работает, откройте:<br>
-       <span style="word-break:break-all">{link}</span></p>""")
-    return send(to, "Подтвердите адрес — Noosphere", text, html)
+def _letter(to: str, lang: str, subject: str, title: str, paras: list[str],
+            link: str | None, button: str | None, notes: list[str]) -> bool:
+    """paras — до ссылки, notes — после (мелким шрифтом). Тексты уже
+    переведены; разметка внутри — только <b>."""
+    plain = [_TAG.sub("", p) for p in paras]
+    body = "".join(f"<p>{p}</p>" for p in paras)
+    if link:
+        plain.append(link)
+        body += _BUTTON.format(href=link, label=button or link)
+    plain += [_TAG.sub("", n) for n in notes]
+    small = "<br>".join(notes)
+    if link:
+        small += ('<br>' if small else '') + \
+            f'<span style="word-break:break-all">{link}</span>'
+    if small:
+        body += f'<p style="color:#777;font-size:14px">{small}</p>'
+    return send(to, subject, "\n\n".join(plain), _wrap(lang, title, body))
 
 
-def send_email_change(to: str, link: str) -> bool:
+def send_verification(to: str, link: str, lang: str = "ru") -> bool:
+    return _letter(
+        to, lang,
+        i18n.tr(lang, "Подтвердите адрес — Noosphere"),
+        i18n.tr(lang, "Подтвердите адрес"),
+        [i18n.tr(lang, "Читать Noosphere можно сразу. Чтобы <b>публиковать и "
+                       "голосовать</b>, подтвердите, что адрес ваш.")],
+        link, i18n.tr(lang, "Подтвердить адрес"),
+        [i18n.tr(lang, "Ссылка действует 48 часов. Если кнопка не работает, откройте:")])
+
+
+def send_email_change(to: str, link: str, lang: str = "ru") -> bool:
     """Письмо на НОВЫЙ адрес. Смена состоится только после перехода по ссылке:
     иначе опечатка в адресе отрезала бы человека от собственного аккаунта."""
-    text = (
-        "Подтвердите новый адрес для входа в Noosphere.\n\n"
-        f"{link}\n\n"
-        "Пока вы не перешли по ссылке, аккаунт остаётся на прежнем адресе.\n"
-        "Ссылка действует 48 часов.\n"
-        "Если смену запрашивали не вы — просто не отвечайте на письмо."
-    )
-    html = _wrap("Новый адрес", f"""
-    <p>Кто-то (надеемся, вы) меняет адрес аккаунта в Noosphere на этот.</p>
-    <p><a href="{link}" style="display:inline-block;padding:12px 20px;
-       background:#1a1a1a;color:#fff;text-decoration:none;border-radius:6px">
-       Подтвердить новый адрес</a></p>
-    <p style="color:#777;font-size:14px">Пока ссылка не открыта, аккаунт
-       остаётся на прежнем адресе. Ссылка действует 48 часов.<br>
-       <span style="word-break:break-all">{link}</span></p>""")
-    return send(to, "Подтвердите новый адрес — Noosphere", text, html)
+    return _letter(
+        to, lang,
+        i18n.tr(lang, "Подтвердите новый адрес — Noosphere"),
+        i18n.tr(lang, "Новый адрес"),
+        [i18n.tr(lang, "Кто-то (надеемся, вы) меняет адрес аккаунта в Noosphere на этот.")],
+        link, i18n.tr(lang, "Подтвердить новый адрес"),
+        [i18n.tr(lang, "Пока ссылка не открыта, аккаунт остаётся на прежнем адресе. "
+                       "Ссылка действует 48 часов.")])
 
 
-def send_email_change_notice(to: str, new_email: str) -> bool:
+def send_email_change_notice(to: str, new_email: str, lang: str = "ru") -> bool:
     """Письмо на СТАРЫЙ адрес: единственный способ узнать об угоне вовремя.
     Ссылки в нём нет намеренно — сообщение, а не действие."""
-    text = (
-        "С вашего аккаунта в Noosphere запросили смену адреса "
-        f"на {new_email}.\n\n"
-        "Если это вы — ничего делать не нужно, подтвердите смену письмом на "
-        "новый адрес.\n"
-        "Если это не вы — смените пароль прямо сейчас: пока адрес не "
-        "подтверждён, аккаунт остаётся за этим ящиком."
-    )
-    html = _wrap("Запрошена смена адреса", f"""
-    <p>С вашего аккаунта запросили смену адреса на
-       <b>{new_email}</b>.</p>
-    <p>Если это вы — подтвердите смену письмом, которое ушло на новый адрес.</p>
-    <p style="color:#777;font-size:14px">Если это не вы, смените пароль:
-       пока новый адрес не подтверждён, аккаунт остаётся за этим ящиком.</p>""")
-    return send(to, "Запрошена смена адреса — Noosphere", text, html)
+    return _letter(
+        to, lang,
+        i18n.tr(lang, "Запрошена смена адреса — Noosphere"),
+        i18n.tr(lang, "Запрошена смена адреса"),
+        [_fill(i18n.tr(lang, "С вашего аккаунта запросили смену адреса на <b>{0}</b>."),
+               html.escape(new_email)),
+         i18n.tr(lang, "Если это вы — подтвердите смену письмом, которое ушло на новый адрес.")],
+        None, None,
+        [i18n.tr(lang, "Если это не вы, смените пароль: пока новый адрес не "
+                       "подтверждён, аккаунт остаётся за этим ящиком.")])
 
 
-def send_password_reset(to: str, link: str) -> bool:
-    text = (
-        "Восстановление доступа к Noosphere.\n\n"
-        f"{link}\n\n"
-        "Ссылка действует 48 часов и сработает один раз.\n"
-        "Если вы не запрашивали сброс — просто не отвечайте на письмо, "
-        "пароль останется прежним."
-    )
-    html = _wrap("Восстановление доступа", f"""
-    <p>Кто-то запросил сброс пароля для этого адреса.</p>
-    <p><a href="{link}" style="display:inline-block;padding:12px 20px;
-       background:#1a1a1a;color:#fff;text-decoration:none;border-radius:6px">
-       Задать новый пароль</a></p>
-    <p style="color:#777;font-size:14px">Ссылка действует 48 часов и сработает
-       один раз.<br>
-       <span style="word-break:break-all">{link}</span></p>""")
-    return send(to, "Восстановление доступа — Noosphere", text, html)
+def send_password_reset(to: str, link: str, lang: str = "ru") -> bool:
+    return _letter(
+        to, lang,
+        i18n.tr(lang, "Восстановление доступа — Noosphere"),
+        i18n.tr(lang, "Восстановление доступа"),
+        [i18n.tr(lang, "Кто-то запросил сброс пароля для этого адреса.")],
+        link, i18n.tr(lang, "Задать новый пароль"),
+        [i18n.tr(lang, "Ссылка действует 48 часов и сработает один раз.")])
 
 
 def send_balance_request(to: str, person: dict, profile_link: str) -> bool:
@@ -240,7 +248,7 @@ def send_balance_request(to: str, person: dict, profile_link: str) -> bool:
     text = ("Запрос стартового баланса в Noosphere.\n\n"
             + "\n".join(lines) + f"\n\nПрофиль: {profile_link}\n")
 
-    html = _wrap("Запрос стартового баланса", f"""
+    html = _wrap("ru", "Запрос стартового баланса", f"""
     <table style="border-collapse:collapse;font-size:15px">
       {row('логин', person.get('username'))}
       {row('имя', person.get('name'))}
@@ -259,7 +267,7 @@ def send_balance_request(to: str, person: dict, profile_link: str) -> bool:
                 text, html)
 
 
-def send_already_registered(to: str, reset_link: str) -> bool:
+def send_already_registered(to: str, reset_link: str, lang: str = "ru") -> bool:
     """Sent when someone tries to register with an address that already has an
     account.
 
@@ -268,19 +276,11 @@ def send_already_registered(to: str, reset_link: str) -> bool:
     any stranger whether a given person has an account here — on a site about
     political argument, that is not a small leak.
     """
-    text = (
-        "На этот адрес уже зарегистрирован аккаунт в Noosphere, "
-        "и только что кто-то пробовал зарегистрироваться заново.\n\n"
-        "Если это были вы и вы забыли пароль — задайте новый:\n"
-        f"{reset_link}\n\n"
-        "Если это были не вы — ничего делать не нужно, "
-        "новый аккаунт создан не был."
-    )
-    html = _wrap("У вас уже есть аккаунт", f"""
-    <p>На этот адрес уже зарегистрирован аккаунт, и только что кто-то
-       пробовал зарегистрироваться заново. Новый аккаунт <b>создан не был</b>.</p>
-    <p>Если это были вы и забыли пароль:</p>
-    <p><a href="{reset_link}" style="display:inline-block;padding:12px 20px;
-       background:#1a1a1a;color:#fff;text-decoration:none;border-radius:6px">
-       Задать новый пароль</a></p>""")
-    return send(to, "У вас уже есть аккаунт — Noosphere", text, html)
+    return _letter(
+        to, lang,
+        i18n.tr(lang, "У вас уже есть аккаунт — Noosphere"),
+        i18n.tr(lang, "У вас уже есть аккаунт"),
+        [i18n.tr(lang, "На этот адрес уже зарегистрирован аккаунт, и только что кто-то "
+                       "пробовал зарегистрироваться заново. Новый аккаунт <b>создан не был</b>."),
+         i18n.tr(lang, "Если это были вы и забыли пароль:")],
+        reset_link, i18n.tr(lang, "Задать новый пароль"), [])

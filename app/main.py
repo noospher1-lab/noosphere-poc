@@ -731,7 +731,7 @@ class LoginIn(BaseModel):
     password: str
 
 
-async def _send_verification(author_id: int, email: str) -> None:
+async def _send_verification(author_id: int, email: str, lang: str) -> None:
     """Issue a confirmation token and mail the link. Never raises: a failed
     letter must not undo a successful registration — the person can ask for
     another one from their cabinet."""
@@ -739,7 +739,7 @@ async def _send_verification(author_id: int, email: str) -> None:
     await db.create_email_verification(author_id, email,
                                        _hash_reset_token(token))
     link = f"{PUBLIC_URL}/verify.html?token={token}"
-    if not await asyncio.to_thread(mail.send_verification, email, link):
+    if not await asyncio.to_thread(mail.send_verification, email, link, lang):
         # Same fallback as password reset before mail existed: the link goes to
         # the log so Alex can hand it over rather than the account being stuck.
         log.warning("EMAIL VERIFY for author %s <%s>: %s", author_id, email, link)
@@ -803,11 +803,12 @@ async def register(body: RegisterIn, response: Response, request: Request):
         reset = secrets.token_urlsafe(32)
         if await db.create_password_reset(email, _hash_reset_token(reset)):
             link = f"{PUBLIC_URL}/reset.html?token={reset}"
-            await asyncio.to_thread(mail.send_already_registered, email, link)
+            await asyncio.to_thread(mail.send_already_registered, email, link,
+                                    i18n.request_lang(request))
         return {"ok": True, "check_email": True}
 
     await antiabuse.record(author_id, ip, "register")
-    await _send_verification(author_id, email)
+    await _send_verification(author_id, email, i18n.request_lang(request))
     # Сессия НЕ выдаётся: регистрация считается завершённой только после того,
     # как человек доказал адрес (Alex, 2026-08-14). Иначе аккаунт с чужой или
     # выдуманной почтой полноценно живёт, а восстановить его потом нечем.
@@ -870,7 +871,8 @@ async def forgot_password(body: ForgotIn, request: Request):
     link = f"{PUBLIC_URL}/reset.html?token={token}"
     # Blocking urllib inside a thread, like every other outbound call here, so
     # the single worker keeps serving while the provider answers.
-    if not await asyncio.to_thread(mail.send_password_reset, email, link):
+    if not await asyncio.to_thread(mail.send_password_reset, email, link,
+                                   i18n.request_lang(request)):
         # The pre-mail behaviour, kept as the fallback: the link goes to the
         # log and Alex hands it over. Losing the provider must not turn a
         # forgotten password into a lost account.
@@ -1013,12 +1015,13 @@ async def change_email_endpoint(body: EmailChangeIn, request: Request,
     await db.create_email_verification(author["id"], email,
                                        _hash_reset_token(token))
     link = f"{PUBLIC_URL}/verify.html?token={token}"
-    if not await asyncio.to_thread(mail.send_email_change, email, link):
+    lang = i18n.request_lang(request)
+    if not await asyncio.to_thread(mail.send_email_change, email, link, lang):
         log.warning("EMAIL CHANGE for author %s <%s>: %s", author["id"], email, link)
     # предупреждение на СТАРЫЙ адрес — единственный способ узнать об угоне вовремя
     old = author.get("email")
     if old:
-        await asyncio.to_thread(mail.send_email_change_notice, old, email)
+        await asyncio.to_thread(mail.send_email_change_notice, old, email, lang)
     return {"ok": True,
             "detail": i18n.tr(i18n.request_lang(request),
                               "письмо ушло на новый адрес — смена произойдёт после перехода по ссылке")}
@@ -1106,7 +1109,7 @@ async def resend_verification(request: Request, body: ResendIn | None = None):
     email = (author.get("email") or "").strip().lower()
     if not EMAIL_RE.fullmatch(email):
         raise HTTPException(400, "на аккаунте нет адреса почты")
-    await _send_verification(author["id"], email)
+    await _send_verification(author["id"], email, i18n.request_lang(request))
     return {"ok": True}
 
 
@@ -4212,6 +4215,8 @@ async def node_page(node_id: str, request: Request):
         node = await db.get_node_full(int(node_id))
     if node is None:
         return HTMLResponse(page)
+    # превью собрано на языке запроса — и страница говорит, на каком
+    page = page.replace('<html lang="ru">', f'<html lang="{lang}">', 1)
 
     is_root = node.get("topic_root_id") in (None, node["id"])
     label = graphview.node_label(node, is_root=is_root)

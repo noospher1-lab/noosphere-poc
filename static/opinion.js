@@ -53,7 +53,7 @@ function people(n) {
 function tag(card) {
   if (!card) return "";
   const rel = card.rel || card.kind;
-  return card.label ? `<span class="tag ${esc(rel)}">${esc(card.label)}</span>` : "";
+  return card.label ? `<span class="tag ${esc(rel)}">${esc(__(card.label))}</span>` : "";
 }
 
 function nodeLink(card, cls = "") {
@@ -274,14 +274,14 @@ function drawPosition(d) {
     <div class="meta">Позиция собрана из {3} {4} · существует с {5} · держится, пока в ней есть хотя бы один человек</div>
     {6}`, +topic, esc(p.topic.title), esc(p.title), fmt(p.members), __n(p.members, "довода", "доводов", "доводов"), since, status);
   if (d.blind) {
-    main.innerHTML = __("{0}" + `<p class="note">Сначала напишите свой ответ в обсуждении — после этого откроются числа.
+    main.innerHTML = __(`{0}<p class="note">Сначала напишите свой ответ в обсуждении — после этого откроются числа.
       Так ваш ответ не подстраивается под большинство. <a href="/n/{1}">К обсуждению</a></p>
       <p class="caption">{2}</p>`, head + membersBlock(p), +topic, esc(d.caption));
     return;
   }
-  main.innerHTML = __("{0}" + `
+  main.innerHTML = __(`{0}
     <section class="card" style="margin-top:18px" aria-label="Числа позиции" id="numbers">{1}</section>
-    <section id="personal"></section>` + "{2}", head + membersBlock(p), numbersHtml(d), restHtml(d));
+    <section id="personal"></section>{2}`, head + membersBlock(p), numbersHtml(d), restHtml(d));
   afterDraw(d);
 }
 
@@ -299,7 +299,7 @@ function numbersHtml(d) {
           <div class="d">были здесь и ушли в другие позиции</div></div>
       </div>
       {6}
-      <div class="msg">Все, кто когда-либо держался этой позиции: {7}</div>`, fmt(n.in_now), delta > 0 ? "up" : delta < 0 ? "down" : "", delta ? (delta > 0 ? "+" : "") + fmt(delta) + " " + PERIOD_WORD[d.period] : __("без изменений " + "{0}", PERIOD_WORD[d.period]), fmt(n.stood), fmt(n.unchecked), fmt(n.converted), bar3(n), fmt(n.ever));
+      <div class="msg">Все, кто когда-либо держался этой позиции: {7}</div>`, fmt(n.in_now), delta > 0 ? "up" : delta < 0 ? "down" : "", delta ? (delta > 0 ? "+" : "") + fmt(delta) + " " + PERIOD_WORD[d.period] : __("без изменений {0}", PERIOD_WORD[d.period]), fmt(n.stood), fmt(n.unchecked), fmt(n.converted), bar3(n), fmt(n.ever));
 }
 
 // числа позиции — заново с сервера, без перерисовки остального экрана (Б10):
@@ -525,7 +525,7 @@ function cruxBadge(c) {
   if (c.kind !== "question" || !c.question) return "";
   return c.question.status === "found"
     ? __(`<span class="tag ok">ответ найден</span>`)
-    : `<span class="tag open">${c.question.open_days ? __("открыт " + "{0}" + " " + "{1}", fmt(c.question.open_days), __n(c.question.open_days, "день", "дня", "дней")) : __("открыт сегодня")}</span>`;
+    : `<span class="tag open">${c.question.open_days ? __("открыт {0} {1}", fmt(c.question.open_days), __n(c.question.open_days, "день", "дня", "дней")) : __("открыт сегодня")}</span>`;
 }
 
 function cruxBar(c) {
@@ -619,7 +619,7 @@ function drawTopic(d) {
   const head = __(`<div class="crumbs"><a href="/n/{0}">Дерево обсуждения</a><span class="sep">›</span><span>карта позиций</span></div>
     <h1>{1}</h1>`, +t.id, esc(t.title));
   if (d.cold_start) {
-    main.innerHTML = __("{0}" + `<p class="note">Позиции ещё складываются: на карте {1} из {2} нужных.
+    main.innerHTML = __(`{0}<p class="note">Позиции ещё складываются: на карте {1} из {2} нужных.
       Позиция выходит на карту, когда в ней встанут {3} человека. Пока главное здесь — <a href="/n/{4}">дерево обсуждения</a>.</p>
       {5}
       {6}
@@ -634,7 +634,7 @@ function drawTopic(d) {
     return;
   }
   if (d.blind) {
-    main.innerHTML = __("{0}" + `<p class="note">В этом обсуждении сначала пишут свой ответ, а потом видят, кто где стоит, —
+    main.innerHTML = __(`{0}<p class="note">В этом обсуждении сначала пишут свой ответ, а потом видят, кто где стоит, —
       чтобы ответ не подстраивался под большинство.</p>
       <div class="btns"><button type="button" class="btn primary" id="first">Написать свой ответ</button></div>
       <div class="plist" id="plist"></div><p class="caption">{1}</p>`, head, esc(d.caption));
@@ -642,7 +642,7 @@ function drawTopic(d) {
     drawPositionCards(d);
     return;
   }
-  main.innerHTML = __("{0}" + `
+  main.innerHTML = __(`{0}
     <div class="toolbar"><span id="tabs"></span>
       <label class="meta">Порядок <select class="select" id="sort">
         <option value="size">по размеру</option><option value="movement">по движению</option><option value="random">случайный</option>

@@ -110,9 +110,7 @@ function buildFacets(host, onChange) {
     // Направления видны ВСЕ, и пустые тоже (серым, с нулём): это единственное,
     // что осталось от «пейзажа» (vault: decisions/2026-09-15-catalog-only) —
     // видно, где обсуждений пока нет совсем, а это подсказка, что засевать.
-    g1.innerHTML = __(`<h3>Направления</h3>` +
-      `<div class="fx-note" style="font-size:11.5px;color:var(--dim2,#828a9c);margin:-2px 0 6px 8px">` +
-      `0 — по направлению пока нет ни одного обсуждения</div>`);
+    g1.innerHTML = __("<h3>Направления</h3><div class=\"fx-note\" style=\"font-size:11.5px;color:var(--dim2,#828a9c);margin:-2px 0 6px 8px\">0 — по направлению пока нет ни одного обсуждения</div>");
     for (const d of DOMAINS) {
       const n = countBy("dom", t => t.domain === d.id);
       const subsHit = d.subs.filter(s => hit(s));

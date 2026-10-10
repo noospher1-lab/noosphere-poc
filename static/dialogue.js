@@ -29,7 +29,7 @@ async function renderTopicPicker() {
   box.innerHTML = "";
   for (const t of topics) {
     const b = document.createElement("button");
-    b.textContent = t.title;
+    b.textContent = __(t.title);       // тема — с сервера по-русски, перевод при показе
     if (t.id === selectedTopicId) b.classList.add("sel");
     b.onclick = () => {
       selectedTopicId = t.id;
@@ -52,8 +52,8 @@ const CRIT_LABELS = {
 
 function route() {
   if (!D) { renderTopicPicker(); show("s-intro"); return; }
-  $("#preTopic").textContent = D.topic;
-  $("#dlgTopic").textContent = D.topic;
+  $("#preTopic").textContent = __(D.topic);
+  $("#dlgTopic").textContent = __(D.topic);
   if (D.phase === "pre") show("s-pre");
   else if (D.phase === "dialogue") { renderDlg(); show("s-dlg"); }
   else if (D.phase === "post") { show("s-post"); }
@@ -71,8 +71,7 @@ function renderDlg() {
     if (t.meta === "inform_offer_pending") {
       const o = document.createElement("div");
       o.className = "offer";
-      o.innerHTML = __("<div class=\"who\">💡 есть информация по теме</div><div class=\"tx\"></div>" +
-        "<div class=\"row\"><button data-a=\"1\">да, поделись</button><button data-a=\"0\">нет, продолжим</button></div>");
+      o.innerHTML = __("<div class=\"who\">💡 есть информация по теме</div><div class=\"tx\"></div><div class=\"row\"><button data-a=\"1\">да, поделись</button><button data-a=\"0\">нет, продолжим</button></div>");
       o.querySelector(".tx").textContent = t.content;
       o.querySelectorAll("button").forEach(b =>
         b.onclick = () => inform(b.dataset.a === "1"));
@@ -138,7 +137,7 @@ function renderResults() {
     if (c.what_would_raise_score) {
       const w = document.createElement("div");
       w.className = "muted"; w.style.marginTop = "6px";
-      w.textContent = __("↑ что поднимет балл: " + "{0}", c.what_would_raise_score);
+      w.textContent = __("↑ что поднимет балл: {0}", c.what_would_raise_score);
       d.appendChild(w);
     }
     box.appendChild(d);

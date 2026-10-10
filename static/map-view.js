@@ -73,7 +73,7 @@ const MapView = (() => {
     box.innerHTML = out.map(t => {
       const d = DOM_BY_ID[t.domain];
       const meta = [
-        ...t.geo.slice(0, 4).map(g => `<span class="mv-tag">📍 ${escHtml(g)}</span>`),
+        ...t.geo.slice(0, 4).map(g => `<span class="mv-tag">📍 ${escHtml(__(g))}</span>`),
         ...t.tags.map(x => `<span class="mv-tag">#${escHtml(x)}</span>`),
       ].join("");
       // «+ в дерево» — отдельное действие от «открыть». Если бы открытие само

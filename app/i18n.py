@@ -28,7 +28,7 @@ import re
 from pathlib import Path
 
 from fastapi import Request
-from fastapi.exception_handlers import http_exception_handler
+from fastapi.utils import is_body_allowed_for_status_code
 from fastapi.responses import FileResponse, JSONResponse, Response
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -76,6 +76,8 @@ def chain(lang: str) -> list[str]:
     """Откуда брать перевод: сам язык, затем запасной. Исходник — всегда последним
     и неявно (ключ и есть текст)."""
     cfg = config()
+    if lang == cfg["source"]:
+        return []                                # исходник не переводится и не подменяется
     out = []
     for code in (lang, cfg["fallback"]):
         if code and code != cfg["source"] and code not in out:
@@ -201,28 +203,54 @@ def tr_fields(lang: str, items, *fields):
 
 
 # ---------------------------------------------------------------- подключение
+# Пути, чей ответ зависит от языка запроса (остальная статика одинакова для
+# всех: её переводит static/i18n.js в браузере).
+LANG_DEPENDENT = ("/api/", "/n/", "/i18n/", "/tos.html")
+
+
+def _vary(resp: Response) -> None:
+    have = [v.strip() for v in resp.headers.get("vary", "").split(",") if v.strip()]
+    for h in ("Accept-Language", "Cookie"):
+        if h.lower() not in (v.lower() for v in have):
+            have.append(h)
+    resp.headers["Vary"] = ", ".join(have)
+
+
 def install(app, static_dir: Path | None = None) -> None:
     static = static_dir or STATIC
 
     @app.exception_handler(StarletteHTTPException)
     async def _translated(request: Request, exc: StarletteHTTPException):
+        """detail — на языке запроса, рядом source — исходная строка.
+
+        source есть всегда, на любом языке, включая исходный: клиент строит
+        логику по коду ответа и source, а detail только показывает человеку
+        (docs/I18N.md)."""
+        headers = getattr(exc, "headers", None)
+        if not is_body_allowed_for_status_code(exc.status_code):
+            return Response(status_code=exc.status_code, headers=headers)
         lang = request_lang(request)
-        # detail-словарь ({"message": …, "duplicate": …}) — переводим его message
-        if isinstance(exc.detail, dict) and isinstance(exc.detail.get("message"), str) \
-                and lang != config()["source"]:
-            src = exc.detail["message"]
-            exc.detail = {**exc.detail, "message": tr(lang, src), "source": src}
-        if isinstance(exc.detail, str) and lang != config()["source"]:
-            src = exc.detail
-            exc.detail = tr(lang, src)
-            if exc.detail != src:
-                # Клиенту для логики — исходный текст: сравнивать переведённый
-                # detail нельзя, он зависит от языка (docs/I18N.md).
-                resp = JSONResponse({"detail": exc.detail, "source": src},
-                                    status_code=exc.status_code,
-                                    headers=getattr(exc, "headers", None))
-                return resp
-        return await http_exception_handler(request, exc)
+        detail = exc.detail
+        if isinstance(detail, dict) and isinstance(detail.get("message"), str):
+            # {"message": …, "duplicate": …} — переводим message
+            src = detail["message"]
+            body = {"detail": {**detail, "message": tr(lang, src), "source": src}}
+        elif isinstance(detail, str):
+            body = {"detail": tr(lang, detail), "source": detail}
+        else:
+            body = {"detail": detail}
+        resp = JSONResponse(body, status_code=exc.status_code, headers=headers)
+        _vary(resp)
+        return resp
+
+    @app.middleware("http")
+    async def _vary_by_language(request: Request, call_next):
+        """Ответ API и превью узла зависят от языка — кэш между человеком и
+        сервером не должен отдать русскую страницу англичанину."""
+        resp = await call_next(request)
+        if request.url.path.startswith(LANG_DEPENDENT):
+            _vary(resp)
+        return resp
 
     @app.get("/i18n/catalog.js", include_in_schema=False)
     async def _catalog_js(request: Request):
@@ -261,10 +289,10 @@ def install(app, static_dir: Path | None = None) -> None:
             async def _doc(request: Request):
                 lang = request_lang(request)
                 stem, ext = name.rsplit(".", 1)
-                for code in [lang] + chain(lang):
+                for code in chain(lang):
                     p = static / f"{stem}.{code}.{ext}"
                     if p.exists():
-                        return FileResponse(p, headers={"Vary": "Cookie, Accept-Language"})
+                        return FileResponse(p)
                 return FileResponse(static / name)
             return _doc
         app.get(f"/{doc}", include_in_schema=False)(_make(doc))

@@ -122,53 +122,27 @@ function renderEmptyDetail() {
 function shortEmpty() {
   const e = el("div", "empty");
   e.innerHTML =
-    __("<h3>Выбери обсуждение слева</h3>" +
-    "<p>Верхняя ветка — проблема, вопрос, предложение, тезис или разбор. " +
-    "Разворачивай её, чтобы читать доводы за и против, задавать вопросы и " +
-    "добавлять свои.</p>" +
-    "<p class='muted'>Или начни своё — кнопка «Создать» сверху. " +
-    "Подсказки можно выключить кнопкой «💡 Подсказки» вверху.</p>");
+    __("<h3>Выбери обсуждение слева</h3><p>Верхняя ветка — проблема, вопрос, предложение, тезис или разбор. Разворачивай её, чтобы читать доводы за и против, задавать вопросы и добавлять свои.</p><p class='muted'>Или начни своё — кнопка «Создать» сверху. Подсказки можно выключить кнопкой «💡 Подсказки» вверху.</p>");
   return e;
 }
 function guidePanel() {
   const g = el("div", "guide");
   g.appendChild(el("h3", null, __("Как здесь всё устроено")));
   g.appendChild(el("p", "lead",
-    __("Noosphere показывает не «кто победил в споре», а как устроено рассуждение: " +
-    "каждый довод виден отдельно и связан с тем, к чему относится.")));
+    __("Noosphere показывает не «кто победил в споре», а как устроено рассуждение: каждый довод виден отдельно и связан с тем, к чему относится.")));
   const steps = [
     ["1", __("Читай дерево слева"),
-      __("Верхние ветки открывают обсуждение — чаще всего это <b>проблема</b>, но " +
-      "наверху может стоять и вопрос, предложение, тезис или разбор. Вложенные " +
-      "— ответы, и цветная метка показывает связь с родителем: <b>за</b>, " +
-      "<b>против</b>, <b>уточнение</b>, <b>вопрос</b>, <b>предложение</b>, " +
-      "<b>разбор</b>. У проблемы вдобавок есть состояние: причины, масштаб и " +
-      "накопитель попыток решения — у остальных видов его нет.")],
+      __("Верхние ветки открывают обсуждение — чаще всего это <b>проблема</b>, но наверху может стоять и вопрос, предложение, тезис или разбор. Вложенные — ответы, и цветная метка показывает связь с родителем: <b>за</b>, <b>против</b>, <b>уточнение</b>, <b>вопрос</b>, <b>предложение</b>, <b>разбор</b>. У проблемы вдобавок есть состояние: причины, масштаб и накопитель попыток решения — у остальных видов его нет.")],
     ["2", __("PoI — это качество довода"),
-      __("PoI оценивает, насколько довод проработан: логика, полнота, работа с " +
-      "неопределённостью и с возражениями. Высокий PoI не значит «прав», значит " +
-      "«сделан добросовестно» — поэтому <b>порядок доводов не зависит от PoI</b>: " +
-      "внутри одного родителя они идут по времени, иначе первый в списке читался " +
-      "бы как ответ." + "{0}", (VOTES_HIDDEN ? "" : __(" <b>Вес в голосовании</b> — отдельное: его даёт разбор " +
-      "проблемы с ИИ в момент голосования, а не PoI твоих доводов.")))],
+      __("PoI оценивает, насколько довод проработан: логика, полнота, работа с неопределённостью и с возражениями. Высокий PoI не значит «прав», значит «сделан добросовестно» — поэтому <b>порядок доводов не зависит от PoI</b>: внутри одного родителя они идут по времени, иначе первый в списке читался бы как ответ.{0}", (VOTES_HIDDEN ? "" : __(" <b>Вес в голосовании</b> — отдельное: его даёт разбор проблемы с ИИ в момент голосования, а не PoI твоих доводов.")))],
     ["3", __("Реагируй: ▲ согласен / ▼ не согласен"),
-      __("Так ты показываешь своё отношение к доводу. Согласие и несогласие — это " +
-      "не оценка качества: сильный довод остаётся сильным, даже когда с ним " +
-      "не согласны.")],
+      __("Так ты показываешь своё отношение к доводу. Согласие и несогласие — это не оценка качества: сильный довод остаётся сильным, даже когда с ним не согласны.")],
     ["4", __("Отвечай или заводи своё"),
-      __("Выбери тип ответа (за/против/уточнение/вопрос/предложение/разбор) и " +
-      "напиши. Своё сверху заводится кнопкой «Создать», там же выбирается вид. " +
-      "Перед отправкой ИИ-компаньон разберёт черновик и с ним можно поспорить " +
-      "— а опубликованный текст уже неизменен, поэтому думать стоит здесь. " +
-      "Решаешь всё равно ты.")],
+      __("Выбери тип ответа (за/против/уточнение/вопрос/предложение/разбор) и напиши. Своё сверху заводится кнопкой «Создать», там же выбирается вид. Перед отправкой ИИ-компаньон разберёт черновик и с ним можно поспорить — а опубликованный текст уже неизменен, поэтому думать стоит здесь. Решаешь всё равно ты.")],
     ["5", __("Позиции — общая карта по обсуждению"),
-      __("ИИ группирует близкие доводы в позиции. В позицию можно встать, оспорить её, " +
-      "развить или сделать вывод. Если тебя свели не туда — можно выйти в свою " +
-      "отдельную позицию (дословно твоими словами).")],
+      __("ИИ группирует близкие доводы в позиции. В позицию можно встать, оспорить её, развить или сделать вывод. Если тебя свели не туда — можно выйти в свою отдельную позицию (дословно твоими словами).")],
     ["6", __("Тренажёр рассуждения"),
-      __("Короткий разговор с ИИ по одному вопросу. Это не экзамен на «правоту»: " +
-      "разговор показывает <b>сильные и слабые стороны твоего рассуждения</b>, " +
-      "чтобы было видно, что стоит подтянуть. Проходить можно с любым мнением."),
+      __("Короткий разговор с ИИ по одному вопросу. Это не экзамен на «правоту»: разговор показывает <b>сильные и слабые стороны твоего рассуждения</b>, чтобы было видно, что стоит подтянуть. Проходить можно с любым мнением."),
       "trainer"],
   ];
   // Шаг про закрытый раздел — тупик: он рассказывает о том, чего на экране
@@ -188,8 +162,7 @@ function guidePanel() {
   }
   const foot = el("p", "muted");
   foot.style.marginTop = "16px";
-  foot.innerHTML = __("Выбери обсуждение слева, чтобы начать. Эти подсказки можно " +
-    "выключить кнопкой «💡 Подсказки» вверху.");
+  foot.innerHTML = __("Выбери обсуждение слева, чтобы начать. Эти подсказки можно выключить кнопкой «💡 Подсказки» вверху.");
   g.appendChild(foot);
   return g;
 }
@@ -209,7 +182,7 @@ function renderAuthUI() {
     // бейдж только показывает балл.
     badge.textContent = ME.dialogue_poi == null
       ? "PoI 10"
-      : __("PoI диалога: " + "{0}", Math.round(ME.dialogue_poi));
+      : __("PoI диалога: {0}", Math.round(ME.dialogue_poi));
   } else {
     u.textContent = __("наблюдатель");
     u.style.color = "";
@@ -258,8 +231,7 @@ async function loadPresence() {
       : "";
     box.innerHTML = online + `<b>${+s.registered}</b> ` + __n(s.registered,
       "участник", "участника", "участников");
-    box.title = __(`Зарегистрировано: {0}. ` +
-      `Онлайн — те, кто был активен за последние {1} минут.`, s.registered, s.online_window_min);
+    box.title = __("Зарегистрировано: {0}. Онлайн — те, кто был активен за последние {1} минут.", s.registered, s.online_window_min);
   } catch (_) { box.innerHTML = ""; }
 }
 
@@ -294,8 +266,7 @@ async function termsNotice() {
   const t = el("span");
   t.appendChild(el("b", null, __("Условия участия изменились. ")));
   t.appendChild(document.createTextNode(
-    __("С 10 сентября черновики и твой разговор с ИИ до публикации сохраняются "
-    + "на сервере и видны оператору. ")));
+    __("С 10 сентября черновики и твой разговор с ИИ до публикации сохраняются на сервере и видны оператору. ")));
   const link = el("a", null, __("Прочитать условия →"));
   link.href = "/tos.html";
   link.target = "_blank";
@@ -317,7 +288,7 @@ async function termsNotice() {
       toast(__("спасибо — согласие записано"));
     } catch (e) {
       ok.disabled = false;
-      toast(__("ошибка: " + "{0}", e.message));
+      toast(__("ошибка: {0}", e.message));
     }
   };
   bar.appendChild(ok);
@@ -484,7 +455,7 @@ async function doAuthOnce(path) {
     // загрузке страницы — без этой строки человек входит и не видит своих
     // баллов до обновления (points.js).
     if (window.refreshPointsBadge) window.refreshPointsBadge();
-    toast(__("привет, " + "{0}", ME.name));
+    toast(__("привет, {0}", ME.name));
   } catch (e) {
     let msg = e.message;
     try { msg = JSON.parse(msg).detail || msg; } catch (_) { /* raw */ }
@@ -516,8 +487,7 @@ function showCheckEmail(username, password) {
   box.innerHTML = "";
   const p = el("div", "muted");
   p.style.fontSize = "12.5px";
-  p.textContent = __("Мы отправили письмо со ссылкой. Аккаунт заработает, когда " +
-    "вы её откроете: до этого войти нельзя.");
+  p.textContent = __("Мы отправили письмо со ссылкой. Аккаунт заработает, когда вы её откроете: до этого войти нельзя.");
   box.appendChild(p);
   const acts = el("div", "actions");
   acts.style.marginTop = "8px";
@@ -604,7 +574,7 @@ async function workspaceToggle(id, want) {
     // несколько карточек, только оно и отвечает на вопрос «а эту добавил?».
     toast(want ? __(`добавлено в дерево: {0}`, title)
                : __(`убрано из дерева: {0} — в графе проблема осталась`, title));
-  } catch (e) { toast(__("не вышло: " + "{0}", e.message)); }
+  } catch (e) { toast(__("не вышло: {0}", e.message)); }
 }
 
 // Название проблемы по id — для сообщений о действии. Живёт здесь, а не в
@@ -698,7 +668,7 @@ async function openNode(id) {
     urlSync = was;
     syncUrl(id, { replace: true });
     return true;
-  } catch (e) { toast(__("узел #" + "{0}" + " не найден", id)); return false; }
+  } catch (e) { toast(__("узел #{0} не найден", id)); return false; }
   finally { urlSync = was; }
 }
 
@@ -772,8 +742,7 @@ function seedBadge(node) {
 // более что подписи строк легенды уже говорят, почему виды повторяются.
 // Смысл переехал в подсказку при наведении — она ничего не занимает на экране.
 const UNDERCUT_HINT =
-  __("Вывод может быть верен, но вот этот кусок его не доказывает. Целится в "
-  + "выделенный фрагмент. Проверка на прочность, а не возражение автору.");
+  __("Вывод может быть верен, но вот этот кусок его не доказывает. Целится в выделенный фрагмент. Проверка на прочность, а не возражение автору.");
 
 function undercutBadge() {
   const b = el("span", "rel undercut", __("не доказывает"));
@@ -785,12 +754,12 @@ function undercutBadge() {
 // того, на что отвечает, и при этом возражает, уточняет или спрашивает про
 // остальное. Отдельная метка, а не вид связи: у одного ответа их бывает две.
 const CONCEDE_HINT =
-  __("Ответ признаёт часть того, на что отвечает. Признанное между ними уже не "
-  + "спорно — спор идёт об остальном.");
+  __("Ответ признаёт часть того, на что отвечает. Признанное между ними уже не спорно — спор идёт об остальном.");
 
 function concedeBadge(quote) {
   const b = el("span", "rel concede", __("признаёт"));
-  b.title = quote ? __("{0}" + "\nПризнано: «" + "{1}" + "»", CONCEDE_HINT, quote) : CONCEDE_HINT;
+  b.title = quote ? __(`{0}
+Признано: «{1}»`, CONCEDE_HINT, quote) : CONCEDE_HINT;
   return b;
 }
 
@@ -886,8 +855,8 @@ function nodeRow(node, type, parentKind) {
     const pl = el("div", "plinks");
     const chip = (dir, p) => {
       const c = el("span", "pl " + dir, (dir === "up" ? __("↑ причина: ") : __("↓ порождает: ")) + p.title);
-      c.title = dir === "up" ? __("эту проблему порождает: " + "{0}", p.title)
-                             : __("эта проблема порождает: " + "{0}", p.title);
+      c.title = dir === "up" ? __("эту проблему порождает: {0}", p.title)
+                             : __("эта проблема порождает: {0}", p.title);
       c.onclick = (e) => { e.stopPropagation(); selectNode(p.id); };
       return c;
     };
@@ -953,8 +922,7 @@ function nodeRow(node, type, parentKind) {
       // Подпись явная: голый «−» рядом с темой читается как «удалить тему»,
       // хотя убирает её только из ЛИЧНОЙ подборки и ни на кого не влияет.
       const drop = el("span", "ws", __("убрать у себя"));
-      drop.title = __("Убрать проблему из своего рабочего дерева. " +
-        "В графе она остаётся — её видят все и найдёшь в каталоге");
+      drop.title = __("Убрать проблему из своего рабочего дерева. В графе она остаётся — её видят все и найдёшь в каталоге");
       drop.onclick = (e) => { e.stopPropagation(); workspaceToggle(node.id, false); };
       row.appendChild(drop);
     }
@@ -1034,8 +1002,7 @@ function renderTree() {
   }
   if (!TOPICS.length) {
     tree.appendChild(el("div", "muted",
-      __("Пока пусто. Заведи первое кнопкой «+ Создать» сверху — проблему, "
-      + "вопрос, предложение, тезис или разбор.")));
+      __("Пока пусто. Заведи первое кнопкой «+ Создать» сверху — проблему, вопрос, предложение, тезис или разбор.")));
     return;
   }
   for (const t of TOPICS) renderSubtree(tree, t, "root");
@@ -1071,8 +1038,7 @@ function retractionBanner(node) {
   b.append(el("b", null, __("Автор отозвал этот довод.")));
   if (node.retract_note) b.append(" " + node.retract_note);
   b.append(el("div", "muted",
-    __("Текст и ответы на него остались: передумавший автор не уносит с собой " +
-    "чужие возражения.")));
+    __("Текст и ответы на него остались: передумавший автор не уносит с собой чужие возражения.")));
   return b;
 }
 
@@ -1083,9 +1049,7 @@ const DIALECTIC_WORD = {
   weakened: __("ослаблен"), shaken: __("сильно ослаблен"),
 };
 const DIALECTIC_HINT =
-  __("Считается по ветке под доводом, без ИИ: возражения ослабляют его, поддержка "
-  + "укрепляет, а возражение, на которое ответили, бьёт слабее. PoI — про сам "
-  + "текст, это — про то, как он выдержал спор.");
+  __("Считается по ветке под доводом, без ИИ: возражения ослабляют его, поддержка укрепляет, а возражение, на которое ответили, бьёт слабее. PoI — про сам текст, это — про то, как он выдержал спор.");
 
 function dialecticLine(dx) {
   const line = el("div", "dstat-line");
@@ -1095,8 +1059,8 @@ function dialecticLine(dx) {
   line.appendChild(w);
   if (dx.attacks || dx.supports) {
     const parts = [];
-    if (dx.attacks) parts.push(__("возражений: " + "{0}", dx.attacks));
-    if (dx.supports) parts.push(__("за: " + "{0}", dx.supports));
+    if (dx.attacks) parts.push(__("возражений: {0}", dx.attacks));
+    if (dx.supports) parts.push(__("за: {0}", dx.supports));
     line.append(" · " + parts.join(" · "));
   }
   if (dx.unanswered && dx.unanswered.length) {
@@ -1146,7 +1110,7 @@ function valueLine(node, own) {
         });
         toast(sel.value ? __("ценность обновлена") : __("ценность снята"));
         selectNode(node.id);
-      } catch (e) { toast(__("ошибка: " + "{0}", e.message)); }
+      } catch (e) { toast(__("ошибка: {0}", e.message)); }
     };
     line.appendChild(sel);
   } else {
@@ -1170,7 +1134,7 @@ function alignmentItem(it) {
     a.onclick = (e) => { e.preventDefault(); selectNode(it.id); };
     return a;
   }
-  return el("span", null, __("позиция «" + "{0}" + "»", shortLabel(it.label, 60)));
+  return el("span", null, __("позиция «{0}»", shortLabel(it.label, 60)));
 }
 
 function renderAlignment(body, a) {
@@ -1196,7 +1160,7 @@ function renderAlignment(body, a) {
     a.groups.forEach((g, i) => {
       if (!(g.values || []).length) return;
       body.appendChild(el("div", "al-line",
-        __("группа " + "{0}" + ": " + "{1}", (i + 1), g.values.map((v) => v.name).join(", "))));
+        __("группа {0}: {1}", (i + 1), g.values.map((v) => __(v.name)).join(", "))));
     });
   }
 
@@ -1206,7 +1170,7 @@ function renderAlignment(body, a) {
       const line = el("div", "al-line");
       line.appendChild(alignmentItem(d));
       const shares = d.agree_share.map((x, i) =>
-        __("группа " + "{0}" + ": " + "{1}", (i + 1), (x == null ? "—" : __("{0}" + "% за", Math.round(x * 100))))).join(" · ");
+        __("группа {0}: {1}", (i + 1), (x == null ? "—" : __("{0}% за", Math.round(x * 100))))).join(" · ");
       line.appendChild(el("span", "muted", "  " + shares));
       body.appendChild(line);
     }
@@ -1217,12 +1181,11 @@ function renderAlignment(body, a) {
   me.appendChild(el("div", "al-sub", __("ты — это видно только тебе")));
   if (a.me.marks < a.min_common) {
     me.appendChild(el("div", "muted",
-      __(`Твоих отметок здесь: {0}. Отметь «согласен / не согласен» хотя бы у `
-      + `{1} доводов — появится, с кем ты совпадаешь.`, a.me.marks, a.min_common)));
+      __("Твоих отметок здесь: {0}. Отметь «согласен / не согласен» хотя бы у {1} доводов — появится, с кем ты совпадаешь.", a.me.marks, a.min_common)));
     body.appendChild(me);
     return;
   }
-  if (a.me.group != null) me.appendChild(el("div", null, __("ты ближе к группе " + "{0}", (a.me.group + 1))));
+  if (a.me.group != null) me.appendChild(el("div", null, __("ты ближе к группе {0}", (a.me.group + 1))));
   const people = (title, list) => {
     if (!list.length) return;
     me.appendChild(el("div", "al-sub2", title));
@@ -1251,17 +1214,14 @@ function renderAlignment(body, a) {
 function alignmentCard(rootId, kind) {
   const card = el("div", "card align");
   card.appendChild(el("div", "section-title",
-    __("Размежевание в " + "{0}", (kind === "problem" ? __("проблеме") : __("обсуждении")))));
-  appendHint(card, __("Считается по отметкам «согласен / не согласен» у доводов и " +
-    "позиций. Это вид, а не членство: в группу никто не вступает, ничего не " +
-    "начисляется. Всем видны только размеры групп и доводы, по которым они " +
-    "расходятся; с кем совпадаешь ты — видишь только ты."));
+    kind === "problem" ? __("Размежевание в проблеме") : __("Размежевание в обсуждении")));
+  appendHint(card, __("Считается по отметкам «согласен / не согласен» у доводов и позиций. Это вид, а не членство: в группу никто не вступает, ничего не начисляется. Всем видны только размеры групп и доводы, по которым они расходятся; с кем совпадаешь ты — видишь только ты."));
   const body = el("div", "muted");
   body.textContent = __("считаю…");
   card.appendChild(body);
   api(`/api/topics/${rootId}/alignment`)
     .then((a) => renderAlignment(body, a))
-    .catch((e) => { body.textContent = __("не посчиталось: " + "{0}", e.message); });
+    .catch((e) => { body.textContent = __("не посчиталось: {0}", e.message); });
   return card;
 }
 
@@ -1272,11 +1232,11 @@ function concededBlock(list) {
     const line = el("div");
     const who = el("a", null, c.author || "—");
     who.href = "#";
-    who.title = __("открыть ответ #" + "{0}", c.source_id);
+    who.title = __("открыть ответ #{0}", c.source_id);
     who.onclick = (e) => { e.preventDefault(); selectNode(c.source_id); };
     line.append(who, " ");
     if (c.rel) line.appendChild(el("span", "rel " + c.rel, relLabel(c.rel)));
-    if (c.anchor_quote) line.append(__(" признаёт: «" + "{0}" + "»", c.anchor_quote));
+    if (c.anchor_quote) line.append(__(" признаёт: «{0}»", c.anchor_quote));
     else line.append(__(" признаёт часть, не уточняя какую"));
     wrap.appendChild(line);
   }
@@ -1304,16 +1264,13 @@ function ownAuthorCard(node, redraw) {
 
   const note = el("div", "muted");
   if (rm.can_remove && left)
-    note.textContent = __(`Снять целиком можно ещё {0} — пока никто не ответил. ` +
-      `Дальше текст остаётся в графе навсегда.`, left);
+    note.textContent = __("Снять целиком можно ещё {0} — пока никто не ответил. Дальше текст остаётся в графе навсегда.", left);
   else
     note.textContent = rm.reason
       ? __(`Снять уже нельзя: {0}.`, rm.reason)
       : __("Текст зафиксирован.");
   c.appendChild(note);
-  appendHint(c, __("Переписать опубликованное нельзя ни в какой момент — на нём " +
-    "строят ответы. Поэтому ИИ-компаньон разбирает черновик <b>до</b> отправки. " +
-    "Если передумал позже — <b>отзови</b> довод или добавь <b>примечание</b>."));
+  appendHint(c, __("Переписать опубликованное нельзя ни в какой момент — на нём строят ответы. Поэтому ИИ-компаньон разбирает черновик <b>до</b> отправки. Если передумал позже — <b>отзови</b> довод или добавь <b>примечание</b>."));
 
   const acts = el("div", "actions");
   if (rm.can_remove) {
@@ -1392,7 +1349,7 @@ async function selectNode(id) {
 
   let node;
   try { node = await api(`/api/nodes/${id}`); }
-  catch (e) { toast(__("ошибка: " + "{0}", e.message)); return; }
+  catch (e) { toast(__("ошибка: {0}", e.message)); return; }
   if (gen !== detailGen) return;      // панель уже пересобрали под другой узел
   const root = ROOT.get(id) ?? id;
   const isRoot = root === id;
@@ -1455,9 +1412,9 @@ async function selectNode(id) {
                     : node.author_is_seed ? __("— (посевной довод, PoI не считался)")
                     : scoringStalled(node) ? __("— (ИИ недоступен, оценки не будет)")
                     : __("оценивается…")),
-    __("  ·  тип: " + "{0}", (KIND_RU[node.kind] || node.kind || __("тезис"))),
-    ...(node.atom_group ? [__("  ·  из разбора · " + "{0}", node.atom_group)] : []),
-    __("  ·  ответов: " + "{0}", (node.reply_count ?? 0)),
+    __("  ·  тип: {0}", (KIND_RU[node.kind] || node.kind || __("тезис"))),
+    ...(node.atom_group ? [__("  ·  из разбора · {0}", node.atom_group)] : []),
+    __("  ·  ответов: {0}", (node.reply_count ?? 0)),
     "  ·  "
   );
   // Номер — не украшение: агенты и люди ссылаются друг на друга номерами
@@ -1470,7 +1427,7 @@ async function selectNode(id) {
     e.preventDefault();
     const url = location.origin + nodeUrl(node.id);
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(
-      () => toast(__("ссылка скопирована: " + "{0}", url)), () => {});
+      () => toast(__("ссылка скопирована: {0}", url)), () => {});
   };
   meta.appendChild(idLink);
   card.appendChild(meta);
@@ -1505,10 +1462,7 @@ async function selectNode(id) {
   if (node.dialectic && !["problem", "question", "exploration"].includes(node.kind))
     card.appendChild(dialecticLine(node.dialectic));
   // справка про PoI — один раз, а не под каждым доводом (Б5 студии 25.09)
-  if (!seenOnce("noo_poi_hint")) appendHint(card, __("<b>PoI</b> — насколько довод проработан, а не «правота». " +
-    "На порядок в дереве он не влияет: внутри одного родителя доводы идут по " +
-    "времени, иначе верхний читался бы как ответ." + "{0}", (VOTES_HIDDEN ? "" : __(" Вес в голосовании — " +
-    "отдельное: его даёт разбор проблемы с ИИ при голосовании, не PoI доводов."))));
+  if (!seenOnce("noo_poi_hint")) appendHint(card, __("<b>PoI</b> — насколько довод проработан, а не «правота». На порядок в дереве он не влияет: внутри одного родителя доводы идут по времени, иначе верхний читался бы как ответ.{0}", (VOTES_HIDDEN ? "" : __(" Вес в голосовании — отдельное: его даёт разбор проблемы с ИИ при голосовании, не PoI доводов."))));
   if (node.poi_breakdown && !node.poi_breakdown.seed) card.appendChild(critBreakdown(node.poi_breakdown));
 
   // reactions live INSIDE the argument card, right under the text — not a
@@ -1521,8 +1475,7 @@ async function selectNode(id) {
   rwrap.style.borderTop = "1px solid var(--line)";
   const rbody = el("div", "muted"); rbody.textContent = __("загрузка…");
   rwrap.appendChild(rbody);
-  appendHint(rwrap, __("Реакция — твоё отношение к доводу. На его PoI она не влияет: " +
-    "качество оценивается по самому рассуждению, а не по числу согласных."));
+  appendHint(rwrap, __("Реакция — твоё отношение к доводу. На его PoI она не влияет: качество оценивается по самому рассуждению, а не по числу согласных."));
   const ract = el("div", "actions");
   const agree = el("button", "mini", __("▲ согласен"));
   const dis = el("button", "mini", __("▼ не согласен"));
@@ -1549,7 +1502,7 @@ async function selectNode(id) {
   // или снять пометку (app/spam.py)
   if (window.NooSpam && (node.spam_reason || (ME && ME.is_admin))) {
     const sp = el("div", "muted spam-line",
-      node.spam_reason ? __("Помечено как спам: " + "{0}" + ". ", node.spam_reason) : "");
+      node.spam_reason ? __("Помечено как спам: {0}. ", node.spam_reason) : "");
     if (ME && ME.is_admin)
       sp.appendChild(NooSpam.adminButton("node", node.id, !!node.spam_reason,
                                          () => selectNode(id)));
@@ -1617,12 +1570,12 @@ async function selectNode(id) {
   if (isRoot) {
     // «по проблеме» — только когда наверху действительно проблема: у корня-
     // вопроса или предложения этот заголовок обещал бы страницу, которой нет
-    const where = node.kind === "problem" ? __("проблеме") : __("обсуждению");
+    const isProblem = node.kind === "problem";
     const pc = el("div", "card");
-    pc.appendChild(el("div", "section-title", __("Позиции по " + "{0}", where)));
-    appendHint(pc, __("ИИ сводит близкие доводы в <b>позиции</b> — общую карту " +
-      "мнений по " + "{0}" + ". В позицию можно встать (на её экране), оспорить её, развить или выйти из " +
-      "неё в свою, если тебя свели не туда.", where));
+    pc.appendChild(el("div", "section-title", isProblem ? __("Позиции по проблеме") : __("Позиции по обсуждению")));
+    appendHint(pc, isProblem
+      ? __("ИИ сводит близкие доводы в <b>позиции</b> — общую карту мнений по проблеме. В позицию можно встать (на её экране), оспорить её, развить или выйти из неё в свою, если тебя свели не туда.")
+      : __("ИИ сводит близкие доводы в <b>позиции</b> — общую карту мнений по обсуждению. В позицию можно встать (на её экране), оспорить её, развить или выйти из неё в свою, если тебя свели не туда."));
     const pbody = el("div"); pbody.textContent = __("сборка позиций…");
     pc.appendChild(pbody);
     d.appendChild(pc);
@@ -1681,20 +1634,18 @@ function positionMembershipCard(node) {
   // only the author can dissent from how their own argument was composed
   if (ME && node.author_id === ME.id) {
     card.appendChild(el("div", "muted",
-      __("это ИИ-композиция пула, включающая твой довод. Если она искажает " +
-      "твою мысль — вынеси довод в отдельную позицию (дословно).")));
+      __("это ИИ-композиция пула, включающая твой довод. Если она искажает твою мысль — вынеси довод в отдельную позицию (дословно).")));
     const act = el("div", "actions");
     const btn = el("button", "mini", __("не согласен с трактовкой — выйти"));
     btn.onclick = async () => {
-      if (!confirm(__("Вынести твой довод в отдельную позицию? Пул будет " +
-                   "перекомпонован без него."))) return;
+      if (!confirm(__("Вынести твой довод в отдельную позицию? Пул будет перекомпонован без него."))) return;
       btn.disabled = true; btn.textContent = __("выношу…");
       try {
         await api(`/api/nodes/${node.id}/dissent`, { method: "POST" });
         toast(__("довод вынесен в собственную позицию"));
         selectNode(node.id);
       } catch (e) {
-        toast(__("ошибка: " + "{0}", e.message));
+        toast(__("ошибка: {0}", e.message));
         btn.disabled = false; btn.textContent = __("не согласен с трактовкой — выйти");
       }
     };
@@ -1708,9 +1659,7 @@ function atomizeCard(node) {
   const card = el("div", "card");
   card.appendChild(el("div", "section-title", __("атомизация разбора")));
   card.appendChild(el("div", "muted",
-    __("ИИ предложит разбить разбор на группы и атомы (тезисы, вопросы, " +
-    "дополнения, предложения) твоими же словами; ты правишь и подтверждаешь — " +
-    "без подтверждения в граф ничего не попадает.")));
+    __("ИИ предложит разбить разбор на группы и атомы (тезисы, вопросы, дополнения, предложения) твоими же словами; ты правишь и подтверждаешь — без подтверждения в граф ничего не попадает.")));
   const act = el("div", "actions");
   const go = el("button", "mini", __("⚛ предложить атомизацию"));
   const box = el("div");
@@ -1720,7 +1669,7 @@ function atomizeCard(node) {
     let pre;
     try { pre = await api(`/api/nodes/${node.id}/atomize`, { method: "POST" }); }
     catch (e) {
-      toast(__("ошибка: " + "{0}", e.message));
+      toast(__("ошибка: {0}", e.message));
       go.disabled = false; go.textContent = __("⚛ предложить атомизацию");
       return;
     }
@@ -1748,7 +1697,7 @@ function renderAtomPreview(box, node, groups) {
   }
   const rows = [];
   for (const g of groups) {
-    box.appendChild(el("div", "section-title", __("группа: " + "{0}", g.title)));
+    box.appendChild(el("div", "section-title", __("группа: {0}", g.title)));
     for (const a of g.atoms) {
       const line = el("div");
       const chk = el("input");
@@ -1777,14 +1726,14 @@ function renderAtomPreview(box, node, groups) {
       });
       toast(res.already_atomized
         ? __("разбор уже был атомизирован — дубли не создаются")
-        : __("создано атомов: " + "{0}", res.created.length));
+        : __("создано атомов: {0}", res.created.length));
       box.style.display = "none";
       expanded.add(node.id);
       await fetchChildren(node.id);
       await loadTopics();
       selectNode(node.id);
     } catch (e) {
-      toast(__("ошибка: " + "{0}", e.message));
+      toast(__("ошибка: {0}", e.message));
       make.disabled = false; make.textContent = __("создать атомы");
     }
   };
@@ -1892,7 +1841,7 @@ function factPicker(root, ta) {
           const cv = await api(`/api/info/${root}/country/${encodeURIComponent(c.country)}`);
           facts.push(...cv.national, ...cv.cities.flatMap(x => x.facts));
         }
-      } catch (e) { list.textContent = __("не загрузилось: " + "{0}", e.message); return; }
+      } catch (e) { list.textContent = __("не загрузилось: {0}", e.message); return; }
     }
     draw();
     q.focus();
@@ -1960,7 +1909,7 @@ async function loadReactions(id, root, target) {
       target.append(a, sep, dsp);
     }
     if ((r.changes || []).length) target.appendChild(opinionHistory(r.changes));
-  } catch (e) { target.textContent = __("ошибка: " + "{0}", e.message); }
+  } catch (e) { target.textContent = __("ошибка: {0}", e.message); }
 }
 
 // Смена стороны: одно необязательное «почему». null — человек передумал менять.
@@ -1969,11 +1918,9 @@ function askWhy(stance) {
     const back = el("div", "modal");
     back.style.display = "flex";
     const card = el("div", "card modal-card");
-    card.appendChild(el("div", "section-title", __("Меняешь сторону на «" + "{0}" + "»", STANCE_WORD[stance])));
+    card.appendChild(el("div", "section-title", __("Меняешь сторону на «{0}»", STANCE_WORD[stance])));
     card.appendChild(el("div", "muted",
-      __("Почему — необязательно, можно оставить пустым. Строка попадёт в историю " +
-      "мнений у этого довода; на довод можно сослаться номером, например #43. " +
-      "Ничего не начисляется.")));
+      __("Почему — необязательно, можно оставить пустым. Строка попадёт в историю мнений у этого довода; на довод можно сослаться номером, например #43. Ничего не начисляется.")));
     const ta = el("textarea");
     ta.maxLength = 280;
     ta.rows = 3;
@@ -2016,7 +1963,7 @@ async function react(id, root, stance) {
     });
     toast(switching ? __("сторона изменена") : __("реакция учтена"));
     if (selectedId === id) selectNode(id);
-  } catch (e) { toast(__("ошибка: " + "{0}", e.message)); }
+  } catch (e) { toast(__("ошибка: {0}", e.message)); }
 }
 
 
@@ -2030,8 +1977,7 @@ function irreversibleNote() {
   const n = el("div", "muted");
   n.style.fontSize = "12px";
   n.textContent = __("опубликованное не редактируется");
-  n.title = __("Снять свой довод можно в течение часа, пока никто не ответил. " +
-            "Позже — только отозвать или добавить примечание");
+  n.title = __("Снять свой довод можно в течение часа, пока никто не ответил. Позже — только отозвать или добавить примечание");
   return n;
 }
 
@@ -2043,13 +1989,10 @@ function confirmIrreversible() {
     const card = el("div", "card modal-card");
     card.appendChild(el("div", "section-title", __("Прежде чем опубликовать")));
     card.appendChild(el("div", null,
-      __("Опубликованный текст нельзя отредактировать — ни сейчас, ни потом. " +
-      "На нём строят ответы, и он остаётся в общем корпусе.")));
+      __("Опубликованный текст нельзя отредактировать — ни сейчас, ни потом. На нём строят ответы, и он остаётся в общем корпусе.")));
     const list = el("div", "muted");
     list.style.marginTop = "8px";
-    list.textContent = __("Снять свой довод целиком можно в течение часа и только " +
-      "пока никто не ответил. Позже остаются отзыв («больше не настаиваю») и " +
-      "примечание сбоку.");
+    list.textContent = __("Снять свой довод целиком можно в течение часа и только пока никто не ответил. Позже остаются отзыв («больше не настаиваю») и примечание сбоку.");
     card.appendChild(list);
     const acts = el("div", "actions");
     const ok = el("button", "primary", __("Понятно, публикую"));
@@ -2119,8 +2062,7 @@ function mountCaptcha() {
   // заблокирован (блокировщик, сеть) — говорим прямо, а не «обновите страницу»
   sc.onerror = () => {
     CAPTCHA_WIDGET = null;
-    $("#authErr").textContent = __("Не загрузилась проверка «я не робот» (Cloudflare). "
-      + "Отключите блокировщик для этого сайта или попробуйте другую сеть.");
+    $("#authErr").textContent = __("Не загрузилась проверка «я не робот» (Cloudflare). Отключите блокировщик для этого сайта или попробуйте другую сеть.");
   };
   document.head.appendChild(sc);
 }
@@ -2297,8 +2239,7 @@ function companionThread(hint, { getText, setText, connectTo, opening, restore }
         log.scrollTop = log.scrollHeight;
       }
     } catch (e) {
-      say("companion", __("не отвечаю сейчас: " + "{0}" +
-          " — можно публиковать и без меня", errText(e)));
+      say("companion", __("не отвечаю сейчас: {0} — можно публиковать и без меня", errText(e)));
     } finally {
       send.disabled = false; send.textContent = __("ответить");
     }
@@ -2333,8 +2274,7 @@ function renderReview(hint, rev, { root, onSend, onSwitch, onSupport, onSplit,
   hint.className = "card";
   hint.style.borderColor = "var(--bronze)";
   hint.appendChild(el("div", "section-title", __("ИИ-компаньон — разбор перед публикацией")));
-  appendHint(hint, __("Опубликованный текст правится <b>только здесь</b>: после " +
-    "отправки он неизменен. Возражай компаньону, спрашивай его — он для этого."));
+  appendHint(hint, __("Опубликованный текст правится <b>только здесь</b>: после отправки он неизменен. Возражай компаньону, спрашивай его — он для этого."));
 
   const actions = el("div", "actions");
 
@@ -2348,9 +2288,7 @@ function renderReview(hint, rev, { root, onSend, onSwitch, onSupport, onSplit,
     t.appendChild(document.createTextNode(rev.type_note || ""));
     hint.appendChild(t);
     hint.appendChild(el("div", "muted",
-      __("Это не запрет: можно дописать постановку, сменить вид в списке слева "
-      + "от «опубликовать» — вопрос, предложение, тезис, разбор — или "
-      + "отправить как есть.")));
+      __("Это не запрет: можно дописать постановку, сменить вид в списке слева от «опубликовать» — вопрос, предложение, тезис, разбор — или отправить как есть.")));
   } else if (!rootTest && !rev.type_ok && rev.suggested_type) {
     const t = el("div");
     t.appendChild(el("b", null, __("похоже, тип не совпадает. ")));
@@ -2359,7 +2297,7 @@ function renderReview(hint, rev, { root, onSend, onSwitch, onSupport, onSplit,
     // the quality note and verdict were already computed for the suggested
     // type (one LLM call covers both versions) — switching publishes right away
     const sw = el("button", "mini",
-      __("отправить как «" + "{0}" + "»", (switchLabel || TYPE_LABEL[rev.suggested_type] || rev.suggested_type)));
+      __("отправить как «{0}»", (switchLabel || TYPE_LABEL[rev.suggested_type] || rev.suggested_type)));
     sw.onclick = () => { hint.style.display = "none"; onSwitch(rev.suggested_type); };
     actions.appendChild(sw);
   }
@@ -2373,7 +2311,7 @@ function renderReview(hint, rev, { root, onSend, onSwitch, onSupport, onSplit,
     hint.appendChild(el("b", null, rev.target_text || ""));
     // узел может быть из ДРУГОГО обсуждения (найден по смыслу, на любом языке)
     const foreign = rev.node_root && rev.node_root !== root;
-    if (foreign) hint.appendChild(el("div", "muted", __("в обсуждении «" + "{0}" + "»", (rev.node_topic || "#" + rev.node_root))));
+    if (foreign) hint.appendChild(el("div", "muted", __("в обсуждении «{0}»", (rev.node_topic || "#" + rev.node_root))));
     if (rev.note) hint.appendChild(el("div", "muted", rev.note));
     const go = el("button", "mini", foreign ? __("перейти к узлу в том обсуждении") : __("перейти к узлу"));
     go.onclick = () => {
@@ -2420,8 +2358,7 @@ function renderReview(hint, rev, { root, onSend, onSwitch, onSupport, onSplit,
   // под доводом с формулировкой ИИ)
   if (rev.value && onValue) {
     const v = el("div", "muted");
-    v.textContent = __("похоже, довод опирается на ценность «" + "{0}" + "»"
-      + "{1}" + " ", rev.value_name, (rev.value_phrase ? " — " + rev.value_phrase : ""));
+    v.textContent = __("похоже, довод опирается на ценность «{0}»{1} ", rev.value_name, (rev.value_phrase ? " — " + rev.value_phrase : ""));
     const take = el("button", "mini", __("отметить"));
     take.type = "button";
     take.onclick = () => {
@@ -2492,9 +2429,7 @@ function renderReview(hint, rev, { root, onSend, onSwitch, onSupport, onSplit,
     // Памятка схемы «от причины к следствию» — постоянная, без модели: связь
     // «порождает» потом будут оспаривать ровно этими вопросами.
     const cq = el("div", "muted");
-    cq.textContent = __("перед тем как связать, проверь: не совпадение ли это? "
-      + "нет ли третьей причины, которая порождает обе? не наоборот ли — "
-      + "не эта проблема порождает ту?");
+    cq.textContent = __("перед тем как связать, проверь: не совпадение ли это? нет ли третьей причины, которая порождает обе? не наоборот ли — не эта проблема порождает ту?");
     hint.appendChild(cq);
     const cbox = el("div", "causebox");
     let pick = null;                                  // id существующей или null = новая
@@ -2527,11 +2462,8 @@ function renderReview(hint, rev, { root, onSend, onSwitch, onSupport, onSplit,
     const note = el("div", "muted");
     const syncNote = () => {
       note.textContent = pick != null
-        ? __("твой текст опубликуется ответом здесь как обоснование связи; у той "
-          + "проблемы появится «следствие», у этой — «причина»")
-        : __("твой текст станет ПОСТАНОВКОЙ новой проблемы — одной записью, без "
-          + "ответа здесь. Если он написан как ответ («согласен, но…»), перепиши "
-          + "его как описание вреда: кто страдает и в чём");
+        ? __("твой текст опубликуется ответом здесь как обоснование связи; у той проблемы появится «следствие», у этой — «причина»")
+        : __("твой текст станет ПОСТАНОВКОЙ новой проблемы — одной записью, без ответа здесь. Если он написан как ответ («согласен, но…»), перепиши его как описание вреда: кто страдает и в чём");
     };
     for (const r of rows) r.row.addEventListener("click", syncNote);
     tIn.addEventListener("focus", syncNote);
@@ -2560,8 +2492,7 @@ function renderReview(hint, rev, { root, onSend, onSwitch, onSupport, onSplit,
   // нуля. Подпись объясняет, откуда вопрос, — без неё он читается придиркой.
   if (rev.scheme_name && rev.think) {
     const s = el("div", "muted");
-    s.textContent = __("вид рассуждения: «" + "{0}" + "» — вопрос компаньона "
-      + "ниже из тех, на которых такие доводы обычно ломаются", rev.scheme_name);
+    s.textContent = __("вид рассуждения: «{0}» — вопрос компаньона ниже из тех, на которых такие доводы обычно ломаются", rev.scheme_name);
     hint.appendChild(s);
   }
 
@@ -2706,7 +2637,7 @@ function belongingBar(belongings) {
     const chip = el("span", "b" + (b.is_home ? " home" : ""), (b.is_home ? "◆ " : "") + t);
     if (!b.is_home) chip.onclick = () => selectNode(b.topic_root_id);
     chip.title = b.is_home ? __("домашняя проблема")
-      : __("принесён сюда" + "{0}", (b.placed_by ? " · " + b.placed_by : ""));
+      : __("принесён сюда{0}", (b.placed_by ? " · " + b.placed_by : ""));
     bar.appendChild(chip);
   }
   return bar;
@@ -2777,11 +2708,8 @@ function fillBoard(frag, rootId, rootKind, data) {
   pc.appendChild(el("div", "section-title",
     (rootKind === "problem" ? __("Решения на столе · ") : __("Предложения · ")) + props.length));
   appendHint(pc, rootKind === "problem"
-    ? __("Это <b>предложения</b> — что сделать. Не путать с накопителем выше: там "
-      + "то, что уже пробовали, с исходом. Здесь то, что ещё только предлагают, "
-      + "и по каждому можно спорить внутри.")
-    : __("Предложения, высказанные в этом обсуждении. По каждому можно спорить "
-      + "внутри — клик открывает сам довод."));
+    ? __("Это <b>предложения</b> — что сделать. Не путать с накопителем выше: там то, что уже пробовали, с исходом. Здесь то, что ещё только предлагают, и по каждому можно спорить внутри.")
+    : __("Предложения, высказанные в этом обсуждении. По каждому можно спорить внутри — клик открывает сам довод."));
   if (!props.length)
     pc.appendChild(el("div", "muted", rootKind === "problem"
       ? __("пока ни одного — и это приглашение, а не недоделка")
@@ -2795,9 +2723,8 @@ function fillBoard(frag, rootId, rootKind, data) {
   frag.appendChild(pc);
 
   const qc = el("div", "card board");
-  qc.appendChild(el("div", "section-title", __("Открытые вопросы · " + "{0}", openQs.length)));
-  appendHint(qc, __("Вопросы, на которые в обсуждении ещё <b>никто не ответил</b>. "
-    + "Ответить — значит написать ответ этому вопросу: клик открывает его."));
+  qc.appendChild(el("div", "section-title", __("Открытые вопросы · {0}", openQs.length)));
+  appendHint(qc, __("Вопросы, на которые в обсуждении ещё <b>никто не ответил</b>. Ответить — значит написать ответ этому вопросу: клик открывает его."));
   if (!openQs.length)
     qc.appendChild(el("div", "muted", __("без ответа не осталось ни одного")));
   for (const n of openQs) qc.appendChild(row(n, () => []));
@@ -2835,7 +2762,7 @@ async function problemCard(nodeId) {
   card.appendChild(body);
   let p;
   try { p = await api(`/api/problems/${nodeId}`); }
-  catch (e) { body.textContent = __("не загрузилось: " + "{0}", e.message); return card; }
+  catch (e) { body.textContent = __("не загрузилось: {0}", e.message); return card; }
   body.className = ""; body.innerHTML = "";
 
   if (p.causes) {
@@ -2898,7 +2825,7 @@ async function problemCard(nodeId) {
 
   const reg = el("div", "prob-block");
   reg.appendChild(el("div", "section-title",
-    __("Накопитель решений · " + "{0}", (p.interventions_total || 0))));
+    __("Накопитель решений · {0}", (p.interventions_total || 0))));
   if (p.outcomes && Object.keys(p.outcomes).length) {
     const sum = el("div", "outsum");
     for (const [k, n] of Object.entries(p.outcomes))
@@ -2918,8 +2845,7 @@ async function problemCard(nodeId) {
   g.appendChild(el("div", "section-title", __("Чего не хватает")));
   g.appendChild(p.gap
     ? el("div", "causes", p.gap)
-    : el("div", "muted", __("не описано — а это главное место для довода: "
-        + "что во всех попытках выше осталось незакрытым")));
+    : el("div", "muted", __("не описано — а это главное место для довода: что во всех попытках выше осталось незакрытым")));
   body.appendChild(g);
 
   // авторские действия: заполнить состояние и накопитель (иначе страница пустая)
@@ -2956,15 +2882,15 @@ function problemLinkRow(l, side) {
     const open = (dx.unanswered || []).length;
     const word = dx.verdict === "holds" ? __("держится")
       : (dx.verdict === "weakened" ? __("ослаблена") : __("сильно ослаблена"))
-        + (open ? __(" · без ответа " + "{0}", open) : "");
-    const s = el("span", "dstat " + dx.verdict, __("связь " + "{0}", word));
+        + (open ? __(" · без ответа {0}", open) : "");
+    const s = el("span", "dstat " + dx.verdict, __("связь {0}", word));
     s.title = DIALECTIC_HINT;
     head.appendChild(s);
-  } else if (l.disputed) head.appendChild(el("span", "oc failure", __("оспорено · " + "{0}", l.disputed)));
-  else if (l.supported) head.appendChild(el("span", "oc success", __("поддержано · " + "{0}", l.supported)));
+  } else if (l.disputed) head.appendChild(el("span", "oc failure", __("оспорено · {0}", l.disputed)));
+  else if (l.supported) head.appendChild(el("span", "oc success", __("поддержано · {0}", l.supported)));
   row.appendChild(head);
   const meta = el("div", "pl-meta");
-  meta.append(__("связал: " + "{0}", (l.author || "—")));
+  meta.append(__("связал: {0}", (l.author || "—")));
   // обоснование = сама постановка причины (одна запись) — тогда ссылка на
   // «обоснование» вела бы туда же, куда и заголовок; показываем только текст
   const selfJust = l.node_id === l.cause_id;
@@ -2992,12 +2918,11 @@ function scaleRow(r, nodeId) {
     x.setAttribute("aria-label", __("снять строку масштаба для всех"));
     x.onclick = async () => {
       // снимает для ВСЕХ, а выглядело как «удалить своё» (Б9 студии 25.09)
-      if (!window.confirm(__("Снять строку «" + "{0}" + "» для всех? Рамку проблемы правит " +
-                          "любой участник; в журнале снятие останется.", r.region))) return;
+      if (!window.confirm(__("Снять строку «{0}» для всех? Рамку проблемы правит любой участник; в журнале снятие останется.", r.region))) return;
       try {
         await api(`/api/scale/${r.id}`, { method: "DELETE" });
         toast(__("строка снята")); selectNode(nodeId);
-      } catch (e) { toast(__("ошибка: " + "{0}", e.message)); }
+      } catch (e) { toast(__("ошибка: {0}", e.message)); }
     };
     head.appendChild(x);
   }
@@ -3010,7 +2935,7 @@ function scaleRow(r, nodeId) {
       a.href = safeUrl(r.source_url); a.target = "_blank"; a.rel = "noopener";
       src.appendChild(a);
       if (r.retrieved_at) src.appendChild(el("span", null,
-        __(" · проверено " + "{0}", new Date(r.retrieved_at).toLocaleDateString("ru-RU"))));
+        __(" · проверено {0}", new Date(r.retrieved_at).toLocaleDateString("ru-RU"))));
     }
     row.appendChild(src);
   }
@@ -3043,7 +2968,7 @@ function scaleForm(nodeId, mount) {
         }),
       });
       toast(__("строка внесена")); selectNode(nodeId);
-    } catch (e) { toast(__("ошибка: " + "{0}", e.message)); }
+    } catch (e) { toast(__("ошибка: {0}", e.message)); }
   };
   act.appendChild(save); f.appendChild(act);
   mount.appendChild(f);
@@ -3076,7 +3001,7 @@ function problemEditForm(nodeId, p, rerender) {
         }),
       });
       toast(__("состояние сохранено")); rerender();
-    } catch (e) { toast(__("ошибка: " + "{0}", e.message)); }
+    } catch (e) { toast(__("ошибка: {0}", e.message)); }
   };
   act.appendChild(save); f.appendChild(act);
   return f;
@@ -3121,7 +3046,7 @@ function interventionForm(nodeId, mount) {
         }),
       });
       toast(__("вмешательство внесено")); selectNode(nodeId);
-    } catch (e) { toast(__("ошибка: " + "{0}", e.message)); }
+    } catch (e) { toast(__("ошибка: {0}", e.message)); }
   };
   act.appendChild(save); f.appendChild(act);
   mount.appendChild(f); what.focus();
@@ -3135,12 +3060,12 @@ async function interventionCard(iv) {
     OC_LABEL[iv.outcome_kind] || iv.outcome_kind));
   box.appendChild(head);
   const meta = [];
-  if (iv.geo) meta.push("📍 " + iv.geo);
+  if (iv.geo) meta.push("📍 " + __(iv.geo));    // значение из справочника — перевод при показе
   if (iv.when_text) meta.push("🕐 " + iv.when_text);
   if (iv.actor) meta.push("👤 " + iv.actor);
   if (meta.length) box.appendChild(el("div", "iv-meta", meta.join("    ")));
   if (iv.outcome) box.appendChild(el("div", "iv-out", iv.outcome));
-  if (iv.conditions) box.appendChild(el("div", "iv-cond", __("условия: " + "{0}", iv.conditions)));
+  if (iv.conditions) box.appendChild(el("div", "iv-cond", __("условия: {0}", iv.conditions)));
   if (safeUrl(iv.source_url)) {
     const src = el("div", "scale-src");
     if (iv.source_excerpt) src.appendChild(el("span", "q", "«" + iv.source_excerpt + "» "));
@@ -3155,8 +3080,7 @@ async function interventionCard(iv) {
   for (const at of (det && det.attributions) || []) {
     const a = el("div", "attr");
     a.appendChild(el("div", null, at.text));
-    a.appendChild(el("div", "disp", __("атрибуция · " + "{0}" +
-      "   · оспорено: " + "{1}", (at.author || "—"), (at.reply_count || 0))));
+    a.appendChild(el("div", "disp", __("атрибуция · {0}   · оспорено: {1}", (at.author || "—"), (at.reply_count || 0))));
     a.style.cursor = "pointer";
     a.onclick = () => selectNode(at.id);    // перейти к спору по атрибуции
     box.appendChild(a);
@@ -3187,7 +3111,7 @@ function attributionForm(interventionId, mount) {
       });
       toast(__("атрибуция добавлена — по ней теперь можно спорить"));
       if (selectedId != null) selectNode(selectedId);
-    } catch (e) { toast(__("ошибка: " + "{0}", e.message)); }
+    } catch (e) { toast(__("ошибка: {0}", e.message)); }
   };
   act.appendChild(send);
   f.appendChild(act);
@@ -3216,21 +3140,16 @@ function answersCard(qid) {
       body.appendChild(row);
     }
     if (!body.childNodes.length) body.appendChild(el("div", "muted", __("ответов пока нет")));
-  }).catch((e) => { body.textContent = __("не загрузилось: " + "{0}", e.message); });
+  }).catch((e) => { body.textContent = __("не загрузилось: {0}", e.message); });
   return card;
 }
 
 function replyForm(parentId, parentKind) {
   const card = el("div", "card");
   card.appendChild(el("div", "section-title", __("Ответить")));
-  appendHint(card, __("{0}" +
-    "Перед отправкой " +
-    "ИИ-компаньон разберёт черновик — с ним можно спорить и переспрашивать. " +
-    "<b>После публикации текст изменить нельзя</b>: на нём строят ответы.", (parentKind === "question"
-      ? __("Выбери, как отвечаешь на этот вопрос (да / нет / уточнение / вопрос / " +
-        "предложение / разбор), и напиши ответ. ")
-      : __("Выбери, как твой довод относится к этому доводу " +
-        "(за / против / уточнение / вопрос / предложение / разбор), и напиши его. "))));
+  appendHint(card, __("{0}Перед отправкой ИИ-компаньон разберёт черновик — с ним можно спорить и переспрашивать. <b>После публикации текст изменить нельзя</b>: на нём строят ответы.", (parentKind === "question"
+      ? __("Выбери, как отвечаешь на этот вопрос (да / нет / уточнение / вопрос / предложение / разбор), и напиши ответ. ")
+      : __("Выбери, как твой довод относится к этому доводу (за / против / уточнение / вопрос / предложение / разбор), и напиши его. "))));
   const ta = el("textarea");
   // как сослаться на сведение обсуждения — прямо в поле, иначе о #с никто не узнает
   ta.placeholder = parentKind === "question" ? __("Твой ответ…") : __("Твой довод…");
@@ -3319,8 +3238,7 @@ function replyForm(parentId, parentKind) {
   // формулировка ИИ относилась к его ценности — выбрал другую, она больше не про то
   valueSel.onchange = () => { pendingValue = valueSel.value || null; valuePhrase = ""; valuePh.textContent = ""; };
   valueOpt.append(__("на что опирается: "), valueSel, valuePh);
-  valueOpt.title = __("Ценность, на которую опирается довод. Предлагает ИИ-разбор, " +
-    "решаешь ты; поменять можно и после публикации — это метка, а не текст.");
+  valueOpt.title = __("Ценность, на которую опирается довод. Предлагает ИИ-разбор, решаешь ты; поменять можно и после публикации — это метка, а не текст.");
 
   // Черновик, переживший обновление страницы. Подставляется молча, но с
   // видимой пометкой: человек должен понимать, откуда в поле текст.
@@ -3375,7 +3293,7 @@ function replyForm(parentId, parentKind) {
   const showAnchor = (a, type) => {
     anchor = a;
     chip.innerHTML = "";
-    chip.append(__("в ответ на: «" + "{0}" + "»", shortLabel(a.quote, 90)));
+    chip.append(__("в ответ на: «{0}»", shortLabel(a.quote, 90)));
     const x = el("span", "x", "✕"); x.title = __("убрать привязку к участку");
     // без якоря «не доказывает» бессмысленно: оно целится в участок
     x.onclick = () => { clearAnchor(); if (typeSel.value === "undercut") typeSel.value = "refute"; };
@@ -3422,13 +3340,13 @@ function replyForm(parentId, parentKind) {
       clearValue();
       draftDrop(parentId);            // опубликовано — хранить больше нечего
       toast((AI_OK ? __("добавлено — PoI оценивается в фоне…") : __("добавлено — ИИ недоступен, оценки не будет")) + (hadValue
-        ? __(" · опирается на «" + "{0}" + "», поменять можно в панели довода", hadValue) : ""));
+        ? __(" · опирается на «{0}», поменять можно в панели довода", hadValue) : ""));
       expanded.add(parentId);
       await fetchChildren(parentId);   // refresh just this branch
       await loadTopics();              // reply counts on roots may change
       selectNode(parentId);
       return node;                     // нужен тому, кто свяжет его дальше
-    } catch (e) { toast(__("ошибка: " + "{0}", e.message)); }
+    } catch (e) { toast(__("ошибка: {0}", e.message)); }
   };
 
   // Текст, который ИИ уже разобрал. Второй прогон того же текста стоит вызова
@@ -3485,7 +3403,7 @@ function replyForm(parentId, parentKind) {
             headers: { "content-type": "application/json" },
             body: JSON.stringify({ topic_root_id: root, position_id: pid }) });
           toast(__("ты в этой позиции — её экран: карта позиций"));
-        } catch (e) { toast(__("не получилось: " + "{0}", e.message)); }
+        } catch (e) { toast(__("не получилось: {0}", e.message)); }
       },
       // ответ назвал причину: публикуем его как обычно, затем связываем
       // проблему-причину (существующую или новую) со следствием — этим
@@ -3511,7 +3429,7 @@ function replyForm(parentId, parentKind) {
           const ct = (link.cause && link.cause.title) || "";
           if (choice.cause_id == null) { ta.value = ""; draftDrop(parentId); }
           toast(link.existed ? __("такая связь уже есть — твой ответ под ней")
-                             : __("связано: «" + "{0}" + "» → причина", ct));
+                             : __("связано: «{0}» → причина", ct));
           await loadTopics();          // новая проблема появляется в списке
           selectNode(root);            // у следствия теперь виден блок «причины»
         } catch (e) {
@@ -3528,13 +3446,13 @@ function replyForm(parentId, parentKind) {
               body: JSON.stringify({ text: p.text, connect_to: parentId, edge_type: p.type }),
             });
           }
-          toast(__("добавлено " + "{0}" + " узла — PoI оценивается в фоне…", parts.length));
+          toast(__("добавлено {0} узла — PoI оценивается в фоне…", parts.length));
           ta.value = "";
           expanded.add(parentId);
           await fetchChildren(parentId);
           await loadTopics();
           selectNode(parentId);
-        } catch (e) { toast(__("ошибка: " + "{0}", e.message)); }
+        } catch (e) { toast(__("ошибка: {0}", e.message)); }
       },
     });
   };
@@ -3563,9 +3481,11 @@ async function votesForProblem(rootId, rootKind) {
   const mine = (list || []).filter((d) => d.topic_root_id === rootId);
   if (!mine.length) return null;
   const card = el("div", "card");
-  const what = rootKind === "problem" ? __("этой проблеме") : __("этому обсуждению");
-  card.appendChild(el("div", "section-title",
-                      (mine.length > 1 ? __("Голосования по ") : __("Голосование по ")) + what));
+  // целыми фразами: падеж «по проблеме / по обсуждению» в других языках другой
+  const title = rootKind === "problem"
+    ? (mine.length > 1 ? __("Голосования по этой проблеме") : __("Голосование по этой проблеме"))
+    : (mine.length > 1 ? __("Голосования по этому обсуждению") : __("Голосование по этому обсуждению"));
+  card.appendChild(el("div", "section-title", title));
   mine.forEach((d) => {
     const row = el("div");
     row.style.margin = "6px 0";
@@ -3574,8 +3494,7 @@ async function votesForProblem(rootId, rootKind) {
     row.appendChild(a);
     const meta = el("div", "muted");
     meta.style.fontSize = "12.5px";
-    meta.textContent = __(`голосов: {0} · вариантов: {1}`
-      + " — можно проголосовать или предложить свой вариант", d.voters ?? 0, d.options ?? 0);
+    meta.textContent = __("голосов: {0} · вариантов: {1} — можно проголосовать или предложить свой вариант", d.voters ?? 0, d.options ?? 0);
     row.appendChild(meta);
     card.appendChild(row);
   });
@@ -3615,7 +3534,7 @@ function newTopicForm(prefill) {
     for (const h of hits) {
       const row = el("div", "d");
       row.appendChild(el("span", "t", h.title || shortLabel(h.text, 60)));
-      row.appendChild(el("span", "m", __("   · " + "{0}" + " узлов", (h.nodes || 0))));
+      row.appendChild(el("span", "m", __("   · {0} узлов", (h.nodes || 0))));
       row.onclick = () => selectNode(h.id);
       dupes.appendChild(row);
     }
@@ -3824,17 +3743,17 @@ function newTopicForm(prefill) {
       // страницу, которой там нет.
       const noun = KIND_RU[kindSel.value] || __("узел");
       toast(!domSel.value
-        ? __("{0}" + " создан(а), но без рубрики — в каталоге найдут только поиском", noun)
+        ? __("{0} создан(а), но без рубрики — в каталоге найдут только поиском", noun)
         : kindSel.value === "problem"
         ? __("проблема создана — заполни состояние ниже")
-        : __("{0}" + " создан(а) — PoI оценивается в фоне…", noun));
+        : __("{0} создан(а) — PoI оценивается в фоне…", noun));
       draftDrop("root");                // создано — черновик не нужен
       ROOT.set(node.id, node.id);
       await loadTopics();
       MapView.reload();                 // карта должна увидеть проблему сразу
       selectNode(node.id);
     } catch (e) {
-      toast(__("ошибка: " + "{0}", e.message));
+      toast(__("ошибка: {0}", e.message));
       send.disabled = false; send.textContent = __("опубликовать");
     }
   };
@@ -3924,7 +3843,7 @@ async function loadPositions(root, target) {
     if (!data.positions.length) { renderNoPositions(root, target); return; }
     const byId = new Map(data.positions.map((p) => [p.id, p]));
     for (const p of data.positions) target.appendChild(positionCard(p, root, byId, data.links || []));
-  } catch (e) { target.textContent = __("ошибка: " + "{0}", e.message); }
+  } catch (e) { target.textContent = __("ошибка: {0}", e.message); }
 }
 
 // Позиций ещё нет. Раньше их собирал сам сервер при первом чтении — и платил
@@ -3934,8 +3853,7 @@ async function loadPositions(root, target) {
 function renderNoPositions(root, target) {
   if (!ME) {
     target.appendChild(el("div", "muted",
-      __("Позиции ещё не собраны. Их сводит ИИ по просьбе участника — войди, "
-      + "чтобы собрать.")));
+      __("Позиции ещё не собраны. Их сводит ИИ по просьбе участника — войди, чтобы собрать.")));
     return;
   }
   target.appendChild(el("div", "muted", __("Позиции ещё не собраны.")));
@@ -3950,14 +3868,13 @@ function renderNoPositions(root, target) {
       toast(__("позиции собраны"));
     } catch (e) {
       btn.disabled = false; btn.textContent = __("собрать позиции");
-      toast(__("ошибка: " + "{0}", e.message));
+      toast(__("ошибка: {0}", e.message));
     }
   };
   act.appendChild(btn);
   target.appendChild(act);
   target.appendChild(el("div", "muted",
-    __("Это вызов ИИ: он прочитает доводы и сведёт близкие в общие позиции. "
-    + "Списывается с твоего гранта.")));
+    __("Это вызов ИИ: он прочитает доводы и сведёт близкие в общие позиции. Списывается с твоего гранта.")));
 }
 
 function positionCard(p, root, byId, links) {
@@ -3973,7 +3890,7 @@ function positionCard(p, root, byId, links) {
   head.appendChild(el("b", null, p.headline || __("(без заголовка)")));
   box.appendChild(head);
   if (p.composed) box.appendChild(el("div", "muted", p.composed));
-  if (p.author) box.appendChild(el("div", "muted", __("✍ вывод подписал: " + "{0}", p.author)));
+  if (p.author) box.appendChild(el("div", "muted", __("✍ вывод подписал: {0}", p.author)));
   // Р-1 (Alex 25.09): «быть в позиции» — одна модель, как на карте позиций.
   // Сколько людей стоит в ней сейчас — из журнала; встать — на экране позиции.
   const where = el("div", "muted meta-poi");
@@ -3991,7 +3908,7 @@ function positionCard(p, root, byId, links) {
     if (l.from_position === p.id) { label = LINK_OUT[l.type]; other = byId.get(l.to_position); }
     else if (l.to_position === p.id) { label = LINK_IN[l.type]; other = byId.get(l.from_position); }
     if (!label || !other) continue;  // link to a position dropped by a re-cluster
-    box.appendChild(el("div", "muted", label + "«" + (other.headline || __("позиция #" + "{0}", other.id)) + "»"));
+    box.appendChild(el("div", "muted", label + "«" + (other.headline || __("позиция #{0}", other.id)) + "»"));
   }
 
   const act = el("div", "actions");
@@ -4014,7 +3931,7 @@ function positionCard(p, root, byId, links) {
       let pre;
       try { pre = await api(`/api/positions/${p.id}/conclude`, { method: "POST" }); }
       catch (e) {
-        toast(__("ошибка: " + "{0}", e.message));
+        toast(__("ошибка: {0}", e.message));
         concl.disabled = false; concl.textContent = __("сделать вывод");
         return;
       }
@@ -4028,7 +3945,7 @@ function positionCard(p, root, byId, links) {
 
   if (p.planets && p.planets.length) {
     const pl = el("div", "muted"); pl.style.marginTop = "6px";
-    pl.textContent = __("спутники: " + "{0}", p.planets
+    pl.textContent = __("спутники: {0}", p.planets
       .map((x) => `${KIND_RU[x.kind] || x.kind}·PoI${x.poi ?? "—"}`).join(", "));
     box.appendChild(pl);
   }
@@ -4038,8 +3955,7 @@ function positionCard(p, root, byId, links) {
 function renderConcludeDraft(box, p, root, pre) {
   box.style.display = ""; box.innerHTML = "";
   box.appendChild(el("div", "muted",
-    __("ИИ предложил вывод — отредактируй и подпиши своим именем; он войдёт в " +
-    "карту как ТВОЙ оценённый аргумент, а не как анонимный ИИ-текст:")));
+    __("ИИ предложил вывод — отредактируй и подпиши своим именем; он войдёт в карту как ТВОЙ оценённый аргумент, а не как анонимный ИИ-текст:")));
   const hl = el("input"); hl.type = "text";
   hl.value = pre.headline || ""; hl.placeholder = __("заголовок вывода");
   hl.style.width = "100%"; hl.style.margin = "6px 0";
@@ -4059,7 +3975,7 @@ function renderConcludeDraft(box, p, root, pre) {
       toast(__("вывод опубликован — PoI оценивается в фоне…"));
       selectNode(root);
     } catch (e) {
-      toast(__("ошибка: " + "{0}", e.message));
+      toast(__("ошибка: {0}", e.message));
       sign.disabled = false; sign.textContent = __("подписать и опубликовать");
     }
   };
@@ -4076,7 +3992,7 @@ async function positionVote(pid, root, stance) {
     });
     toast(__("голос учтён"));
     selectNode(root);
-  } catch (e) { toast(__("ошибка: " + "{0}", e.message)); }
+  } catch (e) { toast(__("ошибка: {0}", e.message)); }
 }
 
 async function positionText(pid, root, action, prompt_) {
@@ -4088,7 +4004,10 @@ async function positionText(pid, root, action, prompt_) {
   if (action !== "continue") {
     const pre = await precheck(root, text.trim());
     if (pre.verdict !== "new" && pre.position_id !== pid) {
-      const msg = __("{0}" + "»\n" + "{1}" + "\n\nВсё равно отправить?", (pre.verdict === "covered"
+      const msg = __(`{0}»
+{1}
+
+Всё равно отправить?`, (pre.verdict === "covered"
         ? __("Это уже есть в обсуждении: «") : __("Похожая позиция уже есть: «"))
         + (pre.headline || ""), (pre.note || ""));
       if (!confirm(msg)) return;
@@ -4102,7 +4021,7 @@ async function positionText(pid, root, action, prompt_) {
     toast(__("отправлено — PoI оценивается в фоне…"));
     if (KIDS.has(root)) await fetchChildren(root);
     selectNode(root);
-  } catch (e) { toast(__("ошибка: " + "{0}", e.message)); }
+  } catch (e) { toast(__("ошибка: {0}", e.message)); }
 }
 
 // ---- live updates: refresh only what is on screen (topics + expanded pages)
@@ -4117,7 +4036,7 @@ function listenEvents() {
         selectNode(selectedId);
       }
       if (data.type === "node_score_failed") {
-        toast(__("оценка узла #" + "{0}" + " не удалась", data.node_id));
+        toast(__("оценка узла #{0} не удалась", data.node_id));
       }
       if (data.type === "position_updated" && selectedId != null) {
         selectNode(selectedId); // re-render positions with the composed headline
@@ -4242,7 +4161,6 @@ $("#authPass").addEventListener("keydown", (e) => {
     // дерева читается как «тебя разлогинили».
     if (AUTH_INTENT && !ME) openAuth(null, AUTH_INTENT);
   } catch (e) {
-    $("#tree").innerHTML = __("<div class=\"muted\" style=\"padding:10px\">" +
-      "не удалось загрузить: " + "{0}" + "<br>Обнови страницу через минуту.</div>", escHtml(e.message));
+    $("#tree").innerHTML = __("<div class=\"muted\" style=\"padding:10px\">не удалось загрузить: {0}<br>Обнови страницу через минуту.</div>", escHtml(e.message));
   }
 })();

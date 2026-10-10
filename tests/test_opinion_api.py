@@ -82,7 +82,7 @@ def _crowd(w, moves):
 
 def test_cold_start_then_map(world):
     c, root, pids, others = world["c"], world["root"], world["pids"], world["others"]
-    r = c.get(f"/api/opinion/topic/{root}").json()
+    r = c.get(f"/api/opinion/topic/{root}", headers={"Accept-Language": "ru"}).json()
     assert r["cold_start"] is True and r["positions"] == []
     assert r["forming_positions"] == 3
     # складывающиеся позиции видны, иначе встать в них не из чего

@@ -16,7 +16,7 @@ async function post(path, body) {
   });
   let data = null;
   try { data = await r.json(); } catch (_) { /* пустой ответ */ }
-  if (!r.ok) throw new Error((data && data.detail) || (__("ошибка " + "{0}", r.status)));
+  if (!r.ok) throw new Error((data && data.detail) || (__("ошибка {0}", r.status)));
   return data;
 }
 

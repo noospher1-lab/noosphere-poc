@@ -71,7 +71,7 @@ async function boot() {
     }
   } catch (e) {
     $("#topic").innerHTML = __("<option value=\"\">— не удалось загрузить список —</option>");
-    err(__("Обсуждения не загрузились: " + "{0}", e.message));
+    err(__("Обсуждения не загрузились: {0}", e.message));
   }
 }
 
@@ -100,7 +100,7 @@ async function submit() {
     showResult(view);
     $("#form").classList.add("hidden");
   } catch (e) {
-    err(__("Не получилось: " + "{0}", e.message));
+    err(__("Не получилось: {0}", e.message));
     btn.disabled = false;
     btn.textContent = restore;
   }

@@ -33,7 +33,7 @@ function renderVotes(votes) {
         {4}
         · {5}</div>
       {6}
-    </div>`, esc(v.question), opts, w, esc(st), v.dialogue_score != null ? __("· понимание " + "{0}" + "/100 ", esc(v.dialogue_score)) : "", when(v.cast_at), why);
+    </div>`, esc(v.question), opts, w, esc(st), v.dialogue_score != null ? __("· понимание {0}/100 ", esc(v.dialogue_score)) : "", when(v.cast_at), why);
   }).join("");
   $("#votesCard").classList.remove("hidden");
 }
@@ -119,7 +119,7 @@ async function load() {
     if (!r.ok) throw new Error(await r.text());
     p = await r.json();
   } catch (e) {
-    $("#err").textContent = __("Не удалось загрузить кабинет: " + "{0}", e.message);
+    $("#err").textContent = __("Не удалось загрузить кабинет: {0}", e.message);
     $("#err").classList.remove("hidden");
     return;
   }
@@ -187,7 +187,7 @@ function renderPoints(p) {
   // месте неверен: место есть, сравнивать пока не с кем.
   // без баллов в рейтинге тебя ещё нет — «8 из 7» (дизайн 25.09) было ошибкой
   $("#ptRank").textContent = !(p.total > 0) ? "—"
-                           : p.players > 1 ? __("{0}" + " из " + "{1}", Math.min(p.rank, p.players), p.players) : "1";
+                           : p.players > 1 ? __("{0} из {1}", Math.min(p.rank, p.players), p.players) : "1";
   $("#ptStreak").textContent = p.streak || 0;
   const done = p.milestones.filter((m) => m.done).length;
   $("#ptDone").textContent = done + " / " + p.milestones.length;
@@ -200,8 +200,7 @@ function renderPoints(p) {
 
   const box = $("#ptRecent");
   if (!p.recent.length) {
-    box.innerHTML = __("<p class=\"muted\" style=\"margin:0\">Пока пусто. Начисления"
-      + " появятся после первого действия в графе.</p>");
+    box.innerHTML = __("<p class=\"muted\" style=\"margin:0\">Пока пусто. Начисления появятся после первого действия в графе.</p>");
   } else {
     box.innerHTML = p.recent.map((r) => {
       const key = r.kind === "milestone" && r.payload && r.payload.key;
@@ -252,8 +251,7 @@ async function loadAccount() {
   else { tag.textContent = __("не подтверждена"); tag.className = "acc-tag no"; }
   const pend = $("#accPending");
   if (acc.pending_email_masked) {
-    pend.textContent = __("Ждём подтверждения нового адреса: " + "{0}" +
-      ". Пока ссылка не открыта, аккаунт остаётся на прежнем.", acc.pending_email_masked);
+    pend.textContent = __("Ждём подтверждения нового адреса: {0}. Пока ссылка не открыта, аккаунт остаётся на прежнем.", acc.pending_email_masked);
     pend.classList.remove("hidden");
   } else {
     pend.classList.add("hidden");
@@ -272,7 +270,7 @@ async function accPost(url, body) {
     body: JSON.stringify(body),
   });
   const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(d.detail || (__("ошибка " + "{0}", r.status)));
+  if (!r.ok) throw new Error(d.detail || (__("ошибка {0}", r.status)));
   return d;
 }
 

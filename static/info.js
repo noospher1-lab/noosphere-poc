@@ -99,13 +99,13 @@ document.addEventListener("click", async (e) => {
   b.disabled = true;
   const r = await fetch(`/api/admin/spam/fact/${id}`, { method: "POST", credentials: "same-origin",
     headers: { "content-type": "application/json" }, body: JSON.stringify({ spam: !isSpam, reason }) });
-  if (r.ok) location.reload(); else { b.disabled = false; alert(__("Не получилось: " + "{0}", r.status)); }
+  if (r.ok) location.reload(); else { b.disabled = false; alert(__("Не получилось: {0}", r.status)); }
 });
 
 function factCard(f, ctx) {
   // в общей части не повторять «ЕС и международное право», в стране — её имя
   const where = [ctx === "country" ? null : (f.country ? __(f.country) : null), f.city, f.office, f.place_note].filter(Boolean).join(" · ");
-  const extra = [f.applies_to && __("кого касается: " + "{0}", f.applies_to), f.when_text && __("когда: " + "{0}", f.when_text)]
+  const extra = [f.applies_to && __("кого касается: {0}", f.applies_to), f.when_text && __("когда: {0}", f.when_text)]
     .filter(Boolean).join(" · ");
   const meta = [where, extra].filter(Boolean).join(" · ");
   const src = safeUrl(f.source_url)
@@ -505,7 +505,7 @@ function renderAdd() {
       <p class="msg" id="add-msg"></p>
     </div>
     <div id="step2" hidden></div>
-    <p class="msg" id="pub-msg"></p>`, PRESET_COUNTRY ? __("Страна: " + "{0}", esc(PRESET_COUNTRY)) : "", CFG.ai ? "" : " hidden", CFG.ai ? "" : " primary");
+    <p class="msg" id="pub-msg"></p>`, PRESET_COUNTRY ? __("Страна: {0}", esc(PRESET_COUNTRY)) : "", CFG.ai ? "" : " hidden", CFG.ai ? "" : " primary");
   if (FLASH) { const m = $("#pub-msg"); m.className = "msg " + FLASH.cls; m.innerHTML = FLASH.html; FLASH = null; }
   // ИИ выключен — свободный рассказ разложить некому: сразу поля (текст над
   // формой говорит то же самое)
@@ -523,11 +523,9 @@ function renderAdd() {
     try {
       const r = await api(`/api/info/${ROOT}/intake`, { method: "POST", body: { text, url: url || null } });
       msg.textContent = r.ok
-        ? __("ИИ заполнил подсвеченные поля — проверьте каждое, он мог ошибиться." + "{0}" +
-          "{1}", (r.removed_personal ? __(" Личные данные убраны.") : ""), (r.page_read === false ? __(" Страницу по ссылке открыть не удалось — выдержку вставьте сами.") : ""))
+        ? __("ИИ заполнил подсвеченные поля — проверьте каждое, он мог ошибиться.{0}{1}", (r.removed_personal ? __(" Личные данные убраны.") : ""), (r.page_read === false ? __(" Страницу по ссылке открыть не удалось — выдержку вставьте сами.") : ""))
         : __("ИИ недоступен — заполните поля сами.");
-      if (r.same_source?.length) msg.textContent += __(" По этой ссылке уже есть: " +
-        "{0}" + " — возможно, достаточно отметить «у меня так же».", r.same_source.map(x => "#с" + x.id + " «" + x.title + "»").join("; "));
+      if (r.same_source?.length) msg.textContent += __(" По этой ссылке уже есть: {0} — возможно, достаточно отметить «у меня так же».", r.same_source.map(x => "#с" + x.id + " «" + x.title + "»").join("; "));
       // если разбор ничего не дал, рассказ человека не пропадает — уходит в пояснение
       const d = r.draft || {};
       if (!d.title && !d.body) d.body = text;
@@ -621,8 +619,7 @@ async function publishFact(body, b, msg) {
       // и дать опубликовать всё равно
       const d = e.extra.duplicate;
       msg.className = "msg";
-      msg.innerHTML = __("{0}" + ` <a href="#f{1}" data-go="{2}">открыть #с{3}</a> ` +
-        `<button class="btn" type="button" data-force>Опубликовать всё равно</button>`, esc(e.message), d, d, d);
+      msg.innerHTML = __("{0} <a href=\"#f{1}\" data-go=\"{2}\">открыть #с{3}</a> <button class=\"btn\" type=\"button\" data-force>Опубликовать всё равно</button>", esc(e.message), d, d, d);
       msg.querySelector("[data-go]").onclick = (ev) => { ev.preventDefault(); reveal(String(d)); };
       msg.querySelector("[data-force]").onclick = () => publishFact({ ...body, force: true }, b, msg);
       return;
@@ -641,7 +638,7 @@ async function publishFact(body, b, msg) {
   try { COUNTRIES = (await api("/api/taxonomy")).countries; } catch { COUNTRIES = []; }
   try { VIEW = await api(`/api/info/${ROOT}`); }
   catch (e) { $("main").innerHTML = `<p class="msg err">${esc(e.message)}</p>`; return; }
-  document.title = __("Noosphere — сведения: " + "{0}", VIEW.topic.title);
+  document.title = __("Noosphere — сведения: {0}", VIEW.topic.title);
   render();
   if (SINGLE) await openCountry(VIEW.countries[0].country, false);
   await followHash();

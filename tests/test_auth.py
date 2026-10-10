@@ -197,7 +197,7 @@ def test_registration_is_finished_by_confirming_the_address(monkeypatch):
     # аккаунту, поэтому и проверять надо именно её
     links = []
     monkeypatch.setattr(mail, "send_verification",
-                        lambda to, link: links.append(link) or True)
+                        lambda to, link, lang="ru": links.append(link) or True)
     monkeypatch.setattr(main, "INVITE_REQUIRED", False)
     db.DATABASE_URL = TEST_DB
 
@@ -214,7 +214,7 @@ def test_registration_is_finished_by_confirming_the_address(monkeypatch):
         r = c.post("/api/auth/login",
                    json={"username": "fresh", "password": "secret12345"})
         assert r.status_code == 403
-        assert "не подтверждён" in r.json()["detail"]
+        assert "не подтверждён" in r.json()["source"]   # detail — на языке запроса
 
         # письмо можно попросить заново, не имея сессии
         assert c.post("/api/auth/verify/resend", json={

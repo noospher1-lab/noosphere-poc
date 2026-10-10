@@ -18,8 +18,7 @@
     const t = document.createElement("span");
     t.className = "spam-tag";
     t.textContent = __("спам");
-    t.title = __("Помечено как спам: " + "{0}" +
-      ". Видно, потому что антиспам выключен или это ваше.", (reason || __("без причины")));
+    t.title = __("Помечено как спам: {0}. Видно, потому что антиспам выключен или это ваше.", (reason || __("без причины")));
     return t;
   }
 
@@ -44,7 +43,7 @@
       });
       b.disabled = false;
       if (r.ok && done) done();
-      else if (!r.ok) alert(__("Не получилось: " + "{0}", r.status));
+      else if (!r.ok) alert(__("Не получилось: {0}", r.status));
     };
     return b;
   }

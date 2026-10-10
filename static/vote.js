@@ -43,18 +43,16 @@ async function renderList() {
   $("#list").classList.remove("hidden");
   let rows = [];
   try { rows = await api("/api/decisions?status=all"); }
-  catch (e) { err(__("Список не загрузился: " + "{0}", e.message)); }
+  catch (e) { err(__("Список не загрузился: {0}", e.message)); }
   const open = rows.filter((d) => d.status === "open");
   const closed = rows.filter((d) => d.status === "closed");
 
   $("#list-body").innerHTML = open.length
     ? open.map(voteCard).join("")
-    : __("<div class=\"note\">Пока нет открытых голосований. "
-      + "<a href=\"/create-vote.html\">Создай первое</a>.</div>");
+    : __("<div class=\"note\">Пока нет открытых голосований. <a href=\"/create-vote.html\">Создай первое</a>.</div>");
 
   $("#list-closed").innerHTML = closed.length
-    ? __("<div class=\"sec-h\" style=\"margin-top:26px\">Завершённые</div>"
-      + "{0}", closed.map(voteCard).join(""))
+    ? __("<div class=\"sec-h\" style=\"margin-top:26px\">Завершённые</div>{0}", closed.map(voteCard).join(""))
     : "";
 }
 
@@ -85,7 +83,7 @@ function renderControls(view) {
     b.onclick = async () => {
       b.disabled = true;
       try { await api(`/api/decisions/${d.id}/close`, {}); location.reload(); }
-      catch (e) { err(__("Не удалось закрыть: " + "{0}", e.message)); b.disabled = false; }
+      catch (e) { err(__("Не удалось закрыть: {0}", e.message)); b.disabled = false; }
     };
     ctl.appendChild(b);
   }
@@ -102,7 +100,7 @@ function renderControls(view) {
         const r = await fetch(`/api/decisions/${d.id}`, { method: "DELETE" });
         if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.status);
         location.href = "/vote.html";
-      } catch (e) { err(__("Не удалось удалить: " + "{0}", e.message)); del.disabled = false; }
+      } catch (e) { err(__("Не удалось удалить: {0}", e.message)); del.disabled = false; }
     };
     ctl.appendChild(del);
   }
@@ -179,7 +177,7 @@ async function addOwnOption() {
               { label, origin: "proposed" });
     await loadDetail(D.decision.id);
   } catch (e) {
-    err(__("Не удалось добавить вариант: " + "{0}", e.message));
+    err(__("Не удалось добавить вариант: {0}", e.message));
     btn.disabled = false;
   }
 }
@@ -194,7 +192,7 @@ async function castVote() {
     const done = $("#cast-done");
     done.classList.remove("hidden");
     done.innerHTML = __(`✓ Голос учтён, вес <span class="weight-badge">{0}</span>. Спасибо!`, esc(res.weight));
-  } catch (e) { err(__("Не удалось проголосовать: " + "{0}", e.message)); btn.disabled = false; }
+  } catch (e) { err(__("Не удалось проголосовать: {0}", e.message)); btn.disabled = false; }
 }
 
 // ---------- ПОДГОТОВКА (диалог) ----------
@@ -246,7 +244,7 @@ function renderPrepare() {
         <button class="btn" id="send">Отправить</button></div>`);
     const canFinalize = DLG.user_turns >= DLG.min_turns;
     html += `<button class="btn primary" id="finalize" style="margin-top:10px" ${canFinalize ? "" : "disabled"}>
-        ${canFinalize ? __("Готов — оценить и открыть голос") : __(`Ещё минимум {0} ход(а)`, +(DLG.min_turns - DLG.user_turns) || 0)}</button>`;
+        ${canFinalize ? __("Готов — оценить и открыть голос") : __n(+(DLG.min_turns - DLG.user_turns) || 0, "Ещё минимум {0} ход", "Ещё минимум {0} хода", "Ещё минимум {0} ходов")}</button>`;
   }
   box.innerHTML = html;
   $("#chat") && ($("#chat").scrollTop = $("#chat").scrollHeight);
@@ -268,7 +266,7 @@ function busy(text) {
 async function startDialogue() {
   busy(__("ИИ читает срез спора и открывает разговор…"));
   try { DLG = await api(`/api/decisions/${D.decision.id}/dialogue/start`, {}); }
-  catch (e) { err(__("Не удалось начать: " + "{0}", e.message)); }
+  catch (e) { err(__("Не удалось начать: {0}", e.message)); }
   renderPrepare(); renderVote(D);
 }
 async function sendMessage() {
@@ -276,7 +274,7 @@ async function sendMessage() {
   if (!text) return;
   busy(__("Собеседник думает…"));
   try { DLG = await api(`/api/decisions/${D.decision.id}/dialogue/message`, { text }); }
-  catch (e) { err(__("Сообщение не прошло: " + "{0}", e.message)); }
+  catch (e) { err(__("Сообщение не прошло: {0}", e.message)); }
   renderPrepare();
 }
 async function informOffer(accept) {
@@ -288,7 +286,7 @@ async function informOffer(accept) {
 async function finalize() {
   busy(__("Судья перечитывает разбор и ставит вес…"));
   try { DLG = await api(`/api/decisions/${D.decision.id}/dialogue/finalize`, {}); }
-  catch (e) { err(__("Оценка не прошла: " + "{0}", e.message)); }
+  catch (e) { err(__("Оценка не прошла: {0}", e.message)); }
   renderPrepare(); renderVote(D);
 }
 
@@ -297,7 +295,7 @@ async function boot() {
   try { ME = await api("/api/auth/me"); } catch (_) {}
   if (ME && ME.name) $("#user").textContent = ME.name;
   const id = qs.get("id");
-  if (id) { try { await loadDetail(Number(id)); } catch (e) { err(__("Голосование не найдено: " + "{0}", e.message)); renderList(); } }
+  if (id) { try { await loadDetail(Number(id)); } catch (e) { err(__("Голосование не найдено: {0}", e.message)); renderList(); } }
   else renderList();
 }
 boot();

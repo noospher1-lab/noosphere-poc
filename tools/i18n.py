@@ -8,6 +8,7 @@
     python tools/i18n.py import КОД ФАЙЛ    # влить переведённый todo-файл в locales/КОД.json
     python tools/i18n.py new КОД "Название" # добавить язык
     python tools/i18n.py lint               # русский текст в JS мимо __()
+    python tools/i18n.py stamp tos.en.html  # перевод документа сверен с исходником
 
 Откуда берутся строки:
   web    — static/*.js: вызовы __("…") и __n(n, "одна", "две", "пять");
@@ -401,7 +402,19 @@ def vocab():
         web += [v["name"]]                            # имя ценности и в вебе бывает строкой
     # разделы сведений — подписи, которые сами люди выбирают из списка
     web += ["Закон-основание", "Права и равенство", "Масштаб", "Продление защиты",
-            "Переход на вид на жительство", "Оспаривание в суде"]
+            "Переход на вид на жительство", "Оспаривание в суде", "Что делать"]
+    # имена на карте сведений (static/info-map.js): кроме стран таксономии там
+    # есть территории (Гренландия, Джерси…) — подпись переводит info.js при показе
+    imap = STATIC / "info-map.js"
+    if imap.exists():
+        web += re.findall(r'"([А-Яа-яЁё][^"]*)":\{"d"', imap.read_text(encoding="utf-8"))
+    # темы тренажёра (app/dialogue.py): веб показывает их через __()
+    topics = py_constant(APP / "dialogue.py", "TOPICS")
+    web += [t["title"] for t in topics or []]
+    # метка вида узла на карте мнений приходит с сервера как значение
+    kind = py_constant(APP / "opinion_db.py", "KIND_LABEL")
+    if isinstance(kind, dict):
+        web += list(kind.values())
     for m in points.MILESTONES:
         server += [m["title"], m["hint"]]
     cap = py_constant(APP / "opinion_db.py", "CAPTION")
@@ -411,7 +424,8 @@ def vocab():
 
 
 # ------------------------------------------------------------------ команды
-def extract():
+def collect() -> dict:
+    """Все исходные строки проекта: {"web": {ключ: {where, plural?}}, "server": …}."""
     web: dict[str, dict] = {}
     server: dict[str, dict] = {}
 
@@ -443,7 +457,12 @@ def extract():
         add(web, k, "vocab")
     for k in vs:
         add(server, k, "vocab")
-    data = {"web": dict(sorted(web.items())), "server": dict(sorted(server.items()))}
+    return {"web": dict(sorted(web.items())), "server": dict(sorted(server.items()))}
+
+
+def extract():
+    data = collect()
+    web, server = data["web"], data["server"]
     (LOCALES / "source.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"web: {len(web)} строк, server: {len(server)} → locales/source.json")
 
@@ -472,6 +491,44 @@ def _problems(src_key: str, val, plural: bool) -> list[str]:
     return out
 
 
+DOC_STAMP = re.compile(r'<meta name="i18n-source" content="([^" ]+) sha256:([0-9a-f]+)"\s*/?>')
+
+
+def doc_hash(name: str) -> str:
+    import hashlib
+    return hashlib.sha256((STATIC / name).read_bytes()).hexdigest()[:16]
+
+
+def doc_status(name: str, code: str) -> str | None:
+    """Перевод документа целиком: None — в порядке, иначе что не так."""
+    stem, ext = name.rsplit(".", 1)
+    path = STATIC / f"{stem}.{code}.{ext}"
+    if not path.exists():
+        return f"нет {path.name}"
+    m = DOC_STAMP.search(path.read_text(encoding="utf-8"))
+    if not m:
+        return f"{path.name}: нет отметки <meta name=\"i18n-source\"> — tools/i18n.py stamp {path.name}"
+    if m.group(2) != doc_hash(name):
+        return (f"{path.name} устарел: {name} изменился после перевода — "
+                f"обновите текст, затем tools/i18n.py stamp {path.name}")
+    return None
+
+
+def stamp(fname: str):
+    """Отметить перевод документа как сверенный с текущим исходником."""
+    path = STATIC / Path(fname).name
+    stem, code, ext = path.name.rsplit(".", 2)
+    src = f"{stem}.{ext}"
+    if not (STATIC / src).exists():
+        sys.exit(f"нет исходника {src}")
+    text = path.read_text(encoding="utf-8")
+    tag = f'<meta name="i18n-source" content="{src} sha256:{doc_hash(src)}" />'
+    text = DOC_STAMP.sub(tag, text) if DOC_STAMP.search(text) else \
+        text.replace('<meta charset="utf-8" />', '<meta charset="utf-8" />\n' + tag, 1)
+    path.write_text(text, encoding="utf-8")
+    print(f"{path.name}: сверен с {src}")
+
+
 def check(codes: list[str]):
     src = load(LOCALES / "source.json")
     if not src:
@@ -493,6 +550,10 @@ def check(codes: list[str]):
             for k, p in issues[:15]:
                 print(f"     ! {p}: {k[:80]}")
             bad += len(missing) + len(issues)
+        for doc in sorted(WHOLE_DOCS):
+            problem = doc_status(doc, code)
+            print(f"  {'doc':6} {doc:22} {problem or 'перевод сверен с исходником'}")
+            bad += bool(problem)
     return bad
 
 
@@ -578,13 +639,17 @@ def main(argv):
     if cmd == "extract":
         extract()
     elif cmd == "check":
-        return 1 if check(rest) and "--strict" in rest else 0
+        codes = [a for a in rest if not a.startswith("--")]
+        return 1 if check(codes) and "--strict" in rest else 0
     elif cmd == "export":
         export(rest[0], "--all" in rest)
     elif cmd == "import":
         do_import(rest[0], Path(rest[1]))
     elif cmd == "new":
         new(rest[0], rest[1] if len(rest) > 1 else rest[0])
+    elif cmd == "stamp":
+        for f in rest:
+            stamp(f)
     elif cmd == "lint":
         return 1 if lint() else 0
     else:

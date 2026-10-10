@@ -183,10 +183,10 @@
 
   function statChips(g, x, y, maxW, s) {
     const chips = [];
-    if (s.unanswered) chips.push([__("без ответа " + "{0}", s.unanswered), "chip unanswered"]);
-    if (s.open) chips.push([__("открытых вопросов " + "{0}", s.open), "chip open"]);
-    if (s.holds) chips.push([__("держатся " + "{0}", s.holds), "chip holds"]);
-    chips.push([s.replies ? __("ответов " + "{0}", s.replies) : __("ответов нет"), "chip dim"]);
+    if (s.unanswered) chips.push([__("без ответа {0}", s.unanswered), "chip unanswered"]);
+    if (s.open) chips.push([__("открытых вопросов {0}", s.open), "chip open"]);
+    if (s.holds) chips.push([__("держатся {0}", s.holds), "chip holds"]);
+    chips.push([s.replies ? __("ответов {0}", s.replies) : __("ответов нет"), "chip dim"]);
     let cx = x;
     for (const [label, cls] of chips) {
       const w = width(label, FONT_SMALL);
@@ -203,7 +203,7 @@
     wrap(p.title, FONT_TITLE, M.cw - 28, 2).forEach((line, i) => text(g, 14, 42 + i * 18, line, "ptitle"));
     statChips(g, 14, M.ch - 12, M.cw - 28, p.summary);
     const t = svgEl("title", {}, g);
-    t.textContent = __("{0}" + " — открыть обсуждение", p.title);
+    t.textContent = __("{0} — открыть обсуждение", p.title);
     onActivate(g, () => go({ problem: p.id }));
     return g;
   }
@@ -266,9 +266,8 @@
       }
       const path = svgEl("path", { d, class: cls, "marker-end": "url(#arrow)" }, edges);
       const t = svgEl("title", {}, path);
-      t.textContent = __("порождает" + "{0}", (l.verdict && l.verdict !== "untested"
-        ? __(" · связь " + "{0}"
-          + "{1}", ({ holds: __("держится"), weakened: __("ослаблена"), shaken: __("сильно ослаблена") }[l.verdict] || ""), (l.unanswered ? __(" · без ответа " + "{0}", l.unanswered) : ""))
+      t.textContent = __("порождает{0}", (l.verdict && l.verdict !== "untested"
+        ? __(" · связь {0}{1}", ({ holds: __("держится"), weakened: __("ослаблена"), shaken: __("сильно ослаблена") }[l.verdict] || ""), (l.unanswered ? __(" · без ответа {0}", l.unanswered) : ""))
         : ""));
     }
     const cards = svgEl("g", {}, scene);
@@ -504,15 +503,14 @@
            : relWord(n) + " · " + (KIND_WORD[n.kind] || __("тезис"))));
     add("div", "ptext", n.text);
     const meta = add("div", "pmeta");
-    meta.append(__("автор: " + "{0}", (n.author || "—")));
+    meta.append(__("автор: {0}", (n.author || "—")));
     if (n.poi_score != null) meta.append(" · PoI " + Math.round(n.poi_score));
     meta.append(" · #" + n.id);
-    if (n.value) add("div", "pmeta", __("на что опирается: " + "{0}"
-      + "{1}", n.value_name, (n.value_phrase ? " · «" + n.value_phrase + "»" : "")));
+    if (n.value) add("div", "pmeta", __("на что опирается: {0}{1}", n.value_name, (n.value_phrase ? " · «" + n.value_phrase + "»" : "")));
     if (n.retracted) add("div", "pnote", __("Автор отозвал этот довод — больше на нём не настаивает."));
     if (n.flags.concedes) {
       add("div", "pnote concede", n.concede_quote
-        ? __("Признаёт: «" + "{0}" + "»", n.concede_quote) : __("Признаёт часть того, на что отвечает."));
+        ? __("Признаёт: «{0}»", n.concede_quote) : __("Признаёт часть того, на что отвечает."));
     }
     if (n.flags.open) add("div", "pnote open", __("Открытый вопрос: ответа пока нет."));
     if (n.flags.unanswered) add("div", "pnote unanswered", __("Возражение без ответа: на него пока никто, кроме автора, не ответил."));
@@ -526,8 +524,8 @@
       w.className = "v-" + n.verdict;
       w.textContent = VERDICT_WORD[n.verdict] || n.verdict;
       line.appendChild(w);
-      if (n.attacks) line.append(__(" · возражений: " + "{0}", n.attacks));
-      if (n.supports) line.append(__(" · за: " + "{0}", n.supports));
+      if (n.attacks) line.append(__(" · возражений: {0}", n.attacks));
+      if (n.supports) line.append(__(" · за: {0}", n.supports));
       if (n.unanswered_ids.length) {
         line.append(__(" · без ответа: "));
         n.unanswered_ids.forEach((uid, i) => {
@@ -568,10 +566,10 @@
     c.appendChild(s);
     const sm = topic.summary || {};
     const bits = [];
-    if (sm.unanswered) bits.push(__("без ответа: " + "{0}", sm.unanswered));
-    if (sm.open) bits.push(__("открытых вопросов: " + "{0}", sm.open));
-    if (sm.holds) bits.push(__("держатся: " + "{0}", sm.holds));
-    if (sm.concedes) bits.push(__("признаёт: " + "{0}", sm.concedes));
+    if (sm.unanswered) bits.push(__("без ответа: {0}", sm.unanswered));
+    if (sm.open) bits.push(__("открытых вопросов: {0}", sm.open));
+    if (sm.holds) bits.push(__("держатся: {0}", sm.holds));
+    if (sm.concedes) bits.push(__("признаёт: {0}", sm.concedes));
     if (bits.length) c.append(" · " + bits.join(" · "));
     const tree = document.createElement("a");
     tree.href = "/n/" + topic.root; tree.className = "totree";
@@ -600,7 +598,7 @@
       if (pid) renderTopic(await getJSON("/api/graph/topic/" + pid));
       else renderMap(await getJSON("/api/graph/map"));
     } catch (e) {
-      message(__("Не загрузилось: " + "{0}", e.message));
+      message(__("Не загрузилось: {0}", e.message));
     }
   }
   function setFocus(id) {

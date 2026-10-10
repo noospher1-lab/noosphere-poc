@@ -87,8 +87,11 @@ def test_publish_show_and_change_value():
             "value": {"id": "identity", "phrase": "  право говорить  на родном языке "}})
         assert r.status_code == 200, r.text
         nid = r.json()["id"]
-        node = c.get(f"/api/nodes/{nid}").json()
+        node = c.get(f"/api/nodes/{nid}", headers={"Accept-Language": "ru"}).json()
         assert node["value"] == "identity" and node["value_name"] == "идентичность и традиция"
+        # название — на языке запроса, id — тот же
+        en = c.get(f"/api/nodes/{nid}", headers={"Accept-Language": "en"}).json()
+        assert en["value"] == "identity" and en["value_name"] == "identity and tradition"
         assert node["value_phrase"] == "право говорить на родном языке"
         assert node["value_version"] == 1
 
