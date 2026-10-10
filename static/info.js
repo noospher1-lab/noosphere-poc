@@ -33,7 +33,7 @@ async function api(path, opts = {}) {
       body: opts.body ? JSON.stringify(opts.body) : undefined,
     });
   } catch {
-    throw new Error("Нет связи с сервером — проверьте интернет и попробуйте ещё раз");
+    throw new Error(__("Нет связи с сервером — проверьте интернет и попробуйте ещё раз"));
   }
   const data = await r.json().catch(() => ({}));
   if (!r.ok) {
@@ -42,8 +42,8 @@ async function api(path, opts = {}) {
     let msg = data.detail;
     const extra = msg && typeof msg === "object" && !Array.isArray(msg) ? msg : null;
     if (extra) msg = extra.message;
-    if (Array.isArray(msg)) msg = "Проверьте поля формы — какое-то заполнено не так";
-    throw Object.assign(new Error(msg || `Ошибка ${r.status}`), { status: r.status, extra });
+    if (Array.isArray(msg)) msg = __("Проверьте поля формы — какое-то заполнено не так");
+    throw Object.assign(new Error(msg || __(`Ошибка {0}`, r.status)), { status: r.status, extra });
   }
   return data;
 }
@@ -52,43 +52,39 @@ let ME = null, CFG = {}, VIEW = null, COUNTRIES = [], CURRENT = null, PRESET_COU
 let FLASH = null;           // сообщение, которое должно пережить перерисовку
 const loginUrl = () => "/?login&next=" + encodeURIComponent(location.pathname + location.search + location.hash);
 
-function plural(n, one, few, many) {
-  const m10 = n % 10, m100 = n % 100;
-  if (m10 === 1 && m100 !== 11) return one;
-  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
-  return many;
-}
+// склонение по числу — общий __n из i18n.js (любой язык, правила CLDR)
+function plural(n, ...forms) { return __n(n, ...forms); }
 const dateRu = (iso) => iso ? new Date(iso).toLocaleDateString("ru-RU") : "";
-const hostOf = (u) => { try { return new URL(u).hostname; } catch { return "источник"; } };
+const hostOf = (u) => { try { return new URL(u).hostname; } catch { return __("источник"); } };
 
 const KIND = {
-  norm: ["норма", "текст закона или официальное разъяснение ведомства"],
-  report: ["сообщают", "пересказ источника: СМИ, юристы, помогающие организации"],
-  experience: ["опыт людей", "так было с людьми — опирается на число подтверждений"],
+  norm: [__("норма"), __("текст закона или официальное разъяснение ведомства")],
+  report: [__("сообщают"), __("пересказ источника: СМИ, юристы, помогающие организации")],
+  experience: [__("опыт людей"), __("так было с людьми — опирается на число подтверждений")],
 };
 // пояснение к разделу в списке формы — чтобы «Масштаб» не был загадкой (Alex 29.09)
-const SECTION_NOTE = { "Масштаб": "где и в каких объёмах", "Закон-основание": "законы и решения",
-  "Права и равенство": "нормы о правах и дискриминации" };
+const SECTION_NOTE = { "Масштаб": __("где и в каких объёмах"), "Закон-основание": __("законы и решения"),
+  "Права и равенство": __("нормы о правах и дискриминации") };
 // подсказки к привычным разделам; раздел — подпись обсуждения, у других свои
 const SECTION_HINT = {
-  "Закон-основание": "На чём основаны действия: законы и решения. Страны применяют их с разных дат — смотрите свою страну.",
-  "Права и равенство": "Нормы о равенстве и запрете дискриминации.",
-  "Масштаб": "Где встречается и в каких объёмах.",
-  "Продление защиты": "Продление временной защиты: сроки и что требуют.",
-  "Переход на вид на жительство": "Переход с временной защиты на вид на жительство: какие есть пути.",
-  "Оспаривание в суде": "Где и в какие сроки обжалуют решения.",
+  "Закон-основание": __("На чём основаны действия: законы и решения. Страны применяют их с разных дат — смотрите свою страну."),
+  "Права и равенство": __("Нормы о равенстве и запрете дискриминации."),
+  "Масштаб": __("Где встречается и в каких объёмах."),
+  "Продление защиты": __("Продление временной защиты: сроки и что требуют."),
+  "Переход на вид на жительство": __("Переход с временной защиты на вид на жительство: какие есть пути."),
+  "Оспаривание в суде": __("Где и в какие сроки обжалуют решения."),
 };
 
 // ------------------------------------------------------------ карточка
 
 function quoteStatus(f) {
   if (!f.source_url) return "";
-  if (f.stale) return `<span class="qs stale">⟳ давно не сверялось (последний раз ${dateRu(f.checked_at)})</span>`;
+  if (f.stale) return __(`<span class="qs stale">⟳ давно не сверялось (последний раз {0})</span>`, dateRu(f.checked_at));
   return {
-    verified: `<span class="qs verified">✓ цитата найдена на странице ${dateRu(f.checked_at)}</span>`,
-    mismatch: `<span class="qs mismatch">✗ такой цитаты на странице нет — возможно, текст изменился</span>`,
-    unreachable: `<span class="qs unreachable">? сайт не пустил автоматическую проверку — сверьте сами по ссылке</span>`,
-    unchecked: `<span class="qs unchecked">? цитата ещё не сверена</span>`,
+    verified: __(`<span class="qs verified">✓ цитата найдена на странице {0}</span>`, dateRu(f.checked_at)),
+    mismatch: __(`<span class="qs mismatch">✗ такой цитаты на странице нет — возможно, текст изменился</span>`),
+    unreachable: __(`<span class="qs unreachable">? сайт не пустил автоматическую проверку — сверьте сами по ссылке</span>`),
+    unchecked: __(`<span class="qs unchecked">? цитата ещё не сверена</span>`),
     none: "",
   }[f.quote_status] || "";
 }
@@ -99,54 +95,54 @@ document.addEventListener("click", async (e) => {
   if (!b) return;
   const id = b.closest("[data-id]").dataset.id, isSpam = !!b.dataset.spam;
   let reason = null;
-  if (!isSpam) { reason = prompt("Причина (увидят те, кто выключил антиспам):", "спам"); if (reason === null) return; }
+  if (!isSpam) { reason = prompt(__("Причина (увидят те, кто выключил антиспам):"), __("спам")); if (reason === null) return; }
   b.disabled = true;
   const r = await fetch(`/api/admin/spam/fact/${id}`, { method: "POST", credentials: "same-origin",
     headers: { "content-type": "application/json" }, body: JSON.stringify({ spam: !isSpam, reason }) });
-  if (r.ok) location.reload(); else { b.disabled = false; alert("Не получилось: " + r.status); }
+  if (r.ok) location.reload(); else { b.disabled = false; alert(__("Не получилось: " + "{0}", r.status)); }
 });
 
 function factCard(f, ctx) {
   // в общей части не повторять «ЕС и международное право», в стране — её имя
-  const where = [ctx === "country" ? null : (f.country || null), f.city, f.office, f.place_note].filter(Boolean).join(" · ");
-  const extra = [f.applies_to && "кого касается: " + f.applies_to, f.when_text && "когда: " + f.when_text]
+  const where = [ctx === "country" ? null : (f.country ? __(f.country) : null), f.city, f.office, f.place_note].filter(Boolean).join(" · ");
+  const extra = [f.applies_to && __("кого касается: " + "{0}", f.applies_to), f.when_text && __("когда: " + "{0}", f.when_text)]
     .filter(Boolean).join(" · ");
   const meta = [where, extra].filter(Boolean).join(" · ");
   const src = safeUrl(f.source_url)
     ? `<a href="${esc(safeUrl(f.source_url))}" target="_blank" rel="noopener nofollow">${esc(f.source_title || hostOf(f.source_url))}</a>`
-    : `<span>без ссылки</span>`;
+    : __(`<span>без ссылки</span>`);
   const own = ME && f.author && f.author.id === ME.id;
-  const n = (v, ind) => v ? ` · ${+v}${ind !== v ? ` <span class="ind">(независимых ${+ind})</span>` : ""}` : "";
+  const n = (v, ind) => v ? ` · ${+v}${ind !== v ? __(` <span class="ind">(независимых {0})</span>`, +ind) : ""}` : "";
   let reports = "";
   if (f.kind === "experience") {
-    reports = own ? `<span class="muted">ваше сведение отмечают другие люди</span>` : `
-      <button class="rep same" data-v="same" aria-pressed="${f.mine === "same"}">у меня так же${n(f.same, f.same_independent)}</button>
-      <button class="rep differs" data-v="differs" aria-pressed="${f.mine === "differs"}">у меня иначе${n(f.differs, f.differs_independent)}</button>`;
+    reports = own ? __(`<span class="muted">ваше сведение отмечают другие люди</span>`) : __(`
+      <button class="rep same" data-v="same" aria-pressed="{0}">у меня так же{1}</button>
+      <button class="rep differs" data-v="differs" aria-pressed="{2}">у меня иначе{3}</button>`, f.mine === "same", n(f.same, f.same_independent), f.mine === "differs", n(f.differs, f.differs_independent));
   }
   const notes = (f.notes || []).length ? `<ul class="notes">${f.notes.map(x =>
-      `<li>${x.verdict === "same" ? "так же" : "иначе"}, ${dateRu(x.at)}: ${esc(x.note)}</li>`).join("")}</ul>` : "";
-  return `
-  <article class="fact" id="f${+f.id}" data-id="${+f.id}">
+      `<li>${x.verdict === "same" ? __("так же") : __("иначе")}, ${dateRu(x.at)}: ${esc(x.note)}</li>`).join("")}</ul>` : "";
+  return __(`
+  <article class="fact" id="f{0}" data-id="{1}">
     <div class="head">
-      <span class="kind ${esc(f.kind)}" title="${esc(KIND[f.kind]?.[1] || "")}">${esc(KIND[f.kind]?.[0] || f.kind)}</span>
-      <div class="title">${esc(f.title)}${f.spam ? ` <span class="spam-tag" title="Помечено как спам: ${esc(f.spam)}. Видно, потому что антиспам выключен или это ваше.">спам</span>` : ""}</div>
+      <span class="kind {2}" title="{3}">{4}</span>
+      <div class="title">{5}{6}</div>
     </div>
-    ${f.kind === "report" && f.source_url ? `<div class="byline">по данным: ${esc(f.source_title ? f.source_title + " (" + hostOf(f.source_url) + ")" : hostOf(f.source_url))}</div>` : ""}
-    ${meta ? `<div class="where">${esc(meta)}</div>` : ""}
-    ${f.body ? `<div class="body">${esc(f.body)}</div>` : ""}
-    ${f.source_quote ? `<blockquote>${esc(f.source_quote)}</blockquote>` : ""}
-    <div class="src">источник: ${src} ${quoteStatus(f)}</div>
+    {7}
+    {8}
+    {9}
+    {10}
+    <div class="src">источник: {11} {12}</div>
     <div class="foot">
-      ${reports}
+      {13}
       <span class="spacer"></span>
-      <span>внёс ${esc(f.author?.name || "—")}, ${dateRu(f.created_at)}</span>
-      <a class="idlink" href="#f${+f.id}" title="Чтобы сослаться на это сведение в доводе, напишите в тексте #с${+f.id}">#с${+f.id}</a>
-      ${own ? `<button class="linkbtn rm">снять</button>` : ""}
-      ${ME && ME.is_admin ? `<button class="linkbtn spam-adm" data-spam="${f.spam ? 1 : ""}">${f.spam ? "не спам" : "спам"}</button>` : ""}
+      <span>внёс {14}, {15}</span>
+      <a class="idlink" href="#f{16}" title="Чтобы сослаться на это сведение в доводе, напишите в тексте #с{17}">#с{18}</a>
+      {19}
+      {20}
     </div>
     <div class="repform" hidden></div>
-    ${notes}
-  </article>`;
+    {21}
+  </article>`, +f.id, +f.id, esc(f.kind), esc(KIND[f.kind]?.[1] || ""), esc(KIND[f.kind]?.[0] || f.kind), esc(f.title), f.spam ? __(` <span class="spam-tag" title="Помечено как спам: {0}. Видно, потому что антиспам выключен или это ваше.">спам</span>`, esc(f.spam)) : "", f.kind === "report" && f.source_url ? __(`<div class="byline">по данным: {0}</div>`, esc(f.source_title ? f.source_title + " (" + hostOf(f.source_url) + ")" : hostOf(f.source_url))) : "", meta ? `<div class="where">${esc(meta)}</div>` : "", f.body ? `<div class="body">${esc(f.body)}</div>` : "", f.source_quote ? `<blockquote>${esc(f.source_quote)}</blockquote>` : "", src, quoteStatus(f), reports, esc(f.author?.name || "—"), dateRu(f.created_at), +f.id, +f.id, +f.id, own ? __(`<button class="linkbtn rm">снять</button>`) : "", ME && ME.is_admin ? `<button class="linkbtn spam-adm" data-spam="${f.spam ? 1 : ""}">${f.spam ? __("не спам") : __("спам")}</button>` : "", notes);
 }
 
 // общая часть: заголовки, раскрываются по нажатию
@@ -164,11 +160,11 @@ function bySection(facts, ctx) {
   for (const s of order) {
     const list = facts.filter(f => f.section === s);
     if (!list.length) continue;
-    out.push(`<h3>${esc(s)}</h3>` +
+    out.push(`<h3>${esc(__(s))}</h3>` +
       (ctx === "common" && SECTION_HINT[s] ? `<p class="muted hint">${esc(SECTION_HINT[s])}</p>` : "") +
       (ctx === "common" ? `<div class="rows">${list.map(factRow).join("")}</div>` : list.map(f => factCard(f, ctx)).join("")));
   }
-  return out.join("") || `<p class="empty">Пока ничего нет.</p>`;
+  return out.join("") || __(`<p class="empty">Пока ничего нет.</p>`);
 }
 
 // ------------------------------------------------------------ карта
@@ -185,7 +181,7 @@ function mapSvg(counts) {
     const n = counts[name] || 0;
     const ok = known.has(name);
     const cls = (n ? "has" + lvl(n) : "") + (ok ? " pick" : " off");
-    const t = `<title>${esc(name)}${n ? ": " + n + " " + plural(n, "сведение", "сведения", "сведений") : ""}</title>`;
+    const t = `<title>${esc(__(name))}${n ? ": " + n + " " + __n(n, "сведение", "сведения", "сведений") : ""}</title>`;
     const data = ok ? ` data-c="${esc(name)}"` : "";
     if (c.d) parts.push(`<path d="${esc(c.d)}" class="${cls}"${data}>${t}</path>`);
     if (c.dot) {
@@ -194,7 +190,7 @@ function mapSvg(counts) {
         `<circle class="mark" cx="${c.c[0]}" cy="${c.c[1]}" r="8"/></g>`);
     }
   }
-  return `<svg viewBox="0 0 ${INFO_MAP.w} ${INFO_MAP.h}" role="img" aria-label="Карта Европы: где есть сведения">${parts.join("")}${dots.join("")}</svg>`;
+  return __(`<svg viewBox="0 0 {0} {1}" role="img" aria-label="Карта Европы: где есть сведения">{2}{3}</svg>`, INFO_MAP.w, INFO_MAP.h, parts.join(""), dots.join(""));
 }
 
 // ------------------------------------------------------------ страница
@@ -204,60 +200,60 @@ function render() {
   const v = VIEW;
   SINGLE = v.countries.length === 1 && !v.common.length;
   const counts = Object.fromEntries(v.countries.map(c => [c.country, c.facts]));
-  const listed = v.countries.map(c => c.country).sort((a, b) => a.localeCompare(b, "ru"));
-  const rel = (v.related || []).map(r => `<li><a href="/info.html?root=${+r.id}">${r.rel === "cause" ? "↑ причина" : "↓ порождает"}: ${esc(r.title || "#" + r.id)}</a> <span class="muted">· сведений: ${+r.facts}</span></li>`).join("");
-  $("main").innerHTML = `
-    <p class="crumbs"><a href="/n/${FROM || +v.topic.id}">${FROM ? "← К доводу" : "← К обсуждению"}</a></p>
-    <h1><span class="muted small-h">Сведения ·</span> ${esc(v.topic.title)}</h1>
+  const listed = v.countries.map(c => c.country).sort((a, b) => __(a).localeCompare(__(b), I18N.lang));
+  const rel = (v.related || []).map(r => __(`<li><a href="/info.html?root={0}">{1}: {2}</a> <span class="muted">· сведений: {3}</span></li>`, +r.id, r.rel === "cause" ? __("↑ причина") : __("↓ порождает"), esc(r.title || "#" + r.id), +r.facts)).join("");
+  $("main").innerHTML = __(`
+    <p class="crumbs"><a href="/n/{0}">{1}</a></p>
+    <h1><span class="muted small-h">Сведения ·</span> {2}</h1>
     <nav class="toc toc-top">
-      ${v.countries.length && !SINGLE ? `<a class="primary" href="#countries">По странам →</a>` : ""}
-      ${v.common.length ? `<a href="#common">Общее для всех</a>` : ""}
-      ${v.total ? `<a href="#ask">Спросить</a>` : ""}
+      {3}
+      {4}
+      {5}
       <a href="#add">+ Добавить сведение</a>
     </nav>
-    ${v.total ? `<div class="note">Сведения — собранные факты со ссылками: законы, цифры, сообщения
+    {6}
+
+    {7}
+    {8}
+
+    {9}
+    {10}
+
+    {11}
+
+    <h2 id="add">Добавить сведение</h2>
+    <p class="muted">{12}
+      Имена, адреса и номера документов не пишите. Если дадите ссылку, сервер откроет страницу и
+      проверит, есть ли там ваша выдержка дословно.</p>
+    <div class="card" id="add-box"></div>`, FROM || +v.topic.id, FROM ? __("← К доводу") : __("← К обсуждению"), esc(v.topic.title), v.countries.length && !SINGLE ? __(`<a class="primary" href="#countries">По странам →</a>`) : "", v.common.length ? __(`<a href="#common">Общее для всех</a>`) : "", v.total ? __(`<a href="#ask">Спросить</a>`) : "", v.total ? __(`<div class="note">Сведения — собранные факты со ссылками: законы, цифры, сообщения
       источников, опыт людей. У каждого сведения видно, на что оно опирается.
       <div class="legend">
         <span><span class="kind norm">норма</span> текст закона или разъяснение ведомства; сервер проверяет, есть ли цитата на странице</span>
         <span><span class="kind report">сообщают</span> пересказ СМИ, юристов, организаций — со ссылкой</span>
         <span><span class="kind experience">опыт людей</span> так было с людьми; «независимых» — отметки, похожие на одного человека, считаются за одну</span>
       </div>
-      <p class="muted small">Сослаться на сведение в доводе обсуждения — написать его номер, например <b>#с${esc(exampleId(v))}</b>: под доводом появится карточка сведения.</p>
-    </div>` : ""}
-
-    ${v.total ? "" : `<p class="empty">У этого обсуждения сведений пока нет — законов, цифр, сообщений
-      источников, опыта людей. Если знаете — <a href="#add">добавьте первое</a>.</p>`}
-    ${v.common.length ? `<h2 id="common">Общее для всех, независимо от страны</h2>
+      <p class="muted small">Сослаться на сведение в доводе обсуждения — написать его номер, например <b>#с{0}</b>: под доводом появится карточка сведения.</p>
+    </div>`, esc(exampleId(v))) : "", v.total ? "" : __(`<p class="empty">У этого обсуждения сведений пока нет — законов, цифр, сообщений
+      источников, опыта людей. Если знаете — <a href="#add">добавьте первое</a>.</p>`), v.common.length ? __(`<h2 id="common">Общее для всех, независимо от страны</h2>
     <p class="muted">Сначала закон и нормы о правах, потом остальное. Нажмите на строку, чтобы раскрыть.
       Что делает конкретная страна — ниже.</p>
-    ${bySection(v.common, "common")}` : ""}
-
-    ${SINGLE ? `<section id="country-panel"></section>` : v.countries.length ? `<h2 id="countries">По странам</h2>
-    <p class="muted">${v.countries.length} ${plural(v.countries.length, "страна", "страны", "стран")} со сведениями,
-      всего сведений: ${+v.total}. Выберите страну в списке или на карте.</p>
+    {0}`, bySection(v.common, "common")) : "", SINGLE ? `<section id="country-panel"></section>` : v.countries.length ? __(`<h2 id="countries">По странам</h2>
+    <p class="muted">{0} {1} со сведениями,
+      всего сведений: {2}. Выберите страну в списке или на карте.</p>
     <div class="mapwrap">
       <div class="side">
         <input type="search" class="csearch" placeholder="Найти страну…" aria-label="Найти страну" />
-        <ul class="clist">${countryItems(listed, counts)}</ul>
+        <ul class="clist">{3}</ul>
       </div>
-      <div class="map">${mapSvg(counts)}
+      <div class="map">{4}
         <div class="maplegend"><span class="sw"></span>нет сведений <span class="sw has"></span>1
           <span class="sw has l2"></span>2–3 <span class="sw has l3"></span>4 и больше</div></div>
     </div>
-    <section id="country-panel"></section>` : `<section id="country-panel"></section>`}
-    ${rel ? `<h2>Связанные обсуждения</h2><ul class="related">${rel}</ul>` : ""}
-
-    ${v.total ? `    <h2 id="ask">Спросить по сведениям</h2>
+    <section id="country-panel"></section>`, v.countries.length, __n(v.countries.length, "страна", "страны", "стран"), +v.total, countryItems(listed, counts), mapSvg(counts)) : `<section id="country-panel"></section>`, rel ? __(`<h2>Связанные обсуждения</h2><ul class="related">{0}</ul>`, rel) : "", v.total ? __(`    <h2 id="ask">Спросить по сведениям</h2>
     <p class="muted">ИИ отвечает только по собранным здесь сведениям и ставит их номера. Если сведений нет — так и скажет.</p>
-    <div class="card" id="ask-box"></div>` : ""}
-
-    <h2 id="add">Добавить сведение</h2>
-    <p class="muted">${CFG.ai
-      ? "ИИ разложит ваш рассказ по полям, вы проверите и опубликуете."
-      : "ИИ сейчас выключен — заполните поля сами: одной фразой, что известно, и где это было."}
-      Имена, адреса и номера документов не пишите. Если дадите ссылку, сервер откроет страницу и
-      проверит, есть ли там ваша выдержка дословно.</p>
-    <div class="card" id="add-box"></div>`;
+    <div class="card" id="ask-box"></div>`) : "", CFG.ai
+      ? __("ИИ разложит ваш рассказ по полям, вы проверите и опубликуете.")
+      : __("ИИ сейчас выключен — заполните поля сами: одной фразой, что известно, и где это было."));
 
   bindFacts($("main"));
   bindRows($("main"));
@@ -274,9 +270,9 @@ function exampleId(v) {
 }
 
 function countryItems(names, counts) {
-  if (!names.length) return `<li class="none"><span>Ничего не нашлось</span></li>`;
+  if (!names.length) return __(`<li class="none"><span>Ничего не нашлось</span></li>`);
   return names.map(c => `<li><button data-c="${esc(c)}" aria-current="${c === CURRENT}">` +
-    `<span>${esc(c)}</span><span class="n">${+counts[c] || "—"}</span></button></li>`).join("");
+    `<span>${esc(__(c))}</span><span class="n">${+counts[c] || "—"}</span></button></li>`).join("");
 }
 
 function bindCountryList(counts, listed) {
@@ -288,8 +284,9 @@ function bindCountryList(counts, listed) {
   // было найти только на карте (UX 28.09, М7)
   input.addEventListener("input", () => {
     const q = input.value.trim().toLowerCase();
-    const names = q ? COUNTRIES.filter(c => c.toLowerCase().includes(q))
-      .sort((a, b) => (counts[b] ? 1 : 0) - (counts[a] ? 1 : 0) || a.localeCompare(b, "ru")).slice(0, 30)
+    // ищем и по названию на языке интерфейса, и по исходному
+    const names = q ? COUNTRIES.filter(c => (c + " " + __(c)).toLowerCase().includes(q))
+      .sort((a, b) => (counts[b] ? 1 : 0) - (counts[a] ? 1 : 0) || __(a).localeCompare(__(b), I18N.lang)).slice(0, 30)
       : listed;
     list.innerHTML = countryItems(names, counts);
     bind();
@@ -310,13 +307,13 @@ async function openCountry(name, scroll = true) {
   try { v = await api(`/api/info/${ROOT}/country/${encodeURIComponent(name)}`); }
   catch (e) { box.innerHTML = `<p class="msg err">${esc(e.message)}</p>`; return; }
   const n = v.national.length + v.cities.reduce((s, c) => s + c.facts.length, 0);
-  box.innerHTML = `<div class="country">
-      <h2>${esc(name)}</h2>
-      ${n ? "" : `<p class="empty">По этой стране сведений пока нет. Общее для всех — выше. Если знаете что-то по этой стране — добавьте.</p>`}
-      ${v.national.length ? bySection(v.national, "country") : ""}
-      ${v.cities.map(c => `<div class="city"><h3 class="cityname">${esc(c.city)}</h3>${bySection(c.facts, "country")}</div>`).join("")}
-      <div class="btns"><button class="btn" data-add-country="${esc(name)}">+ Добавить сведение по стране «${esc(name)}»</button></div>
-    </div>`;
+  box.innerHTML = __(`<div class="country">
+      <h2>{0}</h2>
+      {1}
+      {2}
+      {3}
+      <div class="btns"><button class="btn" data-add-country="{4}">+ Добавить сведение по стране «{5}»</button></div>
+    </div>`, esc(__(name)), n ? "" : __(`<p class="empty">По этой стране сведений пока нет. Общее для всех — выше. Если знаете что-то по этой стране — добавьте.</p>`), v.national.length ? bySection(v.national, "country") : "", v.cities.map(c => `<div class="city"><h3 class="cityname">${esc(c.city)}</h3>${bySection(c.facts, "country")}</div>`).join(""), esc(name), esc(__(name)));
   bindFacts(box);
   box.querySelector("[data-add-country]").onclick = () => {
     // страна подставляется и в уже открытую форму, и в будущую (UX 28.09, Б1)
@@ -324,7 +321,7 @@ async function openCountry(name, scroll = true) {
     const sel = $("#add-box select[name=country]");
     if (sel) sel.value = name;
     const hint = $("#add-country-hint");
-    if (hint) hint.textContent = `Страна: ${name}`;
+    if (hint) hint.textContent = __(`Страна: {0}`, name);
     $("#add").scrollIntoView({ behavior: "smooth" });
   };
   if (scroll) box.scrollIntoView({ behavior: "smooth" });
@@ -350,7 +347,7 @@ function bindFacts(root) {
     card.querySelectorAll(".rep").forEach(b => b.addEventListener("click", async () => {
       if (!ME) {
         form.hidden = false;
-        form.innerHTML = `<p class="muted">Чтобы отметить, <a href="${esc("/?login&next=" + encodeURIComponent(location.pathname + location.search + "#f" + id))}">войдите</a> — после входа вернётесь к этому сведению.</p>`;
+        form.innerHTML = __(`<p class="muted">Чтобы отметить, <a href="{0}">войдите</a> — после входа вернётесь к этому сведению.</p>`, esc("/?login&next=" + encodeURIComponent(location.pathname + location.search + "#f" + id)));
         return;
       }
       const on = b.getAttribute("aria-pressed") === "true";
@@ -358,11 +355,11 @@ function bindFacts(root) {
       // отметка — в самой карточке, без системного окна: там «Отмена»
       // отменяла саму отметку, а о том, что заметку увидят все, не говорилось
       form.hidden = false;
-      form.innerHTML = `
-        <label class="f">${b.dataset.v === "same" ? "Где и когда было так же?" : "Как было у вас?"} (можно не писать)
+      form.innerHTML = __(`
+        <label class="f">{0} (можно не писать)
           <textarea name="note" maxlength="500" placeholder="Например: когда и где это было"></textarea></label>
         <p class="muted small">Заметку увидят все. Без имён и номеров документов.</p>
-        <div class="btns"><button class="btn primary" data-go>Отметить</button><button class="btn" data-cancel>Отмена</button></div>`;
+        <div class="btns"><button class="btn primary" data-go>Отметить</button><button class="btn" data-cancel>Отмена</button></div>`, b.dataset.v === "same" ? __("Где и когда было так же?") : __("Как было у вас?"));
       form.querySelector("[data-cancel]").onclick = () => { form.hidden = true; form.innerHTML = ""; };
       form.querySelector("[data-go]").onclick = (ev) => {
         ev.currentTarget.disabled = true;
@@ -371,7 +368,7 @@ function bindFacts(root) {
     }));
     const rm = card.querySelector(".rm");
     if (rm) rm.onclick = async () => {
-      if (!confirm("Снять сведение? Оно исчезнет для всех.")) return;
+      if (!confirm(__("Снять сведение? Оно исчезнет для всех."))) return;
       try { await api(`/api/info/facts/${id}`, { method: "DELETE" }); await reload(); }
       catch (e) { alert(e.message); }
     };
@@ -424,7 +421,7 @@ async function followHash() {
 
 function countrySelect(name, value, emptyLabel) {
   return `<select name="${name}"><option value="">${emptyLabel}</option>` +
-    COUNTRIES.map(c => `<option${c === value ? " selected" : ""}>${esc(c)}</option>`).join("") + `</select>`;
+    COUNTRIES.map(c => `<option value="${esc(c)}"${c === value ? " selected" : ""}>${esc(__(c))}</option>`).join("") + `</select>`;
 }
 
 let ASK_BUSY = false;
@@ -437,13 +434,13 @@ function saveAsk(v) {
 }
 function renderAsk() {
   const box = $("#ask-box");
-  if (!ME) { box.innerHTML = `<a href="${esc(loginUrl())}">Войдите</a>, чтобы спросить. Читать сведения можно без входа.`; return; }
-  box.innerHTML = `
+  if (!ME) { box.innerHTML = __(`<a href="{0}">Войдите</a>, чтобы спросить. Читать сведения можно без входа.`, esc(loginUrl())); return; }
+  box.innerHTML = __(`
     <label class="f">Ваш вопрос<textarea name="q" placeholder="Спросите своими словами — ИИ ответит по сведениям этого обсуждения"></textarea></label>
-    <label class="f">Страна${countrySelect("ask_country", CURRENT, "любая страна")}</label>
+    <label class="f">Страна{0}</label>
     <div class="btns"><button class="btn primary" id="ask-go">Спросить</button>
-      ${CFG.ai ? "" : `<span class="muted">ИИ сейчас выключен — покажем сведения, где есть слова из вопроса.</span>`}</div>
-    <div id="ask-out"></div>`;
+      {1}</div>
+    <div id="ask-out"></div>`, countrySelect("ask_country", CURRENT, __("любая страна")), CFG.ai ? "" : __(`<span class="muted">ИИ сейчас выключен — покажем сведения, где есть слова из вопроса.</span>`));
   const out0 = $("#ask-out");
   // номер в ответе — обычный шаг истории: «Назад» возвращает к ответу, а не
   // уводит со страницы (Alex 29.09: «при нажатии назад — совсем другая страница»)
@@ -470,21 +467,21 @@ function renderAsk() {
     $("#ask-go").disabled = true;
     const out = $("#ask-out");
     const q = box.querySelector("[name=q]").value.trim();
-    out.innerHTML = `<p class="msg">ищу…</p>`;
+    out.innerHTML = __(`<p class="msg">ищу…</p>`);
     try {
       const r = await api(`/api/info/${ROOT}/ask`, { method: "POST",
         body: { question: q, country: box.querySelector("[name=ask_country]").value || null } });
       const ans = r.answer ? esc(r.answer).replace(/#[сСcCsS](\d+)/g, '<a href="#f$1" data-go="$1">#с$1</a>') : "";
-      const where = r.country ? `<p class="muted small">Искал по сведениям для всех и по стране: ${esc(r.country)}.</p>` : "";
-      const note = `<p class="muted small">Это пересказ собранных сведений, сделанный ИИ, — не консультация. Проверяйте по источникам в карточках.</p>`;
+      const where = r.country ? __(`<p class="muted small">Искал по сведениям для всех и по стране: {0}.</p>`, esc(r.country.split(", ").map((c) => __(c)).join(", "))) : "";
+      const note = __(`<p class="muted small">Это пересказ собранных сведений, сделанный ИИ, — не консультация. Проверяйте по источникам в карточках.</p>`);
       const list = r.facts?.length
-        ? `<ul>${r.facts.map(f => `<li><a href="#f${+f.id}" data-go="${+f.id}">#с${+f.id}</a> ${esc(f.title)}${f.country ? " — " + esc(f.country) : ""}${f.city ? ", " + esc(f.city) : ""}</li>`).join("")}</ul>`
+        ? `<ul>${r.facts.map(f => `<li><a href="#f${+f.id}" data-go="${+f.id}">#с${+f.id}</a> ${esc(f.title)}${f.country ? " — " + esc(__(f.country)) : ""}${f.city ? ", " + esc(f.city) : ""}</li>`).join("")}</ul>`
         : "";
       out.innerHTML = r.ok && ans
-        ? `<div class="answer">${ans}</div>${note}${where}` + (list ? `<p class="muted">Сведения, по которым искали:</p>${list}` : "")
-        : (list ? `<p class="msg">ИИ сейчас недоступен. Сведения, где есть слова из вашего вопроса:</p>${list}`
-                : `<p class="msg">Таких сведений не нашлось. Если знаете ответ — <a href="#add">добавьте сведение</a>.</p>`);
-      if (r.gaps) out.insertAdjacentHTML("beforeend", `<p class="muted">Чего не хватает: ${esc(r.gaps)}</p>`);
+        ? `<div class="answer">${ans}</div>${note}${where}` + (list ? __(`<p class="muted">Сведения, по которым искали:</p>{0}`, list) : "")
+        : (list ? __(`<p class="msg">ИИ сейчас недоступен. Сведения, где есть слова из вашего вопроса:</p>{0}`, list)
+                : __(`<p class="msg">Таких сведений не нашлось. Если знаете ответ — <a href="#add">добавьте сведение</a>.</p>`));
+      if (r.gaps) out.insertAdjacentHTML("beforeend", __(`<p class="muted">Чего не хватает: {0}</p>`, esc(r.gaps)));
       saveAsk({ q, country: box.querySelector("[name=ask_country]").value || "", html: out.innerHTML });
     } catch (e) { out.innerHTML = `<p class="msg err">${esc(e.message)}</p>`; }
     finally { ASK_BUSY = false; $("#ask-go") && ($("#ask-go").disabled = false); }
@@ -495,20 +492,20 @@ function renderAsk() {
 
 function renderAdd() {
   const box = $("#add-box");
-  if (!ME) { box.innerHTML = `<a href="${esc(loginUrl())}">Войдите</a>, чтобы добавить сведение.`; return; }
-  box.innerHTML = `
+  if (!ME) { box.innerHTML = __(`<a href="{0}">Войдите</a>, чтобы добавить сведение.`, esc(loginUrl())); return; }
+  box.innerHTML = __(`
     <div id="step1">
-      <p class="muted" id="add-country-hint">${PRESET_COUNTRY ? "Страна: " + esc(PRESET_COUNTRY) : ""}</p>
+      <p class="muted" id="add-country-hint">{0}</p>
       <label class="f">Расскажите своими словами<textarea name="text" placeholder="Что произошло, где и когда. Если это из статьи или закона — ссылка ниже."></textarea></label>
       <label class="f">Ссылка на источник, если есть<input name="url" inputmode="url" placeholder="https://…" /></label>
       <div class="btns">
-        <button class="btn primary" id="intake"${CFG.ai ? "" : " hidden"}>Разложить по полям</button>
-        <button class="btn${CFG.ai ? "" : " primary"}" id="manual">Заполнить вручную</button>
+        <button class="btn primary" id="intake"{1}>Разложить по полям</button>
+        <button class="btn{2}" id="manual">Заполнить вручную</button>
       </div>
       <p class="msg" id="add-msg"></p>
     </div>
     <div id="step2" hidden></div>
-    <p class="msg" id="pub-msg"></p>`;
+    <p class="msg" id="pub-msg"></p>`, PRESET_COUNTRY ? __("Страна: " + "{0}", esc(PRESET_COUNTRY)) : "", CFG.ai ? "" : " hidden", CFG.ai ? "" : " primary");
   if (FLASH) { const m = $("#pub-msg"); m.className = "msg " + FLASH.cls; m.innerHTML = FLASH.html; FLASH = null; }
   // ИИ выключен — свободный рассказ разложить некому: сразу поля (текст над
   // формой говорит то же самое)
@@ -522,15 +519,15 @@ function renderAdd() {
     const text = box.querySelector("[name=text]").value.trim();
     const url = box.querySelector("[name=url]").value.trim();
     const msg = $("#add-msg");
-    msg.className = "msg"; msg.textContent = "разбираю…";
+    msg.className = "msg"; msg.textContent = __("разбираю…");
     try {
       const r = await api(`/api/info/${ROOT}/intake`, { method: "POST", body: { text, url: url || null } });
       msg.textContent = r.ok
-        ? "ИИ заполнил подсвеченные поля — проверьте каждое, он мог ошибиться." + (r.removed_personal ? " Личные данные убраны." : "") +
-          (r.page_read === false ? " Страницу по ссылке открыть не удалось — выдержку вставьте сами." : "")
-        : "ИИ недоступен — заполните поля сами.";
-      if (r.same_source?.length) msg.textContent += " По этой ссылке уже есть: " +
-        r.same_source.map(x => "#с" + x.id + " «" + x.title + "»").join("; ") + " — возможно, достаточно отметить «у меня так же».";
+        ? __("ИИ заполнил подсвеченные поля — проверьте каждое, он мог ошибиться." + "{0}" +
+          "{1}", (r.removed_personal ? __(" Личные данные убраны.") : ""), (r.page_read === false ? __(" Страницу по ссылке открыть не удалось — выдержку вставьте сами.") : ""))
+        : __("ИИ недоступен — заполните поля сами.");
+      if (r.same_source?.length) msg.textContent += __(" По этой ссылке уже есть: " +
+        "{0}" + " — возможно, достаточно отметить «у меня так же».", r.same_source.map(x => "#с" + x.id + " «" + x.title + "»").join("; "));
       // если разбор ничего не дал, рассказ человека не пропадает — уходит в пояснение
       const d = r.draft || {};
       if (!d.title && !d.body) d.body = text;
@@ -548,31 +545,31 @@ function fields(d, scroll = true, byAI = false) {
   const opt = (arr, val) => arr.map(([k, t]) => `<option value="${k}"${k === val ? " selected" : ""}>${esc(t)}</option>`).join("");
   const kind = d.kind || (d.source_url ? "report" : "experience");
   s2.hidden = false;
-  s2.innerHTML = `
-    <label class="f">Утверждение — одной фразой, что именно известно<textarea name="title" class="short" maxlength="200">${esc(d.title || "")}</textarea></label>
+  s2.innerHTML = __(`
+    <label class="f">Утверждение — одной фразой, что именно известно<textarea name="title" class="short" maxlength="200">{0}</textarea></label>
     <div class="grid2">
-      <label class="f">Вид<select name="kind">${opt([
-        ["experience", "опыт людей — так было со мной или со знакомыми"],
-        ["report", "сообщают — пересказ СМИ, юриста, организации (нужна ссылка)"],
-        ["norm", "норма — текст закона или ведомства (нужны ссылка и выдержка)"]], kind)}</select></label>
+      <label class="f">Вид<select name="kind">{1}</select></label>
       <label class="f">Раздел<select name="section">
           <option value="">— выберите раздел —</option>
-          ${VIEW.suggested_sections.map(x => `<option value="${esc(x)}"${x === d.section ? " selected" : ""}>${esc(x)}${SECTION_NOTE[x] ? " — " + SECTION_NOTE[x] : ""}</option>`).join("")}
-          <option value="__own"${d.section && !VIEW.suggested_sections.includes(d.section) ? " selected" : ""}>свой раздел…</option>
+          {2}
+          <option value="__own"{3}>свой раздел…</option>
         </select>
-        <input name="section_own" maxlength="60" placeholder="название своего раздела" value="${esc(d.section && !VIEW.suggested_sections.includes(d.section) ? d.section : "")}" /></label>
-      <label class="f">Страна (для опыта людей — обязательно)${countrySelect("country", d.country || PRESET_COUNTRY || CURRENT, "— для всех, без страны")}</label>
-      <label class="f">Город (если так только в этом городе)<input name="city" maxlength="80" value="${esc(d.city || "")}" /></label>
-      <label class="f">Ведомство<input name="office" maxlength="200" value="${esc(d.office || "")}" placeholder="кто это решает или сообщает" /></label>
-      <label class="f">Кого касается<input name="applies_to" maxlength="200" value="${esc(d.applies_to || "")}" placeholder="кого это касается, если известно" /></label>
-      <label class="f">Когда<input name="when_text" maxlength="100" value="${esc(d.when_text || "")}" placeholder="например, 20.09.2026 или с 01.10.2026" /></label>
-      <label class="f">Ссылка<input name="source_url" inputmode="url" value="${esc(d.source_url || "")}" /></label>
+        <input name="section_own" maxlength="60" placeholder="название своего раздела" value="{4}" /></label>
+      <label class="f">Страна (для опыта людей — обязательно){5}</label>
+      <label class="f">Город (если так только в этом городе)<input name="city" maxlength="80" value="{6}" /></label>
+      <label class="f">Ведомство<input name="office" maxlength="200" value="{7}" placeholder="кто это решает или сообщает" /></label>
+      <label class="f">Кого касается<input name="applies_to" maxlength="200" value="{8}" placeholder="кого это касается, если известно" /></label>
+      <label class="f">Когда<input name="when_text" maxlength="100" value="{9}" placeholder="например, 20.09.2026 или с 01.10.2026" /></label>
+      <label class="f">Ссылка<input name="source_url" inputmode="url" value="{10}" /></label>
     </div>
-    <label class="f">Выдержка из источника — дословно, на языке оригинала<textarea name="source_quote" maxlength="2000">${esc(d.source_quote || "")}</textarea></label>
-    <label class="f">Пояснение (необязательно)<textarea name="body" maxlength="4000">${esc(d.body || "")}</textarea></label>
+    <label class="f">Выдержка из источника — дословно, на языке оригинала<textarea name="source_quote" maxlength="2000">{11}</textarea></label>
+    <label class="f">Пояснение (необязательно)<textarea name="body" maxlength="4000">{12}</textarea></label>
     <p class="muted small">Сведение увидят все: вместе с ним показываются ваш логин и дата.</p>
     <div class="btns"><button class="btn primary" id="publish">Опубликовать</button></div>
-    <p class="msg" id="fields-msg"></p>`;
+    <p class="msg" id="fields-msg"></p>`, esc(d.title || ""), opt([
+        ["experience", __("опыт людей — так было со мной или со знакомыми")],
+        ["report", __("сообщают — пересказ СМИ, юриста, организации (нужна ссылка)")],
+        ["norm", __("норма — текст закона или ведомства (нужны ссылка и выдержка)")]], kind), VIEW.suggested_sections.map(x => `<option value="${esc(x)}"${x === d.section ? " selected" : ""}>${esc(__(x))}${SECTION_NOTE[x] ? " — " + SECTION_NOTE[x] : ""}</option>`).join(""), d.section && !VIEW.suggested_sections.includes(d.section) ? " selected" : "", esc(d.section && !VIEW.suggested_sections.includes(d.section) ? d.section : ""), countrySelect("country", d.country || PRESET_COUNTRY || CURRENT, __("— для всех, без страны")), esc(d.city || ""), esc(d.office || ""), esc(d.applies_to || ""), esc(d.when_text || ""), esc(d.source_url || ""), esc(d.source_quote || ""), esc(d.body || ""));
   // раздел — список разделов обсуждения; «свой раздел…» открывает поле названия
   const secSel = s2.querySelector("[name=section]"), secOwn = s2.querySelector("[name=section_own]");
   const syncSec = () => { secOwn.hidden = secSel.value !== "__own"; };
@@ -594,8 +591,8 @@ function fields(d, scroll = true, byAI = false) {
       "applies_to", "when_text", "source_url", "source_quote", "body"].map(n => [n, get(n)]));
     if (body.section === "__own") body.section = get("section_own");
     const msg = $("#fields-msg");
-    if (!body.title) { msg.className = "msg err"; msg.textContent = "Напишите утверждение — одной фразой, что известно."; return; }
-    if (body.kind === "experience" && !body.country) { msg.className = "msg err"; msg.textContent = "Опыт людей всегда в какой-то стране — выберите страну."; return; }
+    if (!body.title) { msg.className = "msg err"; msg.textContent = __("Напишите утверждение — одной фразой, что известно."); return; }
+    if (body.kind === "experience" && !body.country) { msg.className = "msg err"; msg.textContent = __("Опыт людей всегда в какой-то стране — выберите страну."); return; }
     b.disabled = true;
     await publishFact(body, b, msg);
   };
@@ -605,14 +602,14 @@ function fields(d, scroll = true, byAI = false) {
 async function publishFact(body, b, msg) {
   try {
     const r = await api(`/api/info/${ROOT}/facts`, { method: "POST", body });
-    const st = { verified: "Цитата найдена на странице дословно.",
-      mismatch: "Такой выдержки на странице нет — это видно на карточке.",
-      unreachable: "Сайт не пустил автоматическую проверку — это видно на карточке.",
-      unchecked: "Цитата ещё не сверена.", none: "" }[r.quote_status] || "";
+    const st = { verified: __("Цитата найдена на странице дословно."),
+      mismatch: __("Такой выдержки на странице нет — это видно на карточке."),
+      unreachable: __("Сайт не пустил автоматическую проверку — это видно на карточке."),
+      unchecked: __("Цитата ещё не сверена."), none: "" }[r.quote_status] || "";
     const downgraded = body.kind === "norm" && r.kind !== "norm"
-      ? " Цитату не удалось сверить, поэтому сведение показано как «сообщают»." : "";
+      ? __(" Цитату не удалось сверить, поэтому сведение показано как «сообщают».") : "";
     // сообщение переживает перерисовку страницы (UX 28.09, М3)
-    FLASH = { cls: "ok", html: `Опубликовано: <a href="#f${+r.id}" data-go="${+r.id}">#с${+r.id}</a>. ${esc(st + downgraded)}` };
+    FLASH = { cls: "ok", html: __(`Опубликовано: <a href="#f{0}" data-go="{1}">#с{2}</a>. {3}`, +r.id, +r.id, +r.id, esc(st + downgraded)) };
     PRESET_COUNTRY = null;
     await reload();
     await reveal(String(r.id));
@@ -624,8 +621,8 @@ async function publishFact(body, b, msg) {
       // и дать опубликовать всё равно
       const d = e.extra.duplicate;
       msg.className = "msg";
-      msg.innerHTML = esc(e.message) + ` <a href="#f${d}" data-go="${d}">открыть #с${d}</a> ` +
-        `<button class="btn" type="button" data-force>Опубликовать всё равно</button>`;
+      msg.innerHTML = __("{0}" + ` <a href="#f{1}" data-go="{2}">открыть #с{3}</a> ` +
+        `<button class="btn" type="button" data-force>Опубликовать всё равно</button>`, esc(e.message), d, d, d);
       msg.querySelector("[data-go]").onclick = (ev) => { ev.preventDefault(); reveal(String(d)); };
       msg.querySelector("[data-force]").onclick = () => publishFact({ ...body, force: true }, b, msg);
       return;
@@ -644,7 +641,7 @@ async function publishFact(body, b, msg) {
   try { COUNTRIES = (await api("/api/taxonomy")).countries; } catch { COUNTRIES = []; }
   try { VIEW = await api(`/api/info/${ROOT}`); }
   catch (e) { $("main").innerHTML = `<p class="msg err">${esc(e.message)}</p>`; return; }
-  document.title = "Noosphere — сведения: " + VIEW.topic.title;
+  document.title = __("Noosphere — сведения: " + "{0}", VIEW.topic.title);
   render();
   if (SINGLE) await openCountry(VIEW.countries[0].country, false);
   await followHash();

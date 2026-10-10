@@ -17,18 +17,12 @@ const MapView = (() => {
   // Считаем ОБСУЖДЕНИЯ, а не проблемы: запрос (db.map_topics) фильтра по виду не
   // имеет и отдаёт любой корень — вопрос, предложение, тезис, разбор.
   // Склонение обязательно, иначе выйдет «4 обсуждений».
-  const plural = (n) => {
-    const d = n % 100, u = n % 10;
-    if (d > 10 && d < 20) return n + " обсуждений";
-    if (u === 1) return n + " обсуждение";
-    if (u >= 2 && u <= 4) return n + " обсуждения";
-    return n + " обсуждений";
-  };
+  const plural = (n) => __n(n, "{0} обсуждение", "{0} обсуждения", "{0} обсуждений");
   let host = null, loaded = false, facets = null, hooks = {};
   let WS = new Set();                       // что уже в рабочем дереве
 
   function shell() {
-    host.innerHTML = `
+    host.innerHTML = __(`
       <div class="mv-bar">
         <span class="btn mv-fx">☰ фильтры<span class="badge mv-fxn" style="display:none"></span></span>
         <input type="search" class="mv-q" placeholder="Поиск по обсуждениям, тегам и странам…" />
@@ -46,7 +40,7 @@ const MapView = (() => {
           <div class="mv-facets"></div>
         </aside>
         <div class="mv-rows"></div>
-      </div>`;
+      </div>`);
 
     const $ = s => host.querySelector(s);
     $(".mv-fx").onclick = () => $(".mv-drawer").classList.toggle("open");
@@ -69,11 +63,11 @@ const MapView = (() => {
 
     if (!MAP_TOPICS.length) {
       // Ни проблем, ни вопросов, ни чего-либо ещё: каталог отдаёт любые корни.
-      box.innerHTML = `<div class="mv-none">Здесь пока пусто — ни одного обсуждения. Заведи первое кнопкой «+ Создать» сверху.</div>`;
+      box.innerHTML = __(`<div class="mv-none">Здесь пока пусто — ни одного обсуждения. Заведи первое кнопкой «+ Создать» сверху.</div>`);
       return;
     }
     if (!out.length) {
-      box.innerHTML = `<div class="mv-none">Ничего не нашлось. Сними часть фильтров — или заведи своё кнопкой «+ Создать».</div>`;
+      box.innerHTML = __(`<div class="mv-none">Ничего не нашлось. Сними часть фильтров — или заведи своё кнопкой «+ Создать».</div>`);
       return;
     }
     box.innerHTML = out.map(t => {
@@ -87,27 +81,26 @@ const MapView = (() => {
       const inWs = WS.has(t.id);
       const btn = hooks.onToggleWorkspace && t.id > 0
         ? `<span class="mv-ws${inWs ? " on" : ""}" data-ws="${+t.id}"
-             title="${inWs ? "Убрать из рабочего дерева" : "Добавить в рабочее дерево"}"
-           >${inWs ? "✓ в дереве" : "+ в дерево"}</span>`
+             title="${inWs ? __("Убрать из рабочего дерева") : __("Добавить в рабочее дерево")}"
+           >${inWs ? __("✓ в дереве") : __("+ в дерево")}</span>`
         : "";
-      return `<div class="mv-card" data-id="${+t.id}">
+      return __(`<div class="mv-card" data-id="{0}">
         <div class="mv-top">
-          <span class="mv-dot" style="background:${escHtml(d.color)}"></span>
-          <span class="mv-dom" style="color:${escHtml(d.color)}">${escHtml(d.name)}</span>
-          ${t.sub ? `<span class="mv-sub">· ${escHtml(t.sub)}</span>` : ""}
-          ${t.unsorted ? `<span class="mv-warn">без рубрики</span>` : ""}
-          ${btn}
+          <span class="mv-dot" style="background:{1}"></span>
+          <span class="mv-dom" style="color:{2}">{3}</span>
+          {4}
+          {5}
+          {6}
         </div>
-        <div class="mv-title">${hl(t.title)}</div>
-        ${(t.causes.length || t.effects.length) ? `<div class="mv-links">${[
-          ...t.causes.map(c => `<span class="mv-link up" data-go="${+c.id}">↑ причина: ${escHtml(c.title)}</span>`),
-          ...t.effects.map(c => `<span class="mv-link" data-go="${+c.id}">↓ порождает: ${escHtml(c.title)}</span>`),
-        ].join("")}</div>` : ""}
-        <div class="mv-bot">${meta}
-          <span class="mv-stats"><b>${+t.nodes}</b> узлов · <b>${+t.people}</b> уч.${
-            t.poi ? ` · PoI <b>${+t.poi}</b>` : ""}</span>
+        <div class="mv-title">{7}</div>
+        {8}
+        <div class="mv-bot">{9}
+          <span class="mv-stats"><b>{10}</b> узлов · <b>{11}</b> уч.{12}</span>
         </div>
-      </div>`;
+      </div>`, +t.id, escHtml(d.color), escHtml(d.color), escHtml(d.name), t.sub ? `<span class="mv-sub">· ${escHtml(__(t.sub))}</span>` : "", t.unsorted ? __(`<span class="mv-warn">без рубрики</span>`) : "", btn, hl(t.title), (t.causes.length || t.effects.length) ? `<div class="mv-links">${[
+          ...t.causes.map(c => __(`<span class="mv-link up" data-go="{0}">↑ причина: {1}</span>`, +c.id, escHtml(c.title))),
+          ...t.effects.map(c => __(`<span class="mv-link" data-go="{0}">↓ порождает: {1}</span>`, +c.id, escHtml(c.title))),
+        ].join("")}</div>` : "", meta, +t.nodes, +t.people, t.poi ? ` · PoI <b>${+t.poi}</b>` : "");
     }).join("");
     box.querySelectorAll(".mv-card").forEach(c => {
       const id = +c.dataset.id;
@@ -134,7 +127,7 @@ const MapView = (() => {
     const n = MAP_TOPICS.filter(t => matchTopic(t)).length;
     const filtered = QUERY || selectionCount();
     host.querySelector(".mv-hits").textContent =
-      filtered ? `${n} из ${MAP_TOPICS.length}` : plural(MAP_TOPICS.length);
+      filtered ? __(`{0} из {1}`, n, MAP_TOPICS.length) : plural(MAP_TOPICS.length);
     const badge = host.querySelector(".mv-fxn"), c = selectionCount();
     badge.style.display = c ? "" : "none";
     badge.textContent = c;
@@ -147,10 +140,10 @@ const MapView = (() => {
     if (hooks.workspace) WS = hooks.workspace;
     host.style.display = "";
     if (!loaded) {
-      host.innerHTML = `<div class="mv-none">загружаю каталог…</div>`;
+      host.innerHTML = __(`<div class="mv-none">загружаю каталог…</div>`);
       try { await loadMapData(); }
       catch (e) {
-        host.innerHTML = `<div class="mv-none">каталог не загрузился: ${escHtml(e.message)}</div>`;
+        host.innerHTML = __(`<div class="mv-none">каталог не загрузился: {0}</div>`, escHtml(e.message));
         return;
       }
       shell();

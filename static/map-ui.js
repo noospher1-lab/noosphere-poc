@@ -59,18 +59,18 @@ function countBy(skip, pred) {
 const OPEN = new Set();
 
 function buildFacets(host, onChange) {
-  host.innerHTML = `
+  host.innerHTML = __(`
     <div class="fx-head">
       <input type="search" class="fx-find" placeholder="Найти фильтр…" />
       <span class="fx-clear">сбросить</span>
     </div>
-    <div class="fx-body"></div>`;
+    <div class="fx-body"></div>`);
 
   const find = host.querySelector(".fx-find");
   const body = host.querySelector(".fx-body");
   let needle = "";
 
-  const hit = s => !needle || s.toLowerCase().includes(needle);
+  const hit = s => !needle || (s + " " + __(s)).toLowerCase().includes(needle);
 
   function row({ label, count, on, depth, color, openable, opened, onToggle, onOpen }) {
     const d = document.createElement("div");
@@ -88,7 +88,8 @@ function buildFacets(host, onChange) {
       d.appendChild(dot);
     }
     const nm = document.createElement("span");
-    nm.className = "fx-nm"; nm.textContent = label;
+    // подветви, страны, регионы — значения фильтров; на экран — в переводе
+    nm.className = "fx-nm"; nm.textContent = __(label);
     const ct = document.createElement("span");
     ct.className = "fx-ct"; ct.textContent = count;
     d.append(nm, ct);
@@ -109,9 +110,9 @@ function buildFacets(host, onChange) {
     // Направления видны ВСЕ, и пустые тоже (серым, с нулём): это единственное,
     // что осталось от «пейзажа» (vault: decisions/2026-09-15-catalog-only) —
     // видно, где обсуждений пока нет совсем, а это подсказка, что засевать.
-    g1.innerHTML = `<h3>Направления</h3>` +
+    g1.innerHTML = __(`<h3>Направления</h3>` +
       `<div class="fx-note" style="font-size:11.5px;color:var(--dim2,#828a9c);margin:-2px 0 6px 8px">` +
-      `0 — по направлению пока нет ни одного обсуждения</div>`;
+      `0 — по направлению пока нет ни одного обсуждения</div>`);
     for (const d of DOMAINS) {
       const n = countBy("dom", t => t.domain === d.id);
       const subsHit = d.subs.filter(s => hit(s));
@@ -140,7 +141,7 @@ function buildFacets(host, onChange) {
     // ---- география: союзы + часть света → регион → страна
     const g2 = document.createElement("div");
     g2.className = "fx-group";
-    g2.innerHTML = `<h3>География</h3>`;
+    g2.innerHTML = __(`<h3>География</h3>`);
     for (const u of GEO_UNIONS) {
       if (!hit(u.name)) continue;
       const n = countBy("geo", t => t._geo.has(u.name));
@@ -191,7 +192,7 @@ function buildFacets(host, onChange) {
     // ---- теги: их сотни, поэтому только верхние + поиск
     const g3 = document.createElement("div");
     g3.className = "fx-group";
-    g3.innerHTML = `<h3>Теги</h3>`;
+    g3.innerHTML = __(`<h3>Теги</h3>`);
     const tagCounts = ALL_TAGS
       .filter(hit)
       .map(x => ({ x, n: countBy("tag", t => t.tags.includes(x)) }))
@@ -206,7 +207,7 @@ function buildFacets(host, onChange) {
     if (!needle && tagCounts.length > 14) {
       const more = document.createElement("div");
       more.className = "fx-more";
-      more.textContent = `ещё ${tagCounts.length - 14} тегов — ищи по названию`;
+      more.textContent = __(`ещё {0} тегов — ищи по названию`, tagCounts.length - 14);
       g3.appendChild(more);
     }
     body.appendChild(g3);

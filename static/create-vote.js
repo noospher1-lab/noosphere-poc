@@ -24,13 +24,13 @@ function addOptionRow(value = "") {
   row.className = "opt-row";
   const inp = document.createElement("input");
   inp.type = "text";
-  inp.placeholder = "Текст варианта";
+  inp.placeholder = __("Текст варианта");
   inp.value = value;
   const x = document.createElement("button");
   x.className = "opt-x";
   x.type = "button";
   x.textContent = "×";
-  x.title = "Убрать вариант";
+  x.title = __("Убрать вариант");
   x.onclick = () => { row.remove(); ensureMinRows(); };
   row.append(inp, x);
   $("#options").append(row);
@@ -61,7 +61,7 @@ async function boot() {
   try {
     const topics = await api("/api/topics");
     const sel = $("#topic");
-    sel.innerHTML = '<option value="">— выбери обсуждение —</option>';
+    sel.innerHTML = __("<option value=\"\">— выбери обсуждение —</option>");
     for (const t of topics) {
       const o = document.createElement("option");
       o.value = t.id;
@@ -70,8 +70,8 @@ async function boot() {
       sel.append(o);
     }
   } catch (e) {
-    $("#topic").innerHTML = '<option value="">— не удалось загрузить список —</option>';
-    err("Обсуждения не загрузились: " + e.message);
+    $("#topic").innerHTML = __("<option value=\"\">— не удалось загрузить список —</option>");
+    err(__("Обсуждения не загрузились: " + "{0}", e.message));
   }
 }
 
@@ -81,14 +81,14 @@ async function submit() {
   const question = $("#question").value.trim();
   const labels = optionLabels();
 
-  if (!topicId) return err("Выбери обсуждение.");
-  if (!question) return err("Впиши вопрос голосования.");
-  if (labels.length < 2) return err("Нужно минимум два непустых варианта.");
+  if (!topicId) return err(__("Выбери обсуждение."));
+  if (!question) return err(__("Впиши вопрос голосования."));
+  if (labels.length < 2) return err(__("Нужно минимум два непустых варианта."));
 
   const btn = $("#submit");
   btn.disabled = true;
   const restore = btn.textContent;
-  btn.textContent = "Создаю…";
+  btn.textContent = __("Создаю…");
 
   try {
     const dec = await api("/api/decisions", { topic_root_id: topicId, question });
@@ -100,7 +100,7 @@ async function submit() {
     showResult(view);
     $("#form").classList.add("hidden");
   } catch (e) {
-    err("Не получилось: " + e.message);
+    err(__("Не получилось: " + "{0}", e.message));
     btn.disabled = false;
     btn.textContent = restore;
   }
@@ -111,18 +111,18 @@ function showResult(view) {
   const opts = view.options || [];
   const box = $("#result");
   box.classList.remove("hidden");
-  box.innerHTML = `
+  box.innerHTML = __(`
     <div class="ok-title">✓ Голосование открыто</div>
-    <div><b>${escapeHtml(d.question || "")}</b></div>
-    <div class="tally">id <code>${+d.id}</code> · статус ${escapeHtml(d.status || "open")} ·
-      вариантов: ${opts.length}</div>
+    <div><b>{0}</b></div>
+    <div class="tally">id <code>{1}</code> · статус {2} ·
+      вариантов: {3}</div>
     <div class="note" style="margin-top:14px">
       Голосование открыто. Участники разбирают вопрос с ИИ и голосуют на
-      <a href="/vote.html?id=${+d.id}">странице голосования</a>; результат виден
+      <a href="/vote.html?id={4}">странице голосования</a>; результат виден
       по головам и по весу.
     </div>
-    <a class="btn-ghost" href="/vote.html?id=${+d.id}" style="text-decoration:none">Перейти к голосованию →</a>
-    <button class="btn-ghost" id="again">Создать ещё одно</button>`;
+    <a class="btn-ghost" href="/vote.html?id={5}" style="text-decoration:none">Перейти к голосованию →</a>
+    <button class="btn-ghost" id="again">Создать ещё одно</button>`, escapeHtml(d.question || ""), +d.id, escapeHtml(d.status || "open"), opts.length, +d.id, +d.id);
   box.querySelector("#again").onclick = () => location.reload();
   window.scrollTo(0, 0);
 }

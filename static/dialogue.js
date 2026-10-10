@@ -42,12 +42,12 @@ async function renderTopicPicker() {
 }
 
 const CRIT_LABELS = {
-  problem_framing: ["Постановка проблемы", 20],
-  information_integration: ["Интеграция информации", 20],
-  reasoning_under_revision: ["Мышление под давлением", 20],
-  handling_disagreement: ["Работа с несогласием", 15],
-  cognitive_patterns: ["Когнитивные паттерны", 15],
-  decision_quality: ["Качество решения", 10],
+  problem_framing: [__("Постановка проблемы"), 20],
+  information_integration: [__("Интеграция информации"), 20],
+  reasoning_under_revision: [__("Мышление под давлением"), 20],
+  handling_disagreement: [__("Работа с несогласием"), 15],
+  cognitive_patterns: [__("Когнитивные паттерны"), 15],
+  decision_quality: [__("Качество решения"), 10],
 };
 
 function route() {
@@ -63,7 +63,7 @@ function route() {
 // ---- dialogue rendering
 function renderDlg() {
   $("#dlgPre").textContent =
-    `твой голос: ${D.pre.vote === "yes" ? "ДА" : "НЕТ"} (${D.pre.confidence})`;
+    __(`твой голос: {0} ({1})`, D.pre.vote === "yes" ? __("ДА") : __("НЕТ"), D.pre.confidence);
   const chat = $("#chat");
   chat.innerHTML = "";
   for (const t of D.turns) {
@@ -71,8 +71,8 @@ function renderDlg() {
     if (t.meta === "inform_offer_pending") {
       const o = document.createElement("div");
       o.className = "offer";
-      o.innerHTML = '<div class="who">💡 есть информация по теме</div><div class="tx"></div>' +
-        '<div class="row"><button data-a="1">да, поделись</button><button data-a="0">нет, продолжим</button></div>';
+      o.innerHTML = __("<div class=\"who\">💡 есть информация по теме</div><div class=\"tx\"></div>" +
+        "<div class=\"row\"><button data-a=\"1\">да, поделись</button><button data-a=\"0\">нет, продолжим</button></div>");
       o.querySelector(".tx").textContent = t.content;
       o.querySelectorAll("button").forEach(b =>
         b.onclick = () => inform(b.dataset.a === "1"));
@@ -82,13 +82,13 @@ function renderDlg() {
     const d = document.createElement("div");
     d.className = "turn " + (t.role === "ai" ? "ai" : "user");
     d.innerHTML = '<div class="who"></div><div class="tx"></div>';
-    d.querySelector(".who").textContent = t.role === "ai" ? "собеседник" : "ты";
+    d.querySelector(".who").textContent = t.role === "ai" ? __("собеседник") : __("ты");
     d.querySelector(".tx").textContent = t.content;
     chat.appendChild(d);
   }
   const n = D.user_turns;
   $("#turnCounter").textContent = n >= D.min_turns
-    ? `ход ${n} из ${D.max_turns}` : `ход ${n} · итог доступен с ${D.min_turns}`;
+    ? __(`ход {0} из {1}`, n, D.max_turns) : __(`ход {0} · итог доступен с {1}`, n, D.min_turns);
   $("#finalizeBtn").classList.toggle("hidden", n < D.min_turns);
   const pending = D.turns.length && D.turns[D.turns.length - 1].meta === "inform_offer_pending";
   $("#sendBtn").disabled = pending || n >= D.max_turns;
@@ -138,7 +138,7 @@ function renderResults() {
     if (c.what_would_raise_score) {
       const w = document.createElement("div");
       w.className = "muted"; w.style.marginTop = "6px";
-      w.textContent = "↑ что поднимет балл: " + c.what_would_raise_score;
+      w.textContent = __("↑ что поднимет балл: " + "{0}", c.what_would_raise_score);
       d.appendChild(w);
     }
     box.appendChild(d);
@@ -150,8 +150,8 @@ function renderResults() {
   const left = D.max_turns - D.user_turns;
   $("#continueBtn").style.display = left > 0 ? "" : "none";
   $("#budgetNote").textContent = left > 0
-    ? `осталось ${left} ходов бюджета — продолжение накапливает транскрипт, итог пересчитается`
-    : "бюджет ходов на этот вопрос исчерпан — дальше тренируйся в самих обсуждениях";
+    ? __(`осталось {0} ходов бюджета — продолжение накапливает транскрипт, итог пересчитается`, left)
+    : __("бюджет ходов на этот вопрос исчерпан — дальше тренируйся в самих обсуждениях");
 }
 
 // ---- wiring
@@ -190,7 +190,7 @@ $("#startBtn").onclick = async () => {
   catch (e) { err(e.message); }
 };
 $("#lockBtn").onclick = async () => {
-  if (!confirm("Зафиксировать стартовую позицию? Изменить её будет нельзя.")) return;
+  if (!confirm(__("Зафиксировать стартовую позицию? Изменить её будет нельзя."))) return;
   $("#lockBtn").disabled = true;
   try {
     D = await api("/api/dialogue/pre",
@@ -222,11 +222,11 @@ $("#continueBtn").onclick = async () => {
   let me = null;
   try { me = await api("/api/auth/me"); } catch (_) {}
   if (!me) {
-    $("#user").textContent = "не авторизован";
-    $("#wrap").innerHTML = '<div class="card">Нужен аккаунт: <a href="/">войди на главной</a> и возвращайся.</div>';
+    $("#user").textContent = __("не авторизован");
+    $("#wrap").innerHTML = __("<div class=\"card\">Нужен аккаунт: <a href=\"/\">войди на главной</a> и возвращайся.</div>");
     return;
   }
-  $("#user").textContent = me.name + (me.dialogue_poi ? ` · PoI диалога ${me.dialogue_poi}` : "");
+  $("#user").textContent = me.name + (me.dialogue_poi ? __(` · PoI диалога {0}`, me.dialogue_poi) : "");
   try { D = await api("/api/dialogue"); } catch (_) { D = null; }
   route();
 })();

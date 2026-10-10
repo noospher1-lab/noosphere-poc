@@ -33,6 +33,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from pathlib import Path
 
+from . import i18n
 from . import (alignment, antiabuse, auth, db, spam, dialectic, graphview, schemes,
                values as values_mod, value_candidates, lang as lang_mod, dialogue as dialogue_mod, embed as embed_mod, mail,
                material, poi, taxonomy, voteweight,
@@ -245,6 +246,10 @@ async def problem_context(root_id, text=None):
 
 
 app = FastAPI(title="Noosphere PoC", version="0.2.0", lifespan=lifespan)
+# Переводы (docs/I18N.md): язык запроса, перевод ошибок, каталог для веба и
+# документы на других языках. Ставится до монтирования статики — иначе
+# /tos.html отдавался бы файлом мимо выбора языка.
+i18n.install(app, Path(__file__).parent.parent / "static")
 
 
 @app.get("/healthz", include_in_schema=False)
@@ -852,7 +857,8 @@ async def forgot_password(body: ForgotIn, request: Request):
     _login_throttle(request, "forgot")
     email = (body.email or "").strip().lower()
     same_answer = {"ok": True,
-                   "detail": "если аккаунт с такой почтой есть, ссылка отправлена"}
+                   "detail": i18n.tr(i18n.request_lang(request),
+                                     "если аккаунт с такой почтой есть, ссылка отправлена")}
     if not EMAIL_RE.fullmatch(email):
         return same_answer
 
@@ -952,7 +958,8 @@ async def account_state(author=Depends(current_author)):
 
 
 @app.post("/api/account/name")
-async def change_name_endpoint(body: NameChangeIn, author=Depends(current_author)):
+async def change_name_endpoint(body: NameChangeIn, request: Request,
+                               author=Depends(current_author)):
     """Сменить отображаемое имя. Пароль тут не спрашиваем: имя видно всем и
     ничего не открывает, а лишний барьер только мешает поправить опечатку."""
     name = " ".join((body.name or "").split())
@@ -961,7 +968,7 @@ async def change_name_endpoint(body: NameChangeIn, author=Depends(current_author
     if len(name) > 64:
         raise HTTPException(400, "имя длиннее 64 символов")
     return {"ok": True, "name": await db.set_author_name(author["id"], name),
-            "detail": "имя изменено"}
+            "detail": i18n.tr(i18n.request_lang(request), "имя изменено")}
 
 
 @app.post("/api/account/password")
@@ -978,7 +985,8 @@ async def change_password_endpoint(body: PasswordChangeIn, request: Request,
     # текущая сессия остаётся живой, остальные закрываются
     await db.change_password(author["id"], auth.hash_password(body.password),
                              keep_token=request.cookies.get(SESSION_COOKIE))
-    return {"ok": True, "detail": "пароль изменён, другие сессии закрыты"}
+    return {"ok": True, "detail": i18n.tr(i18n.request_lang(request),
+                                          "пароль изменён, другие сессии закрыты")}
 
 
 @app.post("/api/account/email")
@@ -1012,7 +1020,8 @@ async def change_email_endpoint(body: EmailChangeIn, request: Request,
     if old:
         await asyncio.to_thread(mail.send_email_change_notice, old, email)
     return {"ok": True,
-            "detail": "письмо ушло на новый адрес — смена произойдёт после перехода по ссылке"}
+            "detail": i18n.tr(i18n.request_lang(request),
+                              "письмо ушло на новый адрес — смена произойдёт после перехода по ссылке")}
 
 
 class BalanceRequestIn(BaseModel):
@@ -1170,7 +1179,9 @@ async def my_points(request: Request):
     if author is None:
         return {"anon": True}
     await _points_catch_up()
-    return await db.points_me(author["id"], hidden=HIDDEN_SECTIONS)
+    out = await db.points_me(author["id"], hidden=HIDDEN_SECTIONS)
+    i18n.tr_fields(i18n.request_lang(request), out.get("milestones"), "title", "hint")
+    return out
 
 
 @app.get("/api/points/top")
@@ -1461,13 +1472,23 @@ async def drop_from_workspace(topic_root_id: int, author=Depends(current_author)
 
 
 @app.get("/api/taxonomy")
-async def get_taxonomy():
+async def get_taxonomy(request: Request):
     """Направления, подветви и география — один источник для карты и формы.
 
     Открыто без входа: это справочник, а не данные участников, и карта должна
     рисоваться до того, как человек залогинился.
     """
-    return taxonomy.as_dict()
+    # Здесь переводятся только названия направлений: у них стабильные id.
+    # Подветви, части света, регионы, союзы и страны — сами значения фильтров
+    # и полей (topic_facets.geo, info_facts.country), их сервер отдаёт как есть,
+    # а переводит клиент при показе (__() по каталогу web).
+    lang = i18n.request_lang(request)
+    data = taxonomy.as_dict()
+    if lang == i18n.config()["source"]:
+        return data
+    data = json.loads(json.dumps(data))          # не трогать общий словарь модуля
+    i18n.tr_fields(lang, data.get("domains"), "name")
+    return data
 
 
 @app.get("/api/map/topics")
@@ -1754,7 +1775,7 @@ async def post_attribution(intervention_id: int, body: AttributionIn,
 # the NODE it looks at and a RANKED PAGE of children — never the whole graph.
 # /api/graph stays only for the force-directed visualization mode.
 @app.get("/api/nodes/{node_id}")
-async def get_node(node_id: int, author=Depends(optional_author)):
+async def get_node(node_id: int, request: Request, author=Depends(optional_author)):
     node = await db.get_node_full(node_id)
     if node is None:
         raise HTTPException(404, f"node {node_id} not found")
@@ -1764,7 +1785,7 @@ async def get_node(node_id: int, author=Depends(optional_author)):
     node["fragment_replies"] = await db.node_anchors(node_id)
     # авторские примечания: единственное, что можно добавить к зафиксированному
     node["addenda"] = await db.node_addenda(node_id)
-    node["value_name"] = values_mod.name(node.get("value"))
+    node["value_name"] = i18n.tr(i18n.request_lang(request), values_mod.name(node.get("value")))
     # одно название на всех экранах (vault: decisions/2026-09-15-one-label)
     node["label"] = graphview.node_label(
         node, is_root=node.get("topic_root_id") in (None, node_id))
@@ -1928,7 +1949,7 @@ _PHRASE_VECTORS_MAX = 5000
 
 
 @app.get("/api/values/overview")
-async def values_overview():
+async def values_overview(request: Request):
     """Страница «Ценности» (vault: decisions/2026-09-15-value-candidates): живой
     список с числом доводов и людей на каждом пункте и кандидаты в новые
     ценности — похожие формулировки без дома в списке, набранные разными людьми
@@ -1956,9 +1977,11 @@ async def values_overview():
             cands = value_candidates.candidates(items, vectors)
         else:
             embed_on = False
+    lang = i18n.request_lang(request)
     for c in cands:
-        c["values"] = [{"id": k, "name": values_mod.name(k), "count": n}
+        c["values"] = [{"id": k, "name": i18n.tr(lang, values_mod.name(k)), "count": n}
                        for k, n in c["values"].items()]
+    i18n.tr_fields(lang, listing, "name", "meaning")
     return {"version": values_mod.VERSION, "values": listing, "candidates": cands,
             "embed": embed_on,
             "thresholds": {"min_people": value_candidates.MIN_PEOPLE,
@@ -1966,9 +1989,11 @@ async def values_overview():
 
 
 @app.get("/api/values")
-async def get_values():
+async def get_values(request: Request):
     """Живой список ценностей (vault: decisions/2026-09-15-values) — для форм."""
-    return {"version": values_mod.VERSION, "values": values_mod.as_list()}
+    return {"version": values_mod.VERSION,
+            "values": i18n.tr_fields(i18n.request_lang(request), values_mod.as_list(),
+                                     "name", "meaning")}
 
 
 class NodeValueIn(BaseModel):
@@ -4181,6 +4206,7 @@ async def node_page(node_id: str, request: Request):
     404: дерево само скажет «узел не найден», и человек остаётся в интерфейсе.
     """
     page = _index_html()
+    lang = i18n.request_lang(request)
     node = None
     if node_id.isdigit():
         node = await db.get_node_full(int(node_id))
@@ -4193,11 +4219,12 @@ async def node_page(node_id: str, request: Request):
     if node.get("retracted_at"):
         # Отозванный довод («больше не настаиваю») остаётся читаемым, но
         # превью не должно выдавать его за живую позицию автора.
-        desc = "Довод отозван автором. " + desc
+        desc = i18n.tr(lang, "Довод отозван автором.") + " " + desc
     if not is_root:
         root = await db.get_node_full(node["topic_root_id"])
         if root:
-            desc = f"{desc} — в обсуждении «{_meta_text(graphview.node_label(root, is_root=True), 90)}»"
+            desc = desc + " — " + i18n.tr(lang, "в обсуждении «{0}»").replace(
+                "{0}", _meta_text(graphview.node_label(root, is_root=True), 90))
     e = html_mod.escape
     url = str(request.url).split("?")[0]
     meta = (
@@ -4275,8 +4302,10 @@ async def opinion_topic(topic_root_id: int, request: Request, period: str = "30"
                         sort: str | None = None, seed: int | None = None):
     viewer = await optional_author(request)
     try:
-        return await opinion_db.topic_view(topic_root_id, period, sort,
-                                           viewer["id"] if viewer else None, seed)
+        out = await opinion_db.topic_view(topic_root_id, period, sort,
+                                          viewer["id"] if viewer else None, seed)
+        out["caption"] = i18n.tr(i18n.request_lang(request), out.get("caption"))
+        return out
     except opinion_db.OpinionError as e:
         raise HTTPException(404 if "нет" in str(e) else 400, str(e))
 
@@ -4292,8 +4321,10 @@ async def opinion_position(position_id: int, request: Request, period: str = "30
         # вчерашние и более ранние снимки дописываются при чтении — дёшево,
         # если уже есть, и не требует отдельного крона
         await opinion_db.ensure_daily(pos["topic_root_id"])
-        return await opinion_db.position_view(position_id, period, at,
-                                              viewer["id"] if viewer else None)
+        out = await opinion_db.position_view(position_id, period, at,
+                                             viewer["id"] if viewer else None)
+        out["caption"] = i18n.tr(i18n.request_lang(request), out.get("caption"))
+        return out
     except opinion_db.OpinionError as e:
         raise _opinion_400(e)
 
@@ -4637,7 +4668,8 @@ async def info_remove(fact_id: int, author=Depends(verified_author)):
 
 
 @app.post("/api/info/{root}/ask")
-async def info_ask(root: str, body: InfoAskIn, author=Depends(verified_author)):
+async def info_ask(root: str, body: InfoAskIn, request: Request,
+                   author=Depends(verified_author)):
     t = await _topic_or_404(root)
     q = (body.question or "").strip()
     if len(q) < 5:
@@ -4652,6 +4684,8 @@ async def info_ask(root: str, body: InfoAskIn, author=Depends(verified_author)):
         await spend_llm(author)
     res = await asyncio.to_thread(info_ai.ask_sync, q, facts, lang_mod.detect_language(q),
                                   countries)
+    # заглушка «сведений нет» — текст сервера, а не ответ модели: переводим
+    res["answer"] = i18n.tr(i18n.request_lang(request), res.get("answer"))
     res["facts"] = [{"id": f["id"], "title": f["title"], "country": f["country"],
                      "city": f["city"], "kind": f["kind"]} for f in facts]
     res["country"] = ", ".join(countries) or None

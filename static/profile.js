@@ -13,27 +13,27 @@ const esc = escHtml;   // общий, из safe.js: экранирует и ка
 function renderVotes(votes) {
   const box = $("#votesList");
   if (!votes || !votes.length) {
-    box.innerHTML = '<p class="muted" style="margin:0">Аккаунт ещё не голосовал.</p>';
+    box.innerHTML = __("<p class=\"muted\" style=\"margin:0\">Аккаунт ещё не голосовал.</p>");
     $("#votesCard").classList.remove("hidden");
     return;
   }
   box.innerHTML = votes.map((v) => {
     const opts = v.options.map((o) =>
       `<span class="opt ${o.origin === "reframe" ? "reframe" : ""}">`
-      + esc(o.label || "(опция)") + (o.origin === "reframe" ? " · переформулировка" : "")
+      + esc(o.label || __("(опция)")) + (o.origin === "reframe" ? __(" · переформулировка") : "")
       + "</span>").join("");
     const w = v.weight != null ? Number(v.weight).toFixed(1) : "1.0";
-    const st = { open: "идёт", closed: "закрыто", draft: "черновик" }[v.status] || v.status;
+    const st = { open: __("идёт"), closed: __("закрыто"), draft: __("черновик") }[v.status] || v.status;
     const why = v.why ? `<div class="why">${esc(v.why)}</div>` : "";
-    return `<div class="vote">
-      <div class="q">${esc(v.question)}</div>
-      <div class="opts">${opts}</div>
-      <div class="meta">вес <span class="w">×${w}</span>
-        · <span class="st">${esc(st)}</span>
-        ${v.dialogue_score != null ? "· понимание " + esc(v.dialogue_score) + "/100 " : ""}
-        · ${when(v.cast_at)}</div>
-      ${why}
-    </div>`;
+    return __(`<div class="vote">
+      <div class="q">{0}</div>
+      <div class="opts">{1}</div>
+      <div class="meta">вес <span class="w">×{2}</span>
+        · <span class="st">{3}</span>
+        {4}
+        · {5}</div>
+      {6}
+    </div>`, esc(v.question), opts, w, esc(st), v.dialogue_score != null ? __("· понимание " + "{0}" + "/100 ", esc(v.dialogue_score)) : "", when(v.cast_at), why);
   }).join("");
   $("#votesCard").classList.remove("hidden");
 }
@@ -46,22 +46,22 @@ async function loadVotes(id) {
   } catch (_) { return null; }
 }
 
-const KIND_LABEL = { problem: "проблема", argument: "тезис", question: "вопрос",
-  proposal: "предложение", exploration: "разбор", attribution: "атрибуция" };
-const REL_LABEL = { support: "за", refute: "против", qualify: "уточнение",
-  question: "вопрос", undercut: "не доказывает", proposal: "предложение",
-  exploration: "разбор" };
+const KIND_LABEL = { problem: __("проблема"), argument: __("тезис"), question: __("вопрос"),
+  proposal: __("предложение"), exploration: __("разбор"), attribution: __("атрибуция") };
+const REL_LABEL = { support: __("за"), refute: __("против"), qualify: __("уточнение"),
+  question: __("вопрос"), undercut: __("не доказывает"), proposal: __("предложение"),
+  exploration: __("разбор") };
 
 function renderActivity(activity) {
   const box = $("#activityList");
   if (!activity || !activity.length) {
-    box.innerHTML = '<p class="muted" style="margin:0">Пока ничего не написано.</p>';
+    box.innerHTML = __("<p class=\"muted\" style=\"margin:0\">Пока ничего не написано.</p>");
     $("#activityCard").classList.remove("hidden");
     return;
   }
   box.innerHTML = activity.map((g) => {
     const made = g.created
-      ? `<span class="badge made">создал ${g.topic_kind === "problem" ? "проблему" : "обсуждение"}</span>`
+      ? __(`<span class="badge made">создал {0}</span>`, g.topic_kind === "problem" ? __("проблему") : __("обсуждение"))
       : "";
     const items = g.items.filter((it) => !it.is_root).map((it) => {
       const label = it.rel ? (REL_LABEL[it.rel] || it.rel) : (KIND_LABEL[it.kind] || it.kind);
@@ -90,11 +90,11 @@ async function loadActivity(id) {
 async function loadPublic(id) {
   const data = await loadVotes(id);
   if (!data) {
-    $("#err").textContent = "Аккаунт не найден.";
+    $("#err").textContent = __("Аккаунт не найден.");
     $("#err").classList.remove("hidden");
     return;
   }
-  document.querySelector("header .tagline").textContent = "публичный профиль";
+  document.querySelector("header .tagline").textContent = __("публичный профиль");
   $("#name").textContent = data.author.name || data.author.username || ("#" + id);
   if (data.author.color) $("#name").style.color = data.author.color;
   $("#handle").textContent = data.author.username ? "@" + data.author.username : "";
@@ -112,14 +112,14 @@ async function load() {
   try {
     const r = await fetch("/api/me/profile");
     if (r.status === 401) {
-      $("#err").textContent = "Нужно войти — открой обсуждения и нажми «Войти».";
+      $("#err").textContent = __("Нужно войти — открой обсуждения и нажми «Войти».");
       $("#err").classList.remove("hidden");
       return;
     }
     if (!r.ok) throw new Error(await r.text());
     p = await r.json();
   } catch (e) {
-    $("#err").textContent = "Не удалось загрузить кабинет: " + e.message;
+    $("#err").textContent = __("Не удалось загрузить кабинет: " + "{0}", e.message);
     $("#err").classList.remove("hidden");
     return;
   }
@@ -144,13 +144,13 @@ async function load() {
   // bounds it — so it is no longer worth a message.
   if (acc.has_key) {
     $("#balanceNote").textContent =
-      "К аккаунту привязан свой ключ ИИ — расход идёт по нему, без лимита счёта.";
+      __("К аккаунту привязан свой ключ ИИ — расход идёт по нему, без лимита счёта.");
   } else if ((acc.left_usd || 0) <= 0 && granted > 0) {
     $("#balanceNote").textContent =
-      "Счёт израсходован. Читать можно по-прежнему; для публикации и действий с ИИ нужно пополнение.";
+      __("Счёт израсходован. Читать можно по-прежнему; для публикации и действий с ИИ нужно пополнение.");
   } else {
     $("#balanceNote").textContent =
-      "Счёт тратится на оценку текстов, диалог PoI, поиск и переводы.";
+      __("Счёт тратится на оценку текстов, диалог PoI, поиск и переводы.");
   }
 
   $("#nodes").textContent = act.nodes ?? 0;
@@ -174,11 +174,11 @@ async function load() {
 // действия ("argument", "mark", …), а как это назвать человеку — вопрос языка
 // интерфейса, и менять его не должно значить пересборку журнала.
 const PT_NAMES = {
-  argument: "довод", question: "вопрос", problem: "заведена проблема",
-  mark: "отметка за/против", stance: "отметка на позиции", vote: "голос",
-  concession: "уступка", problem_link: "связь проблем",
-  intervention: "предложение в реестр", trainer: "сессия тренажёра",
-  milestone: "веха",
+  argument: __("довод"), question: __("вопрос"), problem: __("заведена проблема"),
+  mark: __("отметка за/против"), stance: __("отметка на позиции"), vote: __("голос"),
+  concession: __("уступка"), problem_link: __("связь проблем"),
+  intervention: __("предложение в реестр"), trainer: __("сессия тренажёра"),
+  milestone: __("веха"),
 };
 
 function renderPoints(p) {
@@ -187,7 +187,7 @@ function renderPoints(p) {
   // месте неверен: место есть, сравнивать пока не с кем.
   // без баллов в рейтинге тебя ещё нет — «8 из 7» (дизайн 25.09) было ошибкой
   $("#ptRank").textContent = !(p.total > 0) ? "—"
-                           : p.players > 1 ? Math.min(p.rank, p.players) + " из " + p.players : "1";
+                           : p.players > 1 ? __("{0}" + " из " + "{1}", Math.min(p.rank, p.players), p.players) : "1";
   $("#ptStreak").textContent = p.streak || 0;
   const done = p.milestones.filter((m) => m.done).length;
   $("#ptDone").textContent = done + " / " + p.milestones.length;
@@ -200,13 +200,13 @@ function renderPoints(p) {
 
   const box = $("#ptRecent");
   if (!p.recent.length) {
-    box.innerHTML = '<p class="muted" style="margin:0">Пока пусто. Начисления'
-      + ' появятся после первого действия в графе.</p>';
+    box.innerHTML = __("<p class=\"muted\" style=\"margin:0\">Пока пусто. Начисления"
+      + " появятся после первого действия в графе.</p>");
   } else {
     box.innerHTML = p.recent.map((r) => {
       const key = r.kind === "milestone" && r.payload && r.payload.key;
       const label = key
-        ? (p.milestones.find((m) => m.key === key) || {}).title || "веха"
+        ? (p.milestones.find((m) => m.key === key) || {}).title || __("веха")
         : PT_NAMES[r.kind] || r.kind;
       const sign = r.amount > 0 ? "+" : "";
       return `<div class="r"><span class="k">${esc(label)} · ${when(r.ts)}</span>
@@ -229,7 +229,7 @@ async function loadPoints(myId) {
       `<div class="r ${t.id === myId ? "me" : ""}">
          <span class="k">${i + 1}. ${esc(t.name || t.username)}</span>
          <span class="amt">${esc(t.total)}</span></div>`).join("")
-      || '<p class="muted" style="margin:0">Пока никто не набрал баллов.</p>';
+      || __("<p class=\"muted\" style=\"margin:0\">Пока никто не набрал баллов.</p>");
   } catch (_) { /* рейтинг — не главное в карточке, без него она живёт */ }
 }
 
@@ -245,15 +245,15 @@ async function loadAccount() {
   $("#accName").textContent = acc.name || "—";
   $("#accLogin").textContent = "@" + acc.username;
   $("#newName").value = acc.name || "";
-  $("#accEmail").textContent = acc.email_masked || "не указана";
+  $("#accEmail").textContent = acc.email_masked || __("не указана");
   const tag = $("#accVerified");
   if (!acc.email_masked) { tag.textContent = ""; tag.className = "acc-tag"; }
-  else if (acc.email_verified) { tag.textContent = "подтверждена"; tag.className = "acc-tag ok"; }
-  else { tag.textContent = "не подтверждена"; tag.className = "acc-tag no"; }
+  else if (acc.email_verified) { tag.textContent = __("подтверждена"); tag.className = "acc-tag ok"; }
+  else { tag.textContent = __("не подтверждена"); tag.className = "acc-tag no"; }
   const pend = $("#accPending");
   if (acc.pending_email_masked) {
-    pend.textContent = "Ждём подтверждения нового адреса: " + acc.pending_email_masked +
-      ". Пока ссылка не открыта, аккаунт остаётся на прежнем.";
+    pend.textContent = __("Ждём подтверждения нового адреса: " + "{0}" +
+      ". Пока ссылка не открыта, аккаунт остаётся на прежнем.", acc.pending_email_masked);
     pend.classList.remove("hidden");
   } else {
     pend.classList.add("hidden");
@@ -272,7 +272,7 @@ async function accPost(url, body) {
     body: JSON.stringify(body),
   });
   const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(d.detail || ("ошибка " + r.status));
+  if (!r.ok) throw new Error(d.detail || (__("ошибка " + "{0}", r.status)));
   return d;
 }
 
@@ -322,7 +322,7 @@ $("#passForm").onsubmit = async (e) => {
   // Второй ввод — не формальность: опечатка в новом пароле заперла бы человека
   // снаружи, а прочие сессии к этому моменту уже закрыты.
   if ($("#newPass").value !== $("#newPass2").value) {
-    accMsg("новый пароль введён по-разному", true);
+    accMsg(__("новый пароль введён по-разному"), true);
     return;
   }
   try {

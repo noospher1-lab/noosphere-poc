@@ -15,28 +15,28 @@
   const $ = (s) => document.querySelector(s);
 
   const REL_WORD = {
-    support: "за", refute: "против", undercut: "не доказывает", qualify: "уточнение",
-    restate: "пересказ",
-    question: "вопрос", proposal: "предложение", exploration: "разбор", atom: "атом",
+    support: __("за"), refute: __("против"), undercut: __("не доказывает"), qualify: __("уточнение"),
+    restate: __("пересказ"),
+    question: __("вопрос"), proposal: __("предложение"), exploration: __("разбор"), atom: __("атом"),
   };
   // под вопросом ответ — «да / нет», а не «за / против» (как в дереве, 25.09)
-  const ANSWER_WORD = { support: "да", refute: "нет" };
+  const ANSWER_WORD = { support: __("да"), refute: __("нет") };
   const KIND_BY_ID = new Map();
   const relWord = (n) => (KIND_BY_ID.get(n.parent) === "question" && ANSWER_WORD[n.rel])
     || REL_WORD[n.rel] || n.rel || "";
   const KIND_WORD = {
-    problem: "проблема", question: "вопрос", proposal: "предложение",
-    exploration: "разбор", argument: "тезис", atom: "атом разбора",
+    problem: __("проблема"), question: __("вопрос"), proposal: __("предложение"),
+    exploration: __("разбор"), argument: __("тезис"), atom: __("атом разбора"),
   };
   const VERDICT_WORD = {
-    untested: "не оспаривался", holds: "держится",
-    weakened: "ослаблен", shaken: "сильно ослаблен",
+    untested: __("не оспаривался"), holds: __("держится"),
+    weakened: __("ослаблен"), shaken: __("сильно ослаблен"),
   };
   // Одна отметка на заливку, по важности: куда стоит ответить — раньше того,
   // что уже выстояло. «Признаёт» не заливка, а пунктирная рамка: она бывает
   // вместе с любой из них.
-  const FILL_ORDER = [["unanswered", "без ответа"], ["open", "открытый вопрос"],
-                      ["holds", "держится"]];
+  const FILL_ORDER = [["unanswered", __("без ответа")], ["open", __("открытый вопрос")],
+                      ["holds", __("держится")]];
 
   // ------------------------------------------------------------ svg helpers
   function svgEl(name, attrs, parent) {
@@ -183,10 +183,10 @@
 
   function statChips(g, x, y, maxW, s) {
     const chips = [];
-    if (s.unanswered) chips.push(["без ответа " + s.unanswered, "chip unanswered"]);
-    if (s.open) chips.push(["открытых вопросов " + s.open, "chip open"]);
-    if (s.holds) chips.push(["держатся " + s.holds, "chip holds"]);
-    chips.push([s.replies ? "ответов " + s.replies : "ответов нет", "chip dim"]);
+    if (s.unanswered) chips.push([__("без ответа " + "{0}", s.unanswered), "chip unanswered"]);
+    if (s.open) chips.push([__("открытых вопросов " + "{0}", s.open), "chip open"]);
+    if (s.holds) chips.push([__("держатся " + "{0}", s.holds), "chip holds"]);
+    chips.push([s.replies ? __("ответов " + "{0}", s.replies) : __("ответов нет"), "chip dim"]);
     let cx = x;
     for (const [label, cls] of chips) {
       const w = width(label, FONT_SMALL);
@@ -199,11 +199,11 @@
   function problemCard(parent, p, x, y) {
     const g = svgEl("g", { class: "pcard", transform: `translate(${x},${y})` }, parent);
     svgEl("rect", { width: M.cw, height: M.ch, rx: 8, class: "pbox" + (p.kind === "problem" ? "" : " other") }, g);
-    text(g, 14, 20, KIND_WORD[p.kind] || "обсуждение", "tag kind");
+    text(g, 14, 20, KIND_WORD[p.kind] || __("обсуждение"), "tag kind");
     wrap(p.title, FONT_TITLE, M.cw - 28, 2).forEach((line, i) => text(g, 14, 42 + i * 18, line, "ptitle"));
     statChips(g, 14, M.ch - 12, M.cw - 28, p.summary);
     const t = svgEl("title", {}, g);
-    t.textContent = p.title + " — открыть обсуждение";
+    t.textContent = __("{0}" + " — открыть обсуждение", p.title);
     onActivate(g, () => go({ problem: p.id }));
     return g;
   }
@@ -215,7 +215,7 @@
     const probs = data.problems || [];
     const others = data.others || [];
     if (!probs.length && !others.length) {
-      message("Пока пусто. Проблемы заводятся в дереве обсуждений.");
+      message(__("Пока пусто. Проблемы заводятся в дереве обсуждений."));
       return;
     }
     // уровни сверху вниз; внутри уровня — под своими причинами (среднее по x
@@ -266,10 +266,10 @@
       }
       const path = svgEl("path", { d, class: cls, "marker-end": "url(#arrow)" }, edges);
       const t = svgEl("title", {}, path);
-      t.textContent = "порождает" + (l.verdict && l.verdict !== "untested"
-        ? " · связь " + ({ holds: "держится", weakened: "ослаблена", shaken: "сильно ослаблена" }[l.verdict] || "")
-          + (l.unanswered ? " · без ответа " + l.unanswered : "")
-        : "");
+      t.textContent = __("порождает" + "{0}", (l.verdict && l.verdict !== "untested"
+        ? __(" · связь " + "{0}"
+          + "{1}", ({ holds: __("держится"), weakened: __("ослаблена"), shaken: __("сильно ослаблена") }[l.verdict] || ""), (l.unanswered ? __(" · без ответа " + "{0}", l.unanswered) : ""))
+        : ""));
     }
     const cards = svgEl("g", {}, scene);
     for (const p of probs) { const q = at.get(p.id); problemCard(cards, p, q.x, q.y); }
@@ -277,7 +277,7 @@
     let H = levels.length ? levels.length * (M.ch + M.gy) - M.gy : 0;
     if (others.length) {
       const top = H + (H ? 64 : 0);
-      text(scene, 0, top, "Другие обсуждения — не проблемы: вопросы, тезисы, предложения, разборы", "section");
+      text(scene, 0, top, __("Другие обсуждения — не проблемы: вопросы, тезисы, предложения, разборы"), "section");
       const perRow = Math.max(1, Math.floor((W + M.gx) / (M.cw + M.gx)));
       others.forEach((p, i) => {
         const x = (i % perRow) * (M.cw + M.gx);
@@ -316,11 +316,11 @@
     // единственный носитель смысла
     let tx = 12;
     const tag = (label, c) => { text(g, tx, 18, label, "tag " + c); tx += width(label, FONT_SMALL) + 10; };
-    if (n.parent == null) tag(KIND_WORD[n.kind] || "обсуждение", "kind");
+    if (n.parent == null) tag(KIND_WORD[n.kind] || __("обсуждение"), "kind");
     else tag(relWord(n), "rel-" + (n.rel || "none"));
     if (fill) tag(FILL_ORDER.find(([k]) => k === fill)[1], "flag-" + fill);
-    if (n.flags.concedes && tx < w - 60) tag("признаёт", "flag-concede");
-    if (n.retracted && tx < w - 60) tag("отозвано", "dim");
+    if (n.flags.concedes && tx < w - 60) tag(__("признаёт"), "flag-concede");
+    if (n.retracted && tx < w - 60) tag(__("отозвано"), "dim");
     if (n.poi_score != null) {
       const s = "PoI " + Math.round(n.poi_score);
       text(g, w - 12 - width(s, FONT_SMALL), 18, s, "poi");
@@ -349,7 +349,7 @@
       if (n.parent == null) root = me;
       else if (byId.has(n.parent)) byId.get(n.parent).kids.push(me);
     }
-    if (!root) { message("Ветка пуста."); return; }
+    if (!root) { message(__("Ветка пуста.")); return; }
     // ФОКУС (Alex 25.09: «а если на каждый ответ ещё по 5 ответов — и так
     // далее»). Показать всё нельзя: по 5 ответов на уровень — это 780 карточек
     // на четвёртом уровне. Поэтому граф показывает ОДНО место в споре: сверху
@@ -386,7 +386,7 @@
       const x = i * 14, w = boardW - x;
       const g = svgEl("g", { class: "ncard chip", transform: `translate(${x},${y})` }, cards);
       svgEl("rect", { width: w, height: CHIP, rx: 6, class: "nbox" }, g);
-      const head = a.parent == null ? (KIND_WORD[a.kind] || "обсуждение") : relWord(a);
+      const head = a.parent == null ? (KIND_WORD[a.kind] || __("обсуждение")) : relWord(a);
       text(g, 10, 20, "↑ " + head, a.parent == null ? "tag kind" : "tag rel-" + (a.rel || "none"));
       wrap(a.label, FONT_LABEL, w - 30 - width("↑ " + head, FONT_SMALL), 1)
         .forEach((l) => text(g, 22 + width("↑ " + head, FONT_SMALL), 20, l, "nlabel"));
@@ -399,7 +399,7 @@
     const fBottom = y + FOCUS_H;
     y = fBottom + 44;
     if (!kids.length) {
-      text(cards, fx + 4, y, "Ответов пока нет — ответь первым (карточка → панель → «в дереве»).", "dim");
+      text(cards, fx + 4, y, __("Ответов пока нет — ответь первым (карточка → панель → «в дереве»)."), "dim");
       y += 24;
     }
     // ответы колонками; под каждым — сводка его поддерева
@@ -407,10 +407,10 @@
       const g = svgEl("g", { class: "ncard summary" + (k.kids.length ? "" : " empty"),
                              transform: `translate(${x},${yy})` }, cards);
       svgEl("rect", { width: COL, height: SUM, rx: 6, class: "nbox" }, g);
-      if (!k.kids.length) { text(g, 10, 27, "ответов нет", "sum-dim"); return; }
+      if (!k.kids.length) { text(g, 10, 27, __("ответов нет"), "sum-dim"); return; }
       const byRel = new Map();
       for (const c of k.kids) {
-        const w = relWord(c) || "ответ";
+        const w = relWord(c) || __("ответ");
         byRel.set(w, (byRel.get(w) || 0) + 1);
       }
       let deep = 0, unans = 0, open = 0;
@@ -418,10 +418,10 @@
         deep++; if (c.flags.unanswered) unans++; if (c.flags.open) open++; count(c); });
       count(k);
       const n = k.kids.length;
-      text(g, 10, 18, `▸ ${n} ${n === 1 ? "ответ" : n < 5 ? "ответа" : "ответов"}: ` +
+      text(g, 10, 18, `▸ ${n} ${n === 1 ? __("ответ") : n < 5 ? __("ответа") : __("ответов")}: ` +
         [...byRel].map(([w, c]) => `${w} ${c}`).join(" · "), "sum");
-      const tail = [deep > n ? `всего в ветке ${deep}` : "",
-                    unans ? `без ответа ${unans}` : "", open ? `открытых вопросов ${open}` : ""]
+      const tail = [deep > n ? __(`всего в ветке {0}`, deep) : "",
+                    unans ? __(`без ответа {0}`, unans) : "", open ? __(`открытых вопросов {0}`, open) : ""]
         .filter(Boolean).join(" · ");
       if (tail) text(g, 10, 35, tail, unans || open ? "sum-alert" : "sum-dim");
       onActivate(g, () => setFocus(k.id));
@@ -499,37 +499,37 @@
       p.appendChild(e);
       return e;
     };
-    add("div", "eyebrow", n.parent == null ? (KIND_WORD[n.kind] || "обсуждение")
+    add("div", "eyebrow", n.parent == null ? (KIND_WORD[n.kind] || __("обсуждение"))
         : (n.rel === "question" && n.kind === "question" ? relWord(n)
-           : relWord(n) + " · " + (KIND_WORD[n.kind] || "тезис")));
+           : relWord(n) + " · " + (KIND_WORD[n.kind] || __("тезис"))));
     add("div", "ptext", n.text);
     const meta = add("div", "pmeta");
-    meta.append("автор: " + (n.author || "—"));
+    meta.append(__("автор: " + "{0}", (n.author || "—")));
     if (n.poi_score != null) meta.append(" · PoI " + Math.round(n.poi_score));
     meta.append(" · #" + n.id);
-    if (n.value) add("div", "pmeta", "на что опирается: " + n.value_name
-      + (n.value_phrase ? " · «" + n.value_phrase + "»" : ""));
-    if (n.retracted) add("div", "pnote", "Автор отозвал этот довод — больше на нём не настаивает.");
+    if (n.value) add("div", "pmeta", __("на что опирается: " + "{0}"
+      + "{1}", n.value_name, (n.value_phrase ? " · «" + n.value_phrase + "»" : "")));
+    if (n.retracted) add("div", "pnote", __("Автор отозвал этот довод — больше на нём не настаивает."));
     if (n.flags.concedes) {
       add("div", "pnote concede", n.concede_quote
-        ? "Признаёт: «" + n.concede_quote + "»" : "Признаёт часть того, на что отвечает.");
+        ? __("Признаёт: «" + "{0}" + "»", n.concede_quote) : __("Признаёт часть того, на что отвечает."));
     }
-    if (n.flags.open) add("div", "pnote open", "Открытый вопрос: ответа пока нет.");
-    if (n.flags.unanswered) add("div", "pnote unanswered", "Возражение без ответа: на него пока никто, кроме автора, не ответил.");
+    if (n.flags.open) add("div", "pnote open", __("Открытый вопрос: ответа пока нет."));
+    if (n.flags.unanswered) add("div", "pnote unanswered", __("Возражение без ответа: на него пока никто, кроме автора, не ответил."));
     // «в споре» — только когда спор был: у неоспоренного возражения эта строка
     // лишь повторяла отметку «без ответа» другими словами
     if (n.parent != null && !["question", "exploration"].includes(n.kind)
         && (n.attacks || n.supports)) {
       const line = add("div", "pmeta");
-      line.append("в споре: ");
+      line.append(__("в споре: "));
       const w = document.createElement("b");
       w.className = "v-" + n.verdict;
       w.textContent = VERDICT_WORD[n.verdict] || n.verdict;
       line.appendChild(w);
-      if (n.attacks) line.append(" · возражений: " + n.attacks);
-      if (n.supports) line.append(" · за: " + n.supports);
+      if (n.attacks) line.append(__(" · возражений: " + "{0}", n.attacks));
+      if (n.supports) line.append(__(" · за: " + "{0}", n.supports));
       if (n.unanswered_ids.length) {
-        line.append(" · без ответа: ");
+        line.append(__(" · без ответа: "));
         n.unanswered_ids.forEach((uid, i) => {
           if (i) line.append(", ");
           const a = document.createElement("a");
@@ -539,7 +539,7 @@
         });
       }
     }
-    const open = add("a", "pbtn", "открыть в дереве и ответить →");
+    const open = add("a", "pbtn", __("открыть в дереве и ответить →"));
     open.href = "/n/" + n.id;
     $("#panel").hidden = false;
     ensureVisible(id);
@@ -552,13 +552,13 @@
     if (!topic) {
       const s = document.createElement("span");
       s.className = "here";
-      s.textContent = "Карта проблем";
+      s.textContent = __("Карта проблем");
       c.appendChild(s);
-      c.append(" · причина выше, следствие ниже · клик по карточке — её обсуждение");
+      c.append(__(" · причина выше, следствие ниже · клик по карточке — её обсуждение"));
       return;
     }
     const back = document.createElement("a");
-    back.href = "/graph.html"; back.textContent = "← Карта проблем";
+    back.href = "/graph.html"; back.textContent = __("← Карта проблем");
     back.onclick = (e) => { e.preventDefault(); go({}); };
     c.appendChild(back);
     c.append(" › ");
@@ -568,14 +568,14 @@
     c.appendChild(s);
     const sm = topic.summary || {};
     const bits = [];
-    if (sm.unanswered) bits.push("без ответа: " + sm.unanswered);
-    if (sm.open) bits.push("открытых вопросов: " + sm.open);
-    if (sm.holds) bits.push("держатся: " + sm.holds);
-    if (sm.concedes) bits.push("признаёт: " + sm.concedes);
+    if (sm.unanswered) bits.push(__("без ответа: " + "{0}", sm.unanswered));
+    if (sm.open) bits.push(__("открытых вопросов: " + "{0}", sm.open));
+    if (sm.holds) bits.push(__("держатся: " + "{0}", sm.holds));
+    if (sm.concedes) bits.push(__("признаёт: " + "{0}", sm.concedes));
     if (bits.length) c.append(" · " + bits.join(" · "));
     const tree = document.createElement("a");
     tree.href = "/n/" + topic.root; tree.className = "totree";
-    tree.textContent = "в дереве →";
+    tree.textContent = __("в дереве →");
     c.append(" ");
     c.appendChild(tree);
   }
@@ -600,7 +600,7 @@
       if (pid) renderTopic(await getJSON("/api/graph/topic/" + pid));
       else renderMap(await getJSON("/api/graph/map"));
     } catch (e) {
-      message("Не загрузилось: " + e.message);
+      message(__("Не загрузилось: " + "{0}", e.message));
     }
   }
   function setFocus(id) {
@@ -616,7 +616,7 @@
     if (path.length < 2) return;
     const s = document.createElement("span");
     s.className = "depth";
-    s.textContent = ` · уровень ${path.length - 1}`;
+    s.textContent = __(` · уровень {0}`, path.length - 1);
     $("#crumbs").appendChild(s);
   }
   function go(params) {
