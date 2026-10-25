@@ -90,6 +90,14 @@ Which sections a given instance shows is set by `NOOSPHERE_HIDE` (see
 `.env.example`): it closes the entrance to a section without removing its
 code — pages and endpoints keep answering.
 
+### Languages
+
+The interface is in Russian (source), English and Ukrainian; the server picks
+the language from the `noo_lang` cookie, `?lang=`, then `Accept-Language`
+(default English), and API errors carry both a translated `detail` and the
+original `source`. Adding a language is a JSON catalog, not a code change —
+see [docs/I18N.md](docs/I18N.md) (in Russian).
+
 ### API
 
 About a hundred endpoints; the load-bearing ones:

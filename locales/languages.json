@@ -1,0 +1,10 @@
+{
+  "source": "ru",
+  "default": "en",
+  "fallback": "en",
+  "languages": [
+    {"code": "ru", "name": "Русский"},
+    {"code": "uk", "name": "Українська"},
+    {"code": "en", "name": "English"}
+  ]
+}

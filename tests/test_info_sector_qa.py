@@ -285,9 +285,9 @@ def test_api_norm_without_verified_quote_goes_out_unverified(api):
     r = c.post("/api/info/ua-eu/facts", json={**base, "source_quote": "ДОСЛОВНО из закона"}).json()
     assert r["quote_status"] == "verified" and r["kind"] == "norm"
     r = c.post("/api/info/ua-eu/facts", json={"title": "ТЕСТ", "kind": "norm"})
-    assert r.status_code == 400 and "Норма" in r.json()["detail"]
+    assert r.status_code == 400 and "Норма" in r.json()["source"]
     r = c.post("/api/info/ua-eu/facts", json={"title": "ТЕСТ", "city": "Лион"})
-    assert r.status_code == 400 and "выберите и страну" in r.json()["detail"]
+    assert r.status_code == 400 and "выберите и страну" in r.json()["source"]
 
 
 def test_api_report_own_and_others(api):
@@ -335,7 +335,7 @@ def test_api_duplicate_is_a_warning_not_a_ban(api):
                                                   "source_url": "https://example.org/news"})
     assert again.status_code == 409
     detail = again.json()["detail"]
-    assert detail["duplicate"] == first.json()["id"] and "всё равно" in detail["message"]
+    assert detail["duplicate"] == first.json()["id"] and "всё равно" in detail["source"]
     forced = c.post("/api/info/ua-eu/facts", json={**base, "title": "ТЕСТ другое утверждение",
                                                    "force": True})
     assert forced.status_code == 200 and forced.json()["id"] != first.json()["id"]

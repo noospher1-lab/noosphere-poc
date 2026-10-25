@@ -1,0 +1,9435 @@
+{
+ "web": {
+  "#с{0} — такого сведения нет или его сняли": {
+   "where": [
+    "tree.js:1784"
+   ]
+  },
+  "(без заголовка)": {
+   "where": [
+    "tree.js:3890"
+   ]
+  },
+  "(замкнутый круг)": {
+   "where": [
+    "tree.js:2796"
+   ]
+  },
+  "(кто насколько разобрался). Оно совещательное: это карта размежевания, а не команда системе.": {
+   "where": [
+    "create-vote.html:98"
+   ]
+  },
+  "(минимум два)": {
+   "where": [
+    "create-vote.html:113"
+   ]
+  },
+  "(опция)": {
+   "where": [
+    "profile.js:23"
+   ]
+  },
+  "(под вопросом: да / нет)": {
+   "where": [
+    "tree.js:980"
+   ]
+  },
+  "+ Создать": {
+   "where": [
+    "index.html:509"
+   ]
+  },
+  "+ атрибуция": {
+   "where": [
+    "tree.js:3089"
+   ]
+  },
+  "+ в дерево": {
+   "where": [
+    "map-view.js:85"
+   ]
+  },
+  "+ вмешательство": {
+   "where": [
+    "tree.js:2859"
+   ]
+  },
+  "+ добавить вариант": {
+   "where": [
+    "create-vote.html:115"
+   ]
+  },
+  "+ задать вопрос": {
+   "where": [
+    "tree.js:2749"
+   ]
+  },
+  "+ предложить решение": {
+   "where": [
+    "tree.js:2721"
+   ]
+  },
+  "+ создать": {
+   "where": [
+    "vote.html:124"
+   ]
+  },
+  "+ строка масштаба": {
+   "where": [
+    "tree.js:2861"
+   ]
+  },
+  ". Прерваться и вернуться позже можно, но пройденные ходы не возвращаются.": {
+   "where": [
+    "dialogue.html:127"
+   ]
+  },
+  "30 дней": {
+   "where": [
+    "opinion.js:83"
+   ]
+  },
+  "50 центов": {
+   "where": [
+    "dialogue.html:126"
+   ]
+  },
+  "7 дней": {
+   "where": [
+    "opinion.js:83"
+   ]
+  },
+  ": опубликованный текст неизменен и остаётся в общем корпусе.": {
+   "where": [
+    "index.html:538"
+   ]
+  },
+  "<a class=\"card vote-card\" href=\"/vote.html?id={0}\"> <div class=\"vc-q\">{1}</div> <div class=\"vc-topic\">Обсуждение: {2}</div> <div class=\"vc-meta\">{3} &nbsp;· голосов: {4} · вариантов: {5} </div> </a>": {
+   "where": [
+    "vote.js:32"
+   ]
+  },
+  "<a class=\"primary\" href=\"#countries\">По странам →</a>": {
+   "where": [
+    "info.js:228"
+   ]
+  },
+  "<a href=\"#ask\">Спросить</a>": {
+   "where": [
+    "info.js:228"
+   ]
+  },
+  "<a href=\"#common\">Общее для всех</a>": {
+   "where": [
+    "info.js:228"
+   ]
+  },
+  "<a href=\"{0}\">Войдите</a>, чтобы добавить сведение.": {
+   "where": [
+    "info.js:495"
+   ]
+  },
+  "<a href=\"{0}\">Войдите</a>, чтобы спросить. Читать сведения можно без входа.": {
+   "where": [
+    "info.js:437"
+   ]
+  },
+  "<article class=\"card pcard {0}\"> <div><a class=\"title\" href=\"position.html?id={1}\">{2}</a>{3} {4} <div class=\"counts\"><span>сейчас <b>{5}</b></span> <span class=\"{6}\">{7}{8} {9}</span> <span><span class=\"dot stood\"></span> устояли <b>{10}</b></span> <span><span class=\"dot unchecked\"></span> не проверены <b>{11}</b></span> <span><span class=\"dot converted\"></span> переубеждены <b>{12}</b></span></div> {13}</div> <div class=\"flows\">{14}{15} {16}</div> </article>": {
+   "where": [
+    "opinion.js:703"
+   ]
+  },
+  "<article class=\"fact\" id=\"f{0}\" data-id=\"{1}\"> <div class=\"head\"> <span class=\"kind {2}\" title=\"{3}\">{4}</span> <div class=\"title\">{5}{6}</div> </div> {7} {8} {9} {10} <div class=\"src\">источник: {11} {12}</div> <div class=\"foot\"> {13} <span class=\"spacer\"></span> <span>внёс {14}, {15}</span> <a class=\"idlink\" href=\"#f{16}\" title=\"Чтобы сослаться на это сведение в доводе, напишите в тексте #с{17}\">#с{18}</a> {19} {20} </div> <div class=\"repform\" hidden></div> {21} </article>": {
+   "where": [
+    "info.js:124"
+   ]
+  },
+  "<b>PoI</b> — насколько довод проработан, а не «правота». На порядок в дереве он не влияет: внутри одного родителя доводы идут по времени, иначе верхний читался бы как ответ.{0}": {
+   "where": [
+    "tree.js:1465"
+   ]
+  },
+  "<b>Вес в голосовании</b> — отдельное: его даёт разбор проблемы с ИИ в момент голосования, а не PoI твоих доводов.": {
+   "where": [
+    "tree.js:137"
+   ]
+  },
+  "<b>Прежде чем опубликовать</b> <p class=\"msg\">Опубликованный текст нельзя отредактировать — ни сейчас, ни потом. На нём строят ответы, и он остаётся в общем корпусе. Снять свой текст целиком можно в течение часа и только пока никто не ответил; позже — отзыв и примечание сбоку.</p> <div class=\"btns\"><button type=\"button\" class=\"btn primary\">Понятно, публикую</button><button type=\"button\" class=\"btn\">Вернуться к тексту</button></div>": {
+   "where": [
+    "opinion.js:198"
+   ]
+  },
+  "<button class=\"linkbtn rm\">снять</button>": {
+   "where": [
+    "info.js:145"
+   ]
+  },
+  "<button class=\"rep same\" data-v=\"same\" aria-pressed=\"{0}\">у меня так же{1}</button> <button class=\"rep differs\" data-v=\"differs\" aria-pressed=\"{2}\">у меня иначе{3}</button>": {
+   "where": [
+    "info.js:118"
+   ]
+  },
+  "<button type=\"button\" class=\"act\" data-same=\"{0}\">у меня тот же вопрос</button>": {
+   "where": [
+    "opinion.js:553"
+   ]
+  },
+  "<button type=\"button\" class=\"btn link\" id=\"undo\">Отменить</button>": {
+   "where": [
+    "opinion.js:414"
+   ]
+  },
+  "<button type=\"button\" class=\"btn\" id=\"why\">Написать уточнение</button>{0}": {
+   "where": [
+    "opinion.js:421"
+   ]
+  },
+  "<button type=\"button\" class=\"btn\" id=\"why\">Объяснить почему</button>{0}": {
+   "where": [
+    "opinion.js:417"
+   ]
+  },
+  "<button type=\"button\" class=\"btn\">Ответить на выделенное</button>": {
+   "where": [
+    "opinion.js:233"
+   ]
+  },
+  "<div class=\"bar3 {0}\" role=\"img\" aria-label=\"устояли {1}, не проверены {2}, переубеждены {3}\"> <span class=\"stood\" style=\"width:{4}\"></span> <span class=\"unchecked\" style=\"width:{5}\"></span> <span class=\"converted\" style=\"width:{6}\"></span></div>": {
+   "where": [
+    "opinion.js:72"
+   ]
+  },
+  "<div class=\"byline\">по данным: {0}</div>": {
+   "where": [
+    "info.js:145"
+   ]
+  },
+  "<div class=\"card personal\"> <div class=\"lbl\">Вы в этой позиции · главное возражение, которое вы ещё не видели</div> <div class=\"objection\">{0}<div class=\"text\" id=\"obj-text\">{1}</div></div> <div class=\"msg\">Этот довод увёл отсюда {2} {3}. {4} прочитали его и остались. <a href=\"/n/{5}\">открыть в дереве</a></div> <div class=\"btns\" id=\"obj-btns\"> <button type=\"button\" class=\"btn\" data-r=\"not_convinced\">Не убедило</button> <button type=\"button\" class=\"btn\" data-r=\"partial\">Частично — уточню</button> <button type=\"button\" class=\"btn warn\" data-r=\"convinced\">Убедило</button> </div> <div class=\"msg\" id=\"pmsg\" role=\"status\"></div></div>": {
+   "where": [
+    "opinion.js:391"
+   ]
+  },
+  "<div class=\"card personal\"><div class=\"lbl\">Вы в этой позиции · все главные возражения вы уже видели и ответили на них.</div></div>": {
+   "where": [
+    "opinion.js:388"
+   ]
+  },
+  "<div class=\"card personal\"><div class=\"lbl\">Вы не в этой позиции.</div> <div class=\"btns\"><button type=\"button\" class=\"btn primary\" id=\"join-pos\">Это моя позиция</button></div> <div class=\"msg\" id=\"pmsg\" role=\"status\"></div></div>": {
+   "where": [
+    "opinion.js:363"
+   ]
+  },
+  "<div class=\"card personal\"><div class=\"lbl\">Позиция раскололась — уточните, какая часть ваша:</div> <div class=\"btns\">{0}</div> <div class=\"msg\" id=\"pmsg\" role=\"status\"></div></div>": {
+   "where": [
+    "opinion.js:375"
+   ]
+  },
+  "<div class=\"card personal\"><span class=\"lbl\"><a href=\"{0}\">Войдите</a>, чтобы встать в эту позицию или ответить на её возражения.</span></div>": {
+   "where": [
+    "opinion.js:358"
+   ]
+  },
+  "<div class=\"card\">Нужен аккаунт: <a href=\"/\">войди на главной</a> и возвращайся.</div>": {
+   "where": [
+    "dialogue.js:225"
+   ]
+  },
+  "<div class=\"choices\" role=\"radiogroup\" aria-label=\"Что вы делаете\"> {0} </div>": {
+   "where": [
+    "opinion.js:126"
+   ]
+  },
+  "<div class=\"compose\"> <textarea id=\"msg\" placeholder=\"Твой ответ…\"></textarea> <button class=\"btn\" id=\"send\">Отправить</button></div>": {
+   "where": [
+    "vote.js:242"
+   ]
+  },
+  "<div class=\"country\"> <h2>{0}</h2> {1} {2} {3} <div class=\"btns\"><button class=\"btn\" data-add-country=\"{4}\">+ Добавить сведение по стране «{5}»</button></div> </div>": {
+   "where": [
+    "info.js:310"
+   ]
+  },
+  "<div class=\"crumbs\"><a href=\"/n/{0}\">Дерево обсуждения</a><span class=\"sep\">›</span><span>карта позиций</span></div> <h1>{1}</h1>": {
+   "where": [
+    "opinion.js:619"
+   ]
+  },
+  "<div class=\"crumbs\"><a href=\"opinion.html?root={0}\">{1}</a><span class=\"sep\">›</span><span>позиция</span></div> <h1>{2}</h1> <div class=\"meta\">Позиция собрана из {3} {4} · существует с {5} · держится, пока в ней есть хотя бы один человек</div> {6}": {
+   "where": [
+    "opinion.js:271"
+   ]
+  },
+  "<div class=\"flow-h\"><span>Пришли</span><span>{0}</span></div>{1} <div class=\"sep-line\"></div> <div class=\"flow-h\"><span>Ушли</span><span>{2}</span></div>{3}": {
+   "where": [
+    "opinion.js:462"
+   ]
+  },
+  "<div class=\"fx-head\"> <input type=\"search\" class=\"fx-find\" placeholder=\"Найти фильтр…\" /> <span class=\"fx-clear\">сбросить</span> </div> <div class=\"fx-body\"></div>": {
+   "where": [
+    "map-ui.js:62"
+   ]
+  },
+  "<div class=\"grid2\"> <section class=\"card\" aria-labelledby=\"mv-h\"><div class=\"row-head\"><h2 id=\"mv-h\">Движение</h2><span id=\"tabs\"></span></div> <div id=\"movement\"></div></section> <section class=\"card\" aria-labelledby=\"ch-h\"><div class=\"row-head\"><h2 id=\"ch-h\">Состав во времени</h2></div> <div id=\"chart\" class=\"chart\"></div></section> </div> <div class=\"grid2\"> <section class=\"card\" aria-labelledby=\"cx-h\"><h2 id=\"cx-h\">Точки расхождения</h2> <p class=\"sub\" style=\"margin-top:4px\">Вопросы и возражения «не доказывает», на которых сторонники делятся или уходят</p><div id=\"cruxes\"></div></section> <section class=\"card\" aria-labelledby=\"mo-h\"><h2 id=\"mo-h\">Что сдвигало людей</h2> <p class=\"sub\" style=\"margin-top:4px\">Доводы по числу вызванных переходов, а не по реакциям</p><div id=\"movers\"></div></section> </div> <section class=\"card\" style=\"margin-top:18px\" aria-labelledby=\"er-h\" id=\"errors-card\"><h2 id=\"er-h\">Признанные ошибки</h2><div id=\"errors\" style=\"margin-top:10px\"></div></section> <p class=\"caption\">{0}</p>": {
+   "where": [
+    "opinion.js:316"
+   ]
+  },
+  "<div class=\"item err\"> <div><div class=\"text\">{0}</div> <div class=\"stat\"><b>Примечание автора:</b> {1} Довод остаётся в графе, но больше не держит позицию.</div></div> <div><div class=\"big\" style=\"font-size:22px;font-weight:650\">{2}</div> <div class=\"stat\">изменили мнение после примечания</div></div></div>": {
+   "where": [
+    "opinion.js:588"
+   ]
+  },
+  "<div class=\"item\"><div class=\"head\"><a class=\"title\" href=\"position.html?id={0}\">{1}</a> {2}</div> <div class=\"stat\">в позиции {3} из {4} нужных для карты</div></div>": {
+   "where": [
+    "opinion.js:691"
+   ]
+  },
+  "<div class=\"item\"{0}> <div class=\"head\">{1}{2}</div> <div class=\"text\">{3}</div> {4} <div class=\"stat\">{5}</div> <div class=\"btns\" style=\"margin-top:6px\"> {6} <button type=\"button\" class=\"act\" data-reply=\"{7}\">ответить</button></div> </div>": {
+   "where": [
+    "opinion.js:545"
+   ]
+  },
+  "<div class=\"legend\"><span><span class=\"dot stood\"></span>устояли</span><span><span class=\"dot unchecked\"></span>не проверены</span><span><span class=\"dot converted\"></span>ушли, накопительно</span></div> <svg viewBox=\"0 0 {0} {1}\" role=\"img\" aria-label=\"Состав позиции по дням: устояли, не проверены, ушли\"> {2} <polygon points=\"{3}\" fill=\"var(--converted)\" opacity=\".85\"/> <polygon points=\"{4}\" fill=\"var(--unchecked)\"/> <polygon points=\"{5}\" fill=\"var(--stood)\"/> <line id=\"cursor\" x1=\"{6}\" x2=\"{7}\" y1=\"6\" y2=\"{8}\" stroke=\"#edeef2\" stroke-dasharray=\"3 3\"/> <text x=\"{9}\" y=\"{10}\" fill=\"#828a9c\" font-size=\"11\">{11}</text> <text x=\"{12}\" y=\"{13}\" fill=\"#828a9c\" font-size=\"11\" text-anchor=\"end\">{14}</text> </svg> <div class=\"scrub\"><label for=\"scrub\">Прокрутить назад по неделям</label> <input id=\"scrub\" type=\"range\" min=\"0\" max=\"{15}\" value=\"{16}\"> <div class=\"scrub-out\" id=\"scrub-out\" aria-live=\"polite\"></div></div>": {
+   "where": [
+    "opinion.js:486"
+   ]
+  },
+  "<div class=\"muted\" style=\"font-size:12.5px;margin-bottom:8px\"> участников: {0} · средний вес: {1}</div> {2}": {
+   "where": [
+    "vote.js:112"
+   ]
+  },
+  "<div class=\"muted\" style=\"font-size:13px;margin-bottom:8px\"> Твой вес: <span class=\"weight-badge\">{0}</span> {1}</div> {2} <details style=\"margin-top:10px\"> <summary class=\"muted\" style=\"font-size:13px;cursor:pointer\"> ни один вариант не выражает твою позицию? предложи свой</summary> <div style=\"margin-top:8px\"> <input id=\"own-opt\" type=\"text\" maxlength=\"300\" style=\"width:100%\" placeholder=\"свой ответ на вопрос — одной формулировкой\" /> <div class=\"muted\" style=\"font-size:12px;margin:6px 0\"> Он встанет в бюллетень рядом с остальными, помеченный твоим именем, и за него смогут голосовать другие. Не больше двух с человека.</div> <button class=\"btn ghost\" id=\"add-own\">Добавить в бюллетень</button> </div> </details> <button class=\"btn primary\" id=\"cast\" style=\"margin-top:12px\">Проголосовать</button> <div id=\"cast-done\" class=\"note hidden\" style=\"margin-top:10px\"></div>": {
+   "where": [
+    "vote.js:137"
+   ]
+  },
+  "<div class=\"muted\" style=\"padding:10px\">не удалось загрузить: {0}<br>Обнови страницу через минуту.</div>": {
+   "where": [
+    "tree.js:4164"
+   ]
+  },
+  "<div class=\"muted\">никого {0}</div>": {
+   "where": [
+    "opinion.js:448"
+   ]
+  },
+  "<div class=\"mv-bar\"> <span class=\"btn mv-fx\">☰ фильтры<span class=\"badge mv-fxn\" style=\"display:none\"></span></span> <input type=\"search\" class=\"mv-q\" placeholder=\"Поиск по обсуждениям, тегам и странам…\" /> <select class=\"mv-sort\"> <option value=\"nodes\">сначала активные</option> <option value=\"people\">больше участников</option> <option value=\"poi\">выше PoI текста</option> <option value=\"title\">по алфавиту</option> </select> <span class=\"mv-hits\"></span> </div> <div class=\"mv-stage\"> <aside class=\"drawer mv-drawer\"> <div class=\"drawer-head\"><b>Фильтры</b><span class=\"drawer-close\">×</span></div> <div class=\"mv-facets\"></div> </aside> <div class=\"mv-rows\"></div> </div>": {
+   "where": [
+    "map-view.js:25"
+   ]
+  },
+  "<div class=\"mv-card\" data-id=\"{0}\"> <div class=\"mv-top\"> <span class=\"mv-dot\" style=\"background:{1}\"></span> <span class=\"mv-dom\" style=\"color:{2}\">{3}</span> {4} {5} {6} </div> <div class=\"mv-title\">{7}</div> {8} <div class=\"mv-bot\">{9} <span class=\"mv-stats\"><b>{10}</b> узлов · <b>{11}</b> уч.{12}</span> </div> </div>": {
+   "where": [
+    "map-view.js:87"
+   ]
+  },
+  "<div class=\"mv-none\">Здесь пока пусто — ни одного обсуждения. Заведи первое кнопкой «+ Создать» сверху.</div>": {
+   "where": [
+    "map-view.js:66"
+   ]
+  },
+  "<div class=\"mv-none\">Ничего не нашлось. Сними часть фильтров — или заведи своё кнопкой «+ Создать».</div>": {
+   "where": [
+    "map-view.js:70"
+   ]
+  },
+  "<div class=\"mv-none\">загружаю каталог…</div>": {
+   "where": [
+    "map-view.js:143"
+   ]
+  },
+  "<div class=\"mv-none\">каталог не загрузился: {0}</div>": {
+   "where": [
+    "map-view.js:146"
+   ]
+  },
+  "<div class=\"note\">Подготовка доступна после входа.</div>": {
+   "where": [
+    "vote.js:207"
+   ]
+  },
+  "<div class=\"note\">Пока нет открытых голосований. <a href=\"/create-vote.html\">Создай первое</a>.</div>": {
+   "where": [
+    "vote.js:52"
+   ]
+  },
+  "<div class=\"note\">Разбор завершён. Твой вес: <span class=\"weight-badge\">{0}</span>. {1}</div>": {
+   "where": [
+    "vote.js:234"
+   ]
+  },
+  "<div class=\"note\">Сведения — собранные факты со ссылками: законы, цифры, сообщения источников, опыт людей. У каждого сведения видно, на что оно опирается. <div class=\"legend\"> <span><span class=\"kind norm\">норма</span> текст закона или разъяснение ведомства; сервер проверяет, есть ли цитата на странице</span> <span><span class=\"kind report\">сообщают</span> пересказ СМИ, юристов, организаций — со ссылкой</span> <span><span class=\"kind experience\">опыт людей</span> так было с людьми; «независимых» — отметки, похожие на одного человека, считаются за одну</span> </div> <p class=\"muted small\">Сослаться на сведение в доводе обсуждения — написать его номер, например <b>#с{0}</b>: под доводом появится карточка сведения.</p> </div>": {
+   "where": [
+    "info.js:228"
+   ]
+  },
+  "<div class=\"note\">Чтобы проголосовать, <a href=\"/\">войди</a> и подтверди адрес.</div>": {
+   "where": [
+    "vote.js:133"
+   ]
+  },
+  "<div class=\"note\">вес голоса {0}{1}</div>": {
+   "where": [
+    "u.js:59"
+   ]
+  },
+  "<div class=\"nums\"> <div class=\"num\"><div class=\"k\">Сейчас в позиции</div><div class=\"v\">{0}</div> <div class=\"d {1}\">{2}</div></div> <div class=\"num\"><div class=\"k\"><span class=\"dot stood\"></span>Устояли</div><div class=\"v\">{3}</div> <div class=\"d\">видели главные возражения и ответили «не убедило» или «частично»</div></div> <div class=\"num\"><div class=\"k\"><span class=\"dot unchecked\"></span>Не проверены</div><div class=\"v\">{4}</div> <div class=\"d\">на главные возражения ещё не ответили</div></div> <div class=\"num\"><div class=\"k\"><span class=\"dot converted\"></span>Переубеждены</div><div class=\"v\">{5}</div> <div class=\"d\">были здесь и ушли в другие позиции</div></div> </div> {6} <div class=\"msg\">Все, кто когда-либо держался этой позиции: {7}</div>": {
+   "where": [
+    "opinion.js:290"
+   ]
+  },
+  "<div class=\"ok-title\">✓ Голосование открыто</div> <div><b>{0}</b></div> <div class=\"tally\">id <code>{1}</code> · статус {2} · вариантов: {3}</div> <div class=\"note\" style=\"margin-top:14px\"> Голосование открыто. Участники разбирают вопрос с ИИ и голосуют на <a href=\"/vote.html?id={4}\">странице голосования</a>; результат виден по головам и по весу. </div> <a class=\"btn-ghost\" href=\"/vote.html?id={5}\" style=\"text-decoration:none\">Перейти к голосованию →</a> <button class=\"btn-ghost\" id=\"again\">Создать ещё одно</button>": {
+   "where": [
+    "create-vote.js:114"
+   ]
+  },
+  "<div class=\"opt\"> <div class=\"opt-top\"><span class=\"opt-label\">{0}</span></div> <div class=\"bar-track\"><div class=\"bar-fill bar-heads\" style=\"width:{1}%\"></div></div> <div class=\"bars\">по головам: {2} &nbsp;·&nbsp; по весу: {3}</div> <div class=\"bar-track\"><div class=\"bar-fill bar-weight\" style=\"width:{4}%\"></div></div> </div>": {
+   "where": [
+    "vote.js:115"
+   ]
+  },
+  "<div class=\"prog\">ходов: {0} / {1} (мин.) · до {2} макс.</div>": {
+   "where": [
+    "vote.js:231"
+   ]
+  },
+  "<div class=\"rest\">ещё {0} — небольшими группами</div>": {
+   "where": [
+    "opinion.js:456"
+   ]
+  },
+  "<div class=\"row\" style=\"margin-top:8px\"> <span class=\"muted\" style=\"font-size:13px\">ИИ предлагает пояснение:</span> <button class=\"btn\" id=\"inf-yes\">Показать</button> <button class=\"btn ghost\" id=\"inf-no\">Не нужно</button></div>": {
+   "where": [
+    "vote.js:237"
+   ]
+  },
+  "<div class=\"sec-h\" style=\"margin-top:26px\">Завершённые</div>{0}": {
+   "where": [
+    "vote.js:55"
+   ]
+  },
+  "<div class=\"section-title\">Что писал</div><div class=\"muted\">Пока ничего не публиковал.</div>": {
+   "where": [
+    "u.js:31"
+   ]
+  },
+  "<div class=\"sugg\"><div class=\"why\">Это уже сказано (сходство {0}%):</div> <div>{1} {2}</div> <div class=\"btns\"><button type=\"button\" class=\"btn\" data-join=\"{3}\">Присоединиться — вместо нового текста</button></div></div>": {
+   "where": [
+    "opinion.js:157"
+   ]
+  },
+  "<div class=\"via\">главный довод: «{0}»</div>": {
+   "where": [
+    "opinion.js:454"
+   ]
+  },
+  "<div class=\"vote\"> <div class=\"q\">{0}</div> <div class=\"opts\">{1}</div> <div class=\"meta\">вес <span class=\"w\">×{2}</span> · <span class=\"st\">{3}</span> {4} · {5}</div> {6} </div>": {
+   "where": [
+    "profile.js:28"
+   ]
+  },
+  "<div class=\"who\">💡 есть информация по теме</div><div class=\"tx\"></div><div class=\"row\"><button data-a=\"1\">да, поделись</button><button data-a=\"0\">нет, продолжим</button></div>": {
+   "where": [
+    "dialogue.js:74"
+   ]
+  },
+  "<div class=\"why\">Относится к позиции «{0}»</div>": {
+   "where": [
+    "opinion.js:159"
+   ]
+  },
+  "<div id=\"step1\"> <p class=\"muted\" id=\"add-country-hint\">{0}</p> <label class=\"f\">Расскажите своими словами<textarea name=\"text\" placeholder=\"Что произошло, где и когда. Если это из статьи или закона — ссылка ниже.\"></textarea></label> <label class=\"f\">Ссылка на источник, если есть<input name=\"url\" inputmode=\"url\" placeholder=\"https://…\" /></label> <div class=\"btns\"> <button class=\"btn primary\" id=\"intake\"{1}>Разложить по полям</button> <button class=\"btn{2}\" id=\"manual\">Заполнить вручную</button> </div> <p class=\"msg\" id=\"add-msg\"></p> </div> <div id=\"step2\" hidden></div> <p class=\"msg\" id=\"pub-msg\"></p>": {
+   "where": [
+    "info.js:496"
+   ]
+  },
+  "<form class=\"dlg\" method=\"dialog\"> <h3>{0}</h3> {1} {2} {3} <label for=\"cmp-text\" class=\"muted\">Текст</label> <textarea id=\"cmp-text\" required maxlength=\"4000\"></textarea> <div id=\"cmp-sugg\"></div> <div class=\"btns\"> <button type=\"button\" class=\"btn primary\" id=\"cmp-next\">Дальше</button> <button type=\"button\" class=\"btn\" id=\"cmp-cancel\">Отмена</button> </div> <p class=\"msg\" id=\"cmp-msg\" role=\"status\"></p> </form>": {
+   "where": [
+    "opinion.js:113"
+   ]
+  },
+  "<h2 id=\"ask\">Спросить по сведениям</h2> <p class=\"muted\">ИИ отвечает только по собранным здесь сведениям и ставит их номера. Если сведений нет — так и скажет.</p> <div class=\"card\" id=\"ask-box\"></div>": {
+   "where": [
+    "info.js:252"
+   ]
+  },
+  "<h2 id=\"common\">Общее для всех, независимо от страны</h2> <p class=\"muted\">Сначала закон и нормы о правах, потом остальное. Нажмите на строку, чтобы раскрыть. Что делает конкретная страна — ниже.</p> {0}": {
+   "where": [
+    "info.js:237"
+   ]
+  },
+  "<h2 id=\"countries\">По странам</h2> <p class=\"muted\">{0} {1} со сведениями, всего сведений: {2}. Выберите страну в списке или на карте.</p> <div class=\"mapwrap\"> <div class=\"side\"> <input type=\"search\" class=\"csearch\" placeholder=\"Найти страну…\" aria-label=\"Найти страну\" /> <ul class=\"clist\">{3}</ul> </div> <div class=\"map\">{4} <div class=\"maplegend\"><span class=\"sw\"></span>нет сведений <span class=\"sw has\"></span>1 <span class=\"sw has l2\"></span>2–3 <span class=\"sw has l3\"></span>4 и больше</div></div> </div> <section id=\"country-panel\"></section>": {
+   "where": [
+    "info.js:240"
+   ]
+  },
+  "<h2>Связанные обсуждения</h2><ul class=\"related\">{0}</ul>": {
+   "where": [
+    "info.js:252"
+   ]
+  },
+  "<h3>Выбери обсуждение слева</h3><p>Верхняя ветка — проблема, вопрос, предложение, тезис или разбор. Разворачивай её, чтобы читать доводы за и против, задавать вопросы и добавлять свои.</p><p class='muted'>Или начни своё — кнопка «Создать» сверху. Подсказки можно выключить кнопкой «💡 Подсказки» вверху.</p>": {
+   "where": [
+    "tree.js:125"
+   ]
+  },
+  "<h3>География</h3>": {
+   "where": [
+    "map-ui.js:142"
+   ]
+  },
+  "<h3>Направления</h3><div class=\"fx-note\" style=\"font-size:11.5px;color:var(--dim2,#828a9c);margin:-2px 0 6px 8px\">0 — по направлению пока нет ни одного обсуждения</div>": {
+   "where": [
+    "map-ui.js:113"
+   ]
+  },
+  "<h3>Теги</h3>": {
+   "where": [
+    "map-ui.js:193"
+   ]
+  },
+  "<label class=\"f\">{0} (можно не писать) <textarea name=\"note\" maxlength=\"500\" placeholder=\"Например: когда и где это было\"></textarea></label> <p class=\"muted small\">Заметку увидят все. Без имён и номеров документов.</p> <div class=\"btns\"><button class=\"btn primary\" data-go>Отметить</button><button class=\"btn\" data-cancel>Отмена</button></div>": {
+   "where": [
+    "info.js:358"
+   ]
+  },
+  "<label class=\"f\">Ваш вопрос<textarea name=\"q\" placeholder=\"Спросите своими словами — ИИ ответит по сведениям этого обсуждения\"></textarea></label> <label class=\"f\">Страна{0}</label> <div class=\"btns\"><button class=\"btn primary\" id=\"ask-go\">Спросить</button> {1}</div> <div id=\"ask-out\"></div>": {
+   "where": [
+    "info.js:438"
+   ]
+  },
+  "<label class=\"f\">Утверждение — одной фразой, что именно известно<textarea name=\"title\" class=\"short\" maxlength=\"200\">{0}</textarea></label> <div class=\"grid2\"> <label class=\"f\">Вид<select name=\"kind\">{1}</select></label> <label class=\"f\">Раздел<select name=\"section\"> <option value=\"\">— выберите раздел —</option> {2} <option value=\"__own\"{3}>свой раздел…</option> </select> <input name=\"section_own\" maxlength=\"60\" placeholder=\"название своего раздела\" value=\"{4}\" /></label> <label class=\"f\">Страна (для опыта людей — обязательно){5}</label> <label class=\"f\">Город (если так только в этом городе)<input name=\"city\" maxlength=\"80\" value=\"{6}\" /></label> <label class=\"f\">Ведомство<input name=\"office\" maxlength=\"200\" value=\"{7}\" placeholder=\"кто это решает или сообщает\" /></label> <label class=\"f\">Кого касается<input name=\"applies_to\" maxlength=\"200\" value=\"{8}\" placeholder=\"кого это касается, если известно\" /></label> <label class=\"f\">Когда<input name=\"when_text\" maxlength=\"100\" value=\"{9}\" placeholder=\"например, 20.09.2026 или с 01.10.2026\" /></label> <label class=\"f\">Ссылка<input name=\"source_url\" inputmode=\"url\" value=\"{10}\" /></label> </div> <label class=\"f\">Выдержка из источника — дословно, на языке оригинала<textarea name=\"source_quote\" maxlength=\"2000\">{11}</textarea></label> <label class=\"f\">Пояснение (необязательно)<textarea name=\"body\" maxlength=\"4000\">{12}</textarea></label> <p class=\"muted small\">Сведение увидят все: вместе с ним показываются ваш логин и дата.</p> <div class=\"btns\"><button class=\"btn primary\" id=\"publish\">Опубликовать</button></div> <p class=\"msg\" id=\"fields-msg\"></p>": {
+   "where": [
+    "info.js:546"
+   ]
+  },
+  "<label class=\"why\" for=\"cmp-where\">Другое место:</label> <select class=\"select\" id=\"cmp-where\"><option value=\"\">{0}</option> {1}</select>": {
+   "where": [
+    "opinion.js:159"
+   ]
+  },
+  "<li class=\"none\"><span>Ничего не нашлось</span></li>": {
+   "where": [
+    "info.js:273"
+   ]
+  },
+  "<li><a href=\"/info.html?root={0}\">{1}: {2}</a> <span class=\"muted\">· сведений: {3}</span></li>": {
+   "where": [
+    "info.js:204"
+   ]
+  },
+  "<option value=\"\">— выбери обсуждение —</option>": {
+   "where": [
+    "create-vote.js:64"
+   ]
+  },
+  "<option value=\"\">— не удалось загрузить список —</option>": {
+   "where": [
+    "create-vote.js:73"
+   ]
+  },
+  "<p class=\"crumbs\"><a href=\"/n/{0}\">{1}</a></p> <h1><span class=\"muted small-h\">Сведения ·</span> {2}</h1> <nav class=\"toc toc-top\"> {3} {4} {5} <a href=\"#add\">+ Добавить сведение</a> </nav> {6} {7} {8} {9} {10} {11} <h2 id=\"add\">Добавить сведение</h2> <p class=\"muted\">{12} Имена, адреса и номера документов не пишите. Если дадите ссылку, сервер откроет страницу и проверит, есть ли там ваша выдержка дословно.</p> <div class=\"card\" id=\"add-box\"></div>": {
+   "where": [
+    "info.js:205"
+   ]
+  },
+  "<p class=\"empty\">По этой стране сведений пока нет. Общее для всех — выше. Если знаете что-то по этой стране — добавьте.</p>": {
+   "where": [
+    "info.js:316"
+   ]
+  },
+  "<p class=\"empty\">Пока ничего нет.</p>": {
+   "where": [
+    "info.js:167"
+   ]
+  },
+  "<p class=\"empty\">У этого обсуждения сведений пока нет — законов, цифр, сообщений источников, опыта людей. Если знаете — <a href=\"#add\">добавьте первое</a>.</p>": {
+   "where": [
+    "info.js:236"
+   ]
+  },
+  "<p class=\"msg\">ИИ сейчас недоступен. Сведения, где есть слова из вашего вопроса:</p>{0}": {
+   "where": [
+    "info.js:482"
+   ]
+  },
+  "<p class=\"msg\">Напишите свою позицию своими словами. Она появится в дереве обсуждения; позицией на карте она станет, когда вокруг неё соберутся люди.</p>": {
+   "where": [
+    "opinion.js:128"
+   ]
+  },
+  "<p class=\"msg\">Таких сведений не нашлось. Если знаете ответ — <a href=\"#add\">добавьте сведение</a>.</p>": {
+   "where": [
+    "info.js:483"
+   ]
+  },
+  "<p class=\"msg\">ищу…</p>": {
+   "where": [
+    "info.js:470"
+   ]
+  },
+  "<p class=\"muted small\">Искал по сведениям для всех и по стране: {0}.</p>": {
+   "where": [
+    "info.js:475"
+   ]
+  },
+  "<p class=\"muted small\">Это пересказ собранных сведений, сделанный ИИ, — не консультация. Проверяйте по источникам в карточках.</p>": {
+   "where": [
+    "info.js:476"
+   ]
+  },
+  "<p class=\"muted\" style=\"font-size:13.5px;margin-top:0\"> Разбери вопрос с ИИ-собеседником: он идёт по реальному срезу спора, без подсказок «правильного» ответа. После {0}разбора судья оценит понимание и даст твоему голосу вес от 1 до 5.</p> <button class=\"btn primary\" id=\"dlg-start\">Начать разбор</button>": {
+   "where": [
+    "vote.js:209"
+   ]
+  },
+  "<p class=\"muted\" style=\"margin:0\">Аккаунт ещё не голосовал.</p>": {
+   "where": [
+    "profile.js:16"
+   ]
+  },
+  "<p class=\"muted\" style=\"margin:0\">Пока никто не набрал баллов.</p>": {
+   "where": [
+    "profile.js:231"
+   ]
+  },
+  "<p class=\"muted\" style=\"margin:0\">Пока ничего не написано.</p>": {
+   "where": [
+    "profile.js:58"
+   ]
+  },
+  "<p class=\"muted\" style=\"margin:0\">Пока пусто. Начисления появятся после первого действия в графе.</p>": {
+   "where": [
+    "profile.js:203"
+   ]
+  },
+  "<p class=\"muted\">История появится через день.</p>": {
+   "where": [
+    "opinion.js:471"
+   ]
+  },
+  "<p class=\"muted\">Пока нет вопросов и возражений «не доказывает».</p>": {
+   "where": [
+    "opinion.js:542"
+   ]
+  },
+  "<p class=\"muted\">Пока никто не переходил, назвав причину.</p>": {
+   "where": [
+    "opinion.js:579"
+   ]
+  },
+  "<p class=\"muted\">Сведения, по которым искали:</p>{0}": {
+   "where": [
+    "info.js:481"
+   ]
+  },
+  "<p class=\"muted\">Чего не хватает: {0}</p>": {
+   "where": [
+    "info.js:484"
+   ]
+  },
+  "<p class=\"muted\">Чтобы отметить, <a href=\"{0}\">войдите</a> — после входа вернётесь к этому сведению.</p>": {
+   "where": [
+    "info.js:350"
+   ]
+  },
+  "<p class=\"note\">{0}. <a href=\"{1}\">Войди</a>, чтобы разложить.</p>": {
+   "where": [
+    "opinion.js:673"
+   ]
+  },
+  "<p class=\"note\">{0}. <button type=\"button\" class=\"btn\" id=\"assign-now\">Разложить сейчас</button> <span class=\"muted\">(вызов ИИ)</span></p>": {
+   "where": [
+    "opinion.js:674"
+   ]
+  },
+  "<p class=\"note\">{0}: их раскладывает ИИ, а он сейчас недоступен. Когда вернётся, их можно будет разложить одной кнопкой.</p>": {
+   "where": [
+    "opinion.js:672"
+   ]
+  },
+  "<p class=\"note\">Не указана позиция.</p>": {
+   "where": [
+    "opinion.js:249"
+   ]
+  },
+  "<p class=\"note\">Не указано обсуждение.</p>": {
+   "where": [
+    "opinion.js:601"
+   ]
+  },
+  "<p class=\"note\">Позиция раскололась на: {0}. Кто ещё не выбрал часть, считается здесь с пометкой «не уточнил».</p>": {
+   "where": [
+    "opinion.js:270"
+   ]
+  },
+  "<p class=\"note\">Позиция складывается: на карту она выйдет, когда в ней встанут трое.</p>": {
+   "where": [
+    "opinion.js:267"
+   ]
+  },
+  "<p class=\"note\">Позиция слита с «<a href=\"position.html?id={0}\">{1}</a>».</p>": {
+   "where": [
+    "opinion.js:269"
+   ]
+  },
+  "<p class=\"note\">Сейчас в этой позиции никого нет. Она остаётся — любой может в неё вернуться.</p>": {
+   "where": [
+    "opinion.js:268"
+   ]
+  },
+  "<section class=\"card\" style=\"margin-top:16px\" aria-labelledby=\"fm-h\"><h2 id=\"fm-h\">Складываются</h2> <p class=\"sub\" style=\"margin-top:4px\">Откройте позицию, прочитайте её доводы и возражения — и встаньте в неё, если она ваша.</p> {0} </section>": {
+   "where": [
+    "opinion.js:688"
+   ]
+  },
+  "<section class=\"card\" style=\"margin-top:18px\" aria-labelledby=\"ar-h\"><h2 id=\"ar-h\">Доводы позиции</h2> {0} </section>": {
+   "where": [
+    "opinion.js:347"
+   ]
+  },
+  "<section class=\"card\" style=\"margin-top:18px\"><h2>Открытые вопросы и возражения</h2><div id=\"tcruxes\" style=\"margin-top:10px\"></div></section>": {
+   "where": [
+    "opinion.js:629"
+   ]
+  },
+  "<span class=\"badge made\">создал {0}</span>": {
+   "where": [
+    "profile.js:64"
+   ]
+  },
+  "<span class=\"badge open\">открыто</span>": {
+   "where": [
+    "vote.js:30"
+   ]
+  },
+  "<span class=\"badge\">завершено</span>": {
+   "where": [
+    "vote.js:31"
+   ]
+  },
+  "<span class=\"ind\">(независимых {0})</span>": {
+   "where": [
+    "info.js:115"
+   ]
+  },
+  "<span class=\"live\"><span class=\"dot\"></span><b>{0}</b> сейчас</span> ·": {
+   "where": [
+    "tree.js:230"
+   ]
+  },
+  "<span class=\"muted\" style=\"font-size:12px\"> — свой вариант{0}</span>": {
+   "where": [
+    "vote.js:160"
+   ]
+  },
+  "<span class=\"muted\">ИИ сейчас выключен — покажем сведения, где есть слова из вопроса.</span>": {
+   "where": [
+    "info.js:443"
+   ]
+  },
+  "<span class=\"muted\">без заметного движения {0}</span>": {
+   "where": [
+    "opinion.js:714"
+   ]
+  },
+  "<span class=\"muted\">ваше сведение отмечают другие люди</span>": {
+   "where": [
+    "info.js:118"
+   ]
+  },
+  "<span class=\"mv-link up\" data-go=\"{0}\">↑ причина: {1}</span>": {
+   "where": [
+    "map-view.js:101"
+   ]
+  },
+  "<span class=\"mv-link\" data-go=\"{0}\">↓ порождает: {1}</span>": {
+   "where": [
+    "map-view.js:102"
+   ]
+  },
+  "<span class=\"mv-warn\">без рубрики</span>": {
+   "where": [
+    "map-view.js:100"
+   ]
+  },
+  "<span class=\"qs mismatch\">✗ такой цитаты на странице нет — возможно, текст изменился</span>": {
+   "where": [
+    "info.js:85"
+   ]
+  },
+  "<span class=\"qs stale\">⟳ давно не сверялось (последний раз {0})</span>": {
+   "where": [
+    "info.js:82"
+   ]
+  },
+  "<span class=\"qs unchecked\">? цитата ещё не сверена</span>": {
+   "where": [
+    "info.js:87"
+   ]
+  },
+  "<span class=\"qs unreachable\">? сайт не пустил автоматическую проверку — сверьте сами по ссылке</span>": {
+   "where": [
+    "info.js:86"
+   ]
+  },
+  "<span class=\"qs verified\">✓ цитата найдена на странице {0}</span>": {
+   "where": [
+    "info.js:84"
+   ]
+  },
+  "<span class=\"spam-tag\" title=\"Помечено как спам: {0}. Видно, потому что антиспам выключен или это ваше.\">спам</span>": {
+   "where": [
+    "info.js:145"
+   ]
+  },
+  "<span class=\"tag ok\">вы здесь</span>": {
+   "where": [
+    "opinion.js:693",
+    "opinion.js:714"
+   ]
+  },
+  "<span class=\"tag ok\">ответ найден</span>": {
+   "where": [
+    "opinion.js:527"
+   ]
+  },
+  "<span class=\"tag\">раскалывается · не уточнили {0}</span>": {
+   "where": [
+    "opinion.js:714"
+   ]
+  },
+  "<span>без ссылки</span>": {
+   "where": [
+    "info.js:113"
+   ]
+  },
+  "<svg viewBox=\"0 0 {0} {1}\" role=\"img\" aria-label=\"Карта Европы: где есть сведения\">{2}{3}</svg>": {
+   "where": [
+    "info.js:193"
+   ]
+  },
+  "Noosphere показывает не «кто победил в споре», а как устроено рассуждение: каждый довод виден отдельно и связан с тем, к чему относится.": {
+   "where": [
+    "tree.js:132"
+   ]
+  },
+  "Noosphere — Голосования": {
+   "where": [
+    "vote.html:6"
+   ]
+  },
+  "Noosphere — Дерево обсуждений": {
+   "where": [
+    "index.html:6"
+   ]
+  },
+  "Noosphere — Мой кабинет": {
+   "where": [
+    "profile.html:6"
+   ]
+  },
+  "Noosphere — Новый пароль": {
+   "where": [
+    "reset.html:6"
+   ]
+  },
+  "Noosphere — Подтверждение почты": {
+   "where": [
+    "verify.html:6"
+   ]
+  },
+  "Noosphere — Создать голосование": {
+   "where": [
+    "create-vote.html:6"
+   ]
+  },
+  "Noosphere — Тренажёр": {
+   "where": [
+    "dialogue.html:6"
+   ]
+  },
+  "Noosphere — граф": {
+   "where": [
+    "graph.html:6"
+   ]
+  },
+  "Noosphere — карта позиций": {
+   "where": [
+    "opinion.html:6"
+   ]
+  },
+  "Noosphere — позиция": {
+   "where": [
+    "position.html:6"
+   ]
+  },
+  "Noosphere — сведения": {
+   "where": [
+    "info.html:6"
+   ]
+  },
+  "Noosphere — сведения: {0}": {
+   "where": [
+    "info.js:641"
+   ]
+  },
+  "Noosphere — участник": {
+   "where": [
+    "u.html:6"
+   ]
+  },
+  "Noosphere — ценности": {
+   "where": [
+    "values.html:6"
+   ]
+  },
+  "PoI диалога": {
+   "where": [
+    "profile.html:207"
+   ]
+  },
+  "PoI диалога: {0}": {
+   "where": [
+    "tree.js:185"
+   ]
+  },
+  "PoI оценивает, насколько довод проработан: логика, полнота, работа с неопределённостью и с возражениями. Высокий PoI не значит «прав», значит «сделан добросовестно» — поэтому <b>порядок доводов не зависит от PoI</b>: внутри одного родителя они идут по времени, иначе первый в списке читался бы как ответ.{0}": {
+   "where": [
+    "tree.js:137"
+   ]
+  },
+  "PoI — оценка текста, не человека: она про то, как довод сделан, а не про то, кто прав.": {
+   "where": [
+    "u.html:106"
+   ]
+  },
+  "PoI — это качество довода": {
+   "where": [
+    "tree.js:136"
+   ]
+  },
+  "{0} <a href=\"#f{1}\" data-go=\"{2}\">открыть #с{3}</a> <button class=\"btn\" type=\"button\" data-force>Опубликовать всё равно</button>": {
+   "where": [
+    "info.js:622"
+   ]
+  },
+  "{0} <div class=\"sugg\"><div class=\"why\">{1}Место в обсуждении:</div> <div>{2} → {3}</div> {4} {5} <div class=\"btns\"><button type=\"button\" class=\"btn primary\" id=\"cmp-publish\">Опубликовать</button></div> <div class=\"why\">опубликованное не редактируется</div></div>": {
+   "where": [
+    "opinion.js:150"
+   ]
+  },
+  "{0} <div class=\"toolbar\"><span id=\"tabs\"></span> <label class=\"meta\">Порядок <select class=\"select\" id=\"sort\"> <option value=\"size\">по размеру</option><option value=\"movement\">по движению</option><option value=\"random\">случайный</option> </select></label></div> <div class=\"plist\" id=\"plist\"></div> <div class=\"btns\"><button type=\"button\" class=\"btn\" id=\"no-pos\">Моей позиции здесь нет</button></div> <section class=\"card\" style=\"margin-top:18px\"><h2>Точки расхождения</h2> <p class=\"sub\" style=\"margin-top:4px\">Вопросы и возражения «не доказывает», на которых люди чаще всего уходят или стоят на своём</p> <div id=\"tcruxes\"></div></section> <p class=\"caption\">{1}</p>": {
+   "where": [
+    "opinion.js:645"
+   ]
+  },
+  "{0} <section class=\"card\" style=\"margin-top:18px\" aria-label=\"Числа позиции\" id=\"numbers\">{1}</section> <section id=\"personal\"></section>{2}": {
+   "where": [
+    "opinion.js:282"
+   ]
+  },
+  "{0} Признано: «{1}»": {
+   "where": [
+    "tree.js:761"
+   ]
+  },
+  "{0} баллов · {1}-й из {2} участников": {
+   "where": [
+    "points.js:59"
+   ]
+  },
+  "{0} баллов за участие": {
+   "where": [
+    "points.js:60"
+   ]
+  },
+  "{0} дн назад": {
+   "where": [
+    "tree.js:2146"
+   ]
+  },
+  "{0} довод ещё не разложен по позициям|{0} довода ещё не разложены по позициям|{0} доводов ещё не разложены по позициям": {
+   "where": [
+    "opinion.js:670"
+   ],
+   "plural": true
+  },
+  "{0} из {1}": {
+   "where": [
+    "map-view.js:130",
+    "profile.js:190"
+   ]
+  },
+  "{0} мин": {
+   "where": [
+    "tree.js:1033"
+   ]
+  },
+  "{0} мин назад": {
+   "where": [
+    "tree.js:2144"
+   ]
+  },
+  "{0} обсуждение|{0} обсуждения|{0} обсуждений": {
+   "where": [
+    "map-view.js:20"
+   ],
+   "plural": true
+  },
+  "{0} создан(а) — PoI оценивается в фоне…": {
+   "where": [
+    "tree.js:3749"
+   ]
+  },
+  "{0} создан(а), но без рубрики — в каталоге найдут только поиском": {
+   "where": [
+    "tree.js:3746"
+   ]
+  },
+  "{0} ч назад": {
+   "where": [
+    "tree.js:2146"
+   ]
+  },
+  "{0} — {1}: менять курс?": {
+   "where": [
+    "map-data.js:93"
+   ]
+  },
+  "{0} — {1}: чей опыт перенимать?": {
+   "where": [
+    "map-data.js:96"
+   ]
+  },
+  "{0} — {1}: что не работает?": {
+   "where": [
+    "map-data.js:94"
+   ]
+  },
+  "{0} — карта позиций": {
+   "where": [
+    "opinion.js:617"
+   ]
+  },
+  "{0} — кому принадлежит решение?": {
+   "where": [
+    "map-data.js:88"
+   ]
+  },
+  "{0} — кто должен за это платить?": {
+   "where": [
+    "map-data.js:82"
+   ]
+  },
+  "{0} — открыть обсуждение": {
+   "where": [
+    "graph.js:206"
+   ]
+  },
+  "{0} — сходитесь в {1} из {2}": {
+   "where": [
+    "tree.js:1194"
+   ]
+  },
+  "{0} — чем платим за отказ действовать?": {
+   "where": [
+    "map-data.js:90"
+   ]
+  },
+  "{0} — что считать успехом?": {
+   "where": [
+    "map-data.js:86"
+   ]
+  },
+  "{0}% за": {
+   "where": [
+    "tree.js:1173"
+   ]
+  },
+  "{0}: в позиции {1} · устояли {2} · не проверены {3} · ушли {4}": {
+   "where": [
+    "opinion.js:506"
+   ]
+  },
+  "{0}: где проходит граница допустимого?": {
+   "where": [
+    "map-data.js:83"
+   ]
+  },
+  "{0}: нужен ли международный стандарт?": {
+   "where": [
+    "map-data.js:87"
+   ]
+  },
+  "{0}: нужно ли вмешательство государства?": {
+   "where": [
+    "map-data.js:81"
+   ]
+  },
+  "{0}: обязательство или добровольный выбор?": {
+   "where": [
+    "map-data.js:89"
+   ]
+  },
+  "{0}: пример для остальных в теме «{1}»?": {
+   "where": [
+    "map-data.js:95"
+   ]
+  },
+  "{0}: рынок справится сам?": {
+   "where": [
+    "map-data.js:85"
+   ]
+  },
+  "{0}<p class=\"note\">В этом обсуждении сначала пишут свой ответ, а потом видят, кто где стоит, — чтобы ответ не подстраивался под большинство.</p> <div class=\"btns\"><button type=\"button\" class=\"btn primary\" id=\"first\">Написать свой ответ</button></div> <div class=\"plist\" id=\"plist\"></div><p class=\"caption\">{1}</p>": {
+   "where": [
+    "opinion.js:637"
+   ]
+  },
+  "{0}<p class=\"note\">Позиции ещё складываются: на карте {1} из {2} нужных. Позиция выходит на карту, когда в ней встанут {3} человека. Пока главное здесь — <a href=\"/n/{4}\">дерево обсуждения</a>.</p> {5} {6} {7} <div class=\"btns\"><button type=\"button\" class=\"btn\" id=\"no-pos\">Моей позиции здесь нет</button></div> {8} <p class=\"caption\">{9}</p>": {
+   "where": [
+    "opinion.js:622"
+   ]
+  },
+  "{0}<p class=\"note\">Сначала напишите свой ответ в обсуждении — после этого откроются числа. Так ваш ответ не подстраивается под большинство. <a href=\"/n/{1}\">К обсуждению</a></p> <p class=\"caption\">{2}</p>": {
+   "where": [
+    "opinion.js:277"
+   ]
+  },
+  "{0}» {1} Всё равно отправить?": {
+   "where": [
+    "tree.js:4007"
+   ]
+  },
+  "{0}Перед отправкой ИИ-компаньон разберёт черновик — с ним можно спорить и переспрашивать. <b>После публикации текст изменить нельзя</b>: на нём строят ответы.": {
+   "where": [
+    "tree.js:3150"
+   ]
+  },
+  "«Больше не настаиваю» — текст и ответы остаются, но помечены": {
+   "where": [
+    "tree.js:1296"
+   ]
+  },
+  "«не доказывает» целится в участок — выдели фрагмент текста": {
+   "where": [
+    "tree.js:3322"
+   ]
+  },
+  "· PoI диалога {0}": {
+   "where": [
+    "dialogue.js:228"
+   ]
+  },
+  "· {0} узлов": {
+   "where": [
+    "tree.js:3537"
+   ]
+  },
+  "· без ответа {0}": {
+   "where": [
+    "graph.js:270",
+    "tree.js:2885"
+   ]
+  },
+  "· без ответа:": {
+   "where": [
+    "graph.js:530",
+    "tree.js:1067"
+   ]
+  },
+  "· вне групп: {0}": {
+   "where": [
+    "tree.js:1151"
+   ]
+  },
+  "· возражений: {0}": {
+   "where": [
+    "graph.js:527"
+   ]
+  },
+  "· групп от {0} человек пока нет": {
+   "where": [
+    "tree.js:1150"
+   ]
+  },
+  "· групп: {0} ({1})": {
+   "where": [
+    "tree.js:1148"
+   ]
+  },
+  "· за: {0}": {
+   "where": [
+    "graph.js:528"
+   ]
+  },
+  "· из разбора · {0}": {
+   "where": [
+    "tree.js:1416"
+   ]
+  },
+  "· одна группа из {0} — явного размежевания нет": {
+   "where": [
+    "tree.js:1149"
+   ]
+  },
+  "· опирается на «{0}», поменять можно в панели довода": {
+   "where": [
+    "tree.js:3343"
+   ]
+  },
+  "· ответов на это: {0}": {
+   "where": [
+    "tree.js:3137"
+   ]
+  },
+  "· ответов: {0}": {
+   "where": [
+    "tree.js:1417"
+   ]
+  },
+  "· отсюда ушло {0} в «{1}»": {
+   "where": [
+    "opinion.js:518"
+   ]
+  },
+  "· переформулировка": {
+   "where": [
+    "profile.js:23"
+   ]
+  },
+  "· понимание {0}/100": {
+   "where": [
+    "profile.js:36"
+   ]
+  },
+  "· причина выше, следствие ниже · клик по карточке — её обсуждение": {
+   "where": [
+    "graph.js:555"
+   ]
+  },
+  "· проверено {0}": {
+   "where": [
+    "tree.js:2938"
+   ]
+  },
+  "· связь {0}{1}": {
+   "where": [
+    "graph.js:270"
+   ]
+  },
+  "· тип: {0}": {
+   "where": [
+    "tree.js:1415"
+   ]
+  },
+  "· уже есть — связать с ней": {
+   "where": [
+    "tree.js:2441"
+   ]
+  },
+  "· уровень {0}": {
+   "where": [
+    "graph.js:617"
+   ]
+  },
+  "· участок изменился": {
+   "where": [
+    "tree.js:2626"
+   ]
+  },
+  "АСЕАН": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Австралия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Австрия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Автор больше не настаивает": {
+   "where": [
+    "tree.js:2686"
+   ]
+  },
+  "Автор больше не настаивает на этом доводе": {
+   "where": [
+    "tree.js:872"
+   ]
+  },
+  "Автор отозвал этот довод — больше на нём не настаивает.": {
+   "where": [
+    "graph.js:510"
+   ]
+  },
+  "Автор отозвал этот довод.": {
+   "where": [
+    "tree.js:1038"
+   ]
+  },
+  "Авторское право": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Адрес подтверждён.": {
+   "where": [
+    "verify.js:54"
+   ]
+  },
+  "Адрес уже подтверждён — письмо не нужно.": {
+   "where": [
+    "verify.js:31"
+   ]
+  },
+  "Азербайджан": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Азия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Аккаунт готов. Войдите логином и паролем — и можно писать: заводить проблемы, возражать и разветвлять позиции.": {
+   "where": [
+    "verify.js:53"
+   ]
+  },
+  "Аккаунт и всё, что ты написал, остаются за тобой. Тексты, их оценки и история участия привязаны к этому логину и переносятся вместе с ним, когда прототип станет рабочей системой.": {
+   "where": [
+    "profile.html:215"
+   ]
+  },
+  "Аккаунт и данные": {
+   "where": [
+    "profile.html:214"
+   ]
+  },
+  "Аккаунт не найден.": {
+   "where": [
+    "profile.js:93"
+   ]
+  },
+  "Активность по текстам": {
+   "where": [
+    "profile.html:194"
+   ]
+  },
+  "Аландские острова": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Албания": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Алжир": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Ангола": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Андорра": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Анонимность": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Антигуа и Барбуда": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Антиспам: вкл": {
+   "where": [
+    "antispam.js:58"
+   ]
+  },
+  "Антиспам: выкл": {
+   "where": [
+    "antispam.js:58"
+   ]
+  },
+  "Аргентина": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Арктика": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Армения": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Архитектура и наследие": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Атомная энергетика": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Афганистан": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Африка": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Африканский союз": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "БРИКС": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Багамы": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Баллы — журнал участия первых. Он ведётся с первого дня: что сделано в графе, остаётся записанным за тобой. Баллы нельзя купить и нельзя передать.": {
+   "where": [
+    "profile.html:159"
+   ]
+  },
+  "Бангладеш": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Барбадос": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Бахрейн": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Без названия": {
+   "where": [
+    "u.js:36"
+   ]
+  },
+  "Без рубрики": {
+   "where": [
+    "map-data.js:12"
+   ]
+  },
+  "Беларусь": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Белиз": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Бельгия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Бенин": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Биология и генетика": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Биоразнообразие": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Блокчейн и децентрализация": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Болгария": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Болельщики и насилие": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Боливия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Босния и Герцеговина": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Ботсвана": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Бразилия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Бруней": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Буркина-Фасо": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Бурунди": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Бутан": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "В каких обсуждениях участвовал, что писал, какие проблемы заводил.": {
+   "where": [
+    "profile.html:195"
+   ]
+  },
+  "Вакцинация": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Вануату": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Варианты": {
+   "where": [
+    "create-vote.html:113"
+   ]
+  },
+  "Ватикан": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Великобритания": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Венгрия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Венесуэла": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Вернуться к тексту": {
+   "where": [
+    "tree.js:1999"
+   ]
+  },
+  "Верхние ветки открывают обсуждение — чаще всего это <b>проблема</b>, но наверху может стоять и вопрос, предложение, тезис или разбор. Вложенные — ответы, и цветная метка показывает связь с родителем: <b>за</b>, <b>против</b>, <b>уточнение</b>, <b>вопрос</b>, <b>предложение</b>, <b>разбор</b>. У проблемы вдобавок есть состояние: причины, масштаб и накопитель попыток решения — у остальных видов его нет.": {
+   "where": [
+    "tree.js:135"
+   ]
+  },
+  "Верхняя ветка — проблема, вопрос, предложение, тезис или разбор. Разворачивай её, чтобы читать доводы за и против, задавать вопросы и добавлять свои.": {
+   "where": [
+    "index.html:593"
+   ]
+  },
+  "Вес в голосовании — отдельное: его даёт разбор проблемы с ИИ при голосовании, не PoI доводов.": {
+   "where": [
+    "tree.js:1465"
+   ]
+  },
+  "Весь мир": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Ветка пуста.": {
+   "where": [
+    "graph.js:351"
+   ]
+  },
+  "Вехи": {
+   "where": [
+    "profile.html:163"
+   ]
+  },
+  "Вклад": {
+   "where": [
+    "profile.html:147"
+   ]
+  },
+  "Вклад в граф": {
+   "where": [
+    "u.html:99"
+   ]
+  },
+  "Внести вмешательство": {
+   "where": [
+    "tree.js:3014"
+   ]
+  },
+  "Внимание: диалог платный.": {
+   "where": [
+    "dialogue.html:125"
+   ]
+  },
+  "Вода и океаны": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Водород": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Возобновляемые источники": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Возражение без ответа: на него пока никто, кроме автора, не ответил.": {
+   "where": [
+    "graph.js:516"
+   ]
+  },
+  "Возразить": {
+   "where": [
+    "tree.js:2532"
+   ]
+  },
+  "Войти": {
+   "where": [
+    "opinion.js:40",
+    "index.html:505",
+    "index.html:545",
+    "info.html:27",
+    "opinion.html:26"
+   ]
+  },
+  "Вопрос голосования": {
+   "where": [
+    "create-vote.html:110"
+   ]
+  },
+  "Вопрос — коротко, одним предложением": {
+   "where": [
+    "tree.js:3700"
+   ]
+  },
+  "Вопросы, на которые в обсуждении ещё <b>никто не ответил</b>. Ответить — значит написать ответ этому вопросу: клик открывает его.": {
+   "where": [
+    "tree.js:2727"
+   ]
+  },
+  "Восстановить доступ": {
+   "where": [
+    "reset.html:56"
+   ]
+  },
+  "Восстановление доступа": {
+   "where": [
+    "tree.js:364"
+   ]
+  },
+  "Восточная Азия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Восточная Африка": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Восточная Европа": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Восточный Тимор": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Впиши вопрос голосования.": {
+   "where": [
+    "create-vote.js:85"
+   ]
+  },
+  "Вход": {
+   "where": [
+    "tree.js:323",
+    "index.html:522"
+   ]
+  },
+  "Вы присоединились. Теперь это сказали {0} {1}.": {
+   "where": [
+    "opinion.js:166"
+   ]
+  },
+  "Выбери обсуждение слева": {
+   "where": [
+    "index.html:592"
+   ]
+  },
+  "Выбери обсуждение слева, чтобы начать. Эти подсказки можно выключить кнопкой «💡 Подсказки» вверху.": {
+   "where": [
+    "tree.js:165"
+   ]
+  },
+  "Выбери обсуждение.": {
+   "where": [
+    "create-vote.js:84"
+   ]
+  },
+  "Выбери тип ответа (за/против/уточнение/вопрос/предложение/разбор) и напиши. Своё сверху заводится кнопкой «Создать», там же выбирается вид. Перед отправкой ИИ-компаньон разберёт черновик и с ним можно поспорить — а опубликованный текст уже неизменен, поэтому думать стоит здесь. Решаешь всё равно ты.": {
+   "where": [
+    "tree.js:141"
+   ]
+  },
+  "Выбери хотя бы один вариант.": {
+   "where": [
+    "vote.js:187"
+   ]
+  },
+  "Выбери, как отвечаешь на этот вопрос (да / нет / уточнение / вопрос / предложение / разбор), и напиши ответ.": {
+   "where": [
+    "tree.js:3151"
+   ]
+  },
+  "Выбери, как твой довод относится к этому доводу (за / против / уточнение / вопрос / предложение / разбор), и напиши его.": {
+   "where": [
+    "tree.js:3152"
+   ]
+  },
+  "Выберите позицию, в которую переходите. Переход запишется с этим доводом как причиной. <div class=\"poslist\">{0} <button type=\"button\" class=\"btn\" data-to=\"\">Моей позиции здесь нет — выйти без позиции</button></div>": {
+   "where": [
+    "opinion.js:428"
+   ]
+  },
+  "Выборы и представительство": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Вывод может быть верен, но вот этот кусок его не доказывает. Целится в выделенный фрагмент. Проверка на прочность, а не возражение автору.": {
+   "where": [
+    "tree.js:745"
+   ]
+  },
+  "Выделите фрагмент возражения, с которым согласны не полностью, или ответьте на него целиком.": {
+   "where": [
+    "opinion.js:422"
+   ]
+  },
+  "Выдержка из источника (текст)": {
+   "where": [
+    "tree.js:2954",
+    "tree.js:3031"
+   ]
+  },
+  "Выйти": {
+   "where": [
+    "index.html:506"
+   ]
+  },
+  "Вынести твой довод в отдельную позицию? Пул будет перекомпонован без него.": {
+   "where": [
+    "tree.js:1641"
+   ]
+  },
+  "Вьетнам": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Габон": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Гаити": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Гайана": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Гамбия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Гана": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Гватемала": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Гвинея": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Гвинея-Бисау": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Где встречается и в каких объёмах.": {
+   "where": [
+    "info.js:72"
+   ]
+  },
+  "Где и в какие сроки обжалуют решения.": {
+   "where": [
+    "info.js:75"
+   ]
+  },
+  "Где и когда было так же?": {
+   "where": [
+    "info.js:362"
+   ]
+  },
+  "Где — страна, город, площадка": {
+   "where": [
+    "tree.js:2950"
+   ]
+  },
+  "Где — страна/регион (необязательно)": {
+   "where": [
+    "tree.js:3018"
+   ]
+  },
+  "География — страна, регион или союз (необязательно)": {
+   "where": [
+    "tree.js:3616"
+   ]
+  },
+  "Германия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Гернси": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Голосование": {
+   "where": [
+    "u.js:56"
+   ]
+  },
+  "Голосование закрыто — подготовка больше не нужна.": {
+   "where": [
+    "vote.js:204"
+   ]
+  },
+  "Голосование закрыто — приём голосов завершён. Итог выше.": {
+   "where": [
+    "vote.js:130"
+   ]
+  },
+  "Голосование не найдено: {0}": {
+   "where": [
+    "vote.js:298"
+   ]
+  },
+  "Голосование по этой проблеме": {
+   "where": [
+    "tree.js:3486"
+   ]
+  },
+  "Голосование по этому обсуждению": {
+   "where": [
+    "tree.js:3487"
+   ]
+  },
+  "Голосование привязано к обсуждению и показывает распределение мнений —": {
+   "where": [
+    "create-vote.html:97"
+   ]
+  },
+  "Голосование — совещательная карта мнений: результат виден и по головам, и по весу (кто насколько разобрался). Вес даёт разбор вопроса с ИИ перед голосом.": {
+   "where": [
+    "vote.html:126"
+   ]
+  },
+  "Голосования": {
+   "where": [
+    "vote.html:122"
+   ]
+  },
+  "Голосования по этой проблеме": {
+   "where": [
+    "tree.js:3486"
+   ]
+  },
+  "Голосования по этому обсуждению": {
+   "where": [
+    "tree.js:3487"
+   ]
+  },
+  "Голосования — совещательная карта мнений (по головам и по весу); можно проголосовать или создать своё": {
+   "where": [
+    "index.html:511"
+   ]
+  },
+  "Голосования ▸": {
+   "where": [
+    "index.html:511"
+   ]
+  },
+  "Гондурас": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Города и экология": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Госуправление": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Готов — оценить и открыть голос": {
+   "where": [
+    "vote.js:247"
+   ]
+  },
+  "Готово": {
+   "where": [
+    "tree.js:496"
+   ]
+  },
+  "Граф ▸": {
+   "where": [
+    "index.html:513",
+    "info.html:26",
+    "opinion.html:25",
+    "position.html:25",
+    "values.html:58"
+   ]
+  },
+  "Гренада": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Гренландия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Греция": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Грузия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "ДА": {
+   "where": [
+    "dialogue.js:66"
+   ]
+  },
+  "ДА — поддерживаю": {
+   "where": [
+    "dialogue.html:152",
+    "dialogue.html:195"
+   ]
+  },
+  "ДР Конго": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Дания": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Датированная приписка сбоку: уточнение или признание ошибки": {
+   "where": [
+    "tree.js:1315"
+   ]
+  },
+  "Дезинформация": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Демография и старение": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Дерево обсуждений — читать и отвечать": {
+   "where": [
+    "graph.html:168"
+   ]
+  },
+  "Детский спорт": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Джерси": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Джибути": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Добавить в рабочее дерево": {
+   "where": [
+    "map-view.js:84"
+   ]
+  },
+  "Добавить строку масштаба": {
+   "where": [
+    "tree.js:2948"
+   ]
+  },
+  "Довод из посева: имя-персона, войти под ней нельзя, PoI не считался": {
+   "where": [
+    "tree.js:735"
+   ]
+  },
+  "Довод исчезнет из графа. Пока на него никто не ответил": {
+   "where": [
+    "tree.js:1278"
+   ]
+  },
+  "Долгосрочное мышление": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Должен ли безусловный базовый доход заменить адресную систему социальной поддержки?": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Должна ли ядерная энергетика стать центральной в переходе к чистой энергии?": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Должны ли государства жёстко регулировать разработку продвинутого ИИ, даже ценой замедления инноваций?": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Должны ли платформы модерировать дезинформацию, даже если это ограничивает свободу слова?": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Должны ли развитые страны платить репарации развивающимся за исторические выбросы CO₂?": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Доминика": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Доминиканская Республика": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Допинг": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Допустимо ли редактирование генома эмбрионов человека для устранения наследственных болезней?": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Доступность лечения": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Другие обсуждения — не проблемы: вопросы, тезисы, предложения, разборы": {
+   "where": [
+    "graph.js:279"
+   ]
+  },
+  "Другие сессии закроются — останется только эта.": {
+   "where": [
+    "profile.html:275"
+   ]
+  },
+  "Европа": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Евросоюз": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Египет": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Если так — отметь: ответ выйдет с меткой «признаёт» и этой цитатой. Если нет — ничего не делай.": {
+   "where": [
+    "tree.js:2345"
+   ]
+  },
+  "Ещё минимум {0} ход|Ещё минимум {0} хода|Ещё минимум {0} ходов": {
+   "where": [
+    "vote.js:247"
+   ],
+   "plural": true
+  },
+  "Ещё раз": {
+   "where": [
+    "reset.html:50"
+   ]
+  },
+  "Ждём подтверждения нового адреса: {0}. Пока ссылка не открыта, аккаунт остаётся на прежнем.": {
+   "where": [
+    "profile.js:254"
+   ]
+  },
+  "Живой список ценностей и кандидаты в новые": {
+   "where": [
+    "graph.html:169"
+   ]
+  },
+  "Жильё и недвижимость": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Журналистика и доверие": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Забыли пароль?": {
+   "where": [
+    "index.html:553"
+   ]
+  },
+  "Зависимости": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Загрузка…": {
+   "where": [
+    "index.html:589"
+   ]
+  },
+  "Загрязнение и отходы": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Закон-основание": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Законы, цифры, сообщения и опыт людей по этому вопросу — по странам": {
+   "where": [
+    "tree.js:1449"
+   ]
+  },
+  "Закрыть голосование": {
+   "where": [
+    "vote.js:82"
+   ]
+  },
+  "Замбия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Западная Азия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Западная Африка": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Западная Европа": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Зарегистрировано: {0}. Онлайн — те, кто был активен за последние {1} минут.": {
+   "where": [
+    "tree.js:234"
+   ]
+  },
+  "Зафиксировать стартовую позицию? Изменить её будет нельзя.": {
+   "where": [
+    "dialogue.js:192"
+   ]
+  },
+  "Зафиксировать →": {
+   "where": [
+    "dialogue.html:165"
+   ]
+  },
+  "Зачем это.": {
+   "where": [
+    "dialogue.html:116"
+   ]
+  },
+  "Здравоохранение": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Зимбабве": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "ИИ группирует близкие доводы в позиции. В позицию можно встать, оспорить её, развить или сделать вывод. Если тебя свели не туда — можно выйти в свою отдельную позицию (дословно твоими словами).": {
+   "where": [
+    "tree.js:143"
+   ]
+  },
+  "ИИ заполнил подсвеченные поля — проверьте каждое, он мог ошибиться.{0}{1}": {
+   "where": [
+    "info.js:526"
+   ]
+  },
+  "ИИ не нашёл этой ценности места в списке и отметил «другое».": {
+   "where": [
+    "values.js:49"
+   ]
+  },
+  "ИИ не нашёл, что атомизировать": {
+   "where": [
+    "tree.js:1695"
+   ]
+  },
+  "ИИ не ответил, поэтому текст уйдёт без проверки. Опубликованное не редактируется.": {
+   "where": [
+    "tree.js:2089"
+   ]
+  },
+  "ИИ недоступен — заполните поля сами.": {
+   "where": [
+    "info.js:527"
+   ]
+  },
+  "ИИ поясняет…": {
+   "where": [
+    "vote.js:281"
+   ]
+  },
+  "ИИ предлагает вывод…": {
+   "where": [
+    "tree.js:3930"
+   ]
+  },
+  "ИИ предложил вывод — отредактируй и подпиши своим именем; он войдёт в карту как ТВОЙ оценённый аргумент, а не как анонимный ИИ-текст:": {
+   "where": [
+    "tree.js:3958"
+   ]
+  },
+  "ИИ предложит разбить разбор на группы и атомы (тезисы, вопросы, дополнения, предложения) твоими же словами; ты правишь и подтверждаешь — без подтверждения в граф ничего не попадает.": {
+   "where": [
+    "tree.js:1662"
+   ]
+  },
+  "ИИ разложит ваш рассказ по полям, вы проверите и опубликуете.": {
+   "where": [
+    "info.js:255"
+   ]
+  },
+  "ИИ раскладывает…": {
+   "where": [
+    "opinion.js:680"
+   ]
+  },
+  "ИИ сводит близкие доводы в <b>позиции</b> — общую карту мнений по обсуждению. В позицию можно встать (на её экране), оспорить её, развить или выйти из неё в свою, если тебя свели не туда.": {
+   "where": [
+    "tree.js:1578"
+   ]
+  },
+  "ИИ сводит близкие доводы в <b>позиции</b> — общую карту мнений по проблеме. В позицию можно встать (на её экране), оспорить её, развить или выйти из неё в свою, если тебя свели не туда.": {
+   "where": [
+    "tree.js:1577"
+   ]
+  },
+  "ИИ сводит доводы…": {
+   "where": [
+    "tree.js:3864"
+   ]
+  },
+  "ИИ сейчас выключен — заполните поля сами: одной фразой, что известно, и где это было.": {
+   "where": [
+    "info.js:256"
+   ]
+  },
+  "ИИ читает разбор…": {
+   "where": [
+    "tree.js:1668"
+   ]
+  },
+  "ИИ читает срез спора и открывает разговор…": {
+   "where": [
+    "vote.js:267"
+   ]
+  },
+  "ИИ читает черновик…": {
+   "where": [
+    "tree.js:3364",
+    "tree.js:3773"
+   ]
+  },
+  "ИИ-бюджет исчерпан — компаньон отключён, публиковать можно": {
+   "where": [
+    "tree.js:2038"
+   ]
+  },
+  "ИИ-компаньон — разбор перед публикацией": {
+   "where": [
+    "tree.js:2276"
+   ]
+  },
+  "ИИ-компаньон — разговор продолжается": {
+   "where": [
+    "tree.js:3260"
+   ]
+  },
+  "ИИ-контент": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Игры": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Изменение климата": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Израиль": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Или начни своё — кнопка «Создать» сверху: проблема, вопрос, предложение, тезис или разбор.": {
+   "where": [
+    "index.html:596"
+   ]
+  },
+  "Или опубликовать своё —": {
+   "where": [
+    "opinion.js:159"
+   ]
+  },
+  "Имя": {
+   "where": [
+    "profile.html:225"
+   ]
+  },
+  "Имя видно рядом с каждым доводом. Логин не меняется — на него ссылаются адреса профилей.": {
+   "where": [
+    "profile.html:251"
+   ]
+  },
+  "Имя для отображения": {
+   "where": [
+    "index.html:527"
+   ]
+  },
+  "Индия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Индонезия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Инклюзия и категории": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Интеграция информации": {
+   "where": [
+    "dialogue.js:46"
+   ]
+  },
+  "Инфраструктура": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Иордания": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Ирак": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Иран": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Ирландия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Искусственный интеллект": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Искусство и институции": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Исландия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Испания": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "История голосований": {
+   "where": [
+    "profile.html:186"
+   ]
+  },
+  "История голосований открыта намеренно: репутацию строят люди, читая след, а не система, выставляя балл.": {
+   "where": [
+    "u.html:120"
+   ]
+  },
+  "Италия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Йемен": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "К аккаунту привязан свой ключ ИИ — расход идёт по нему, без лимита счёта.": {
+   "where": [
+    "profile.js:147"
+   ]
+  },
+  "К обсуждениям": {
+   "where": [
+    "u.html:80"
+   ]
+  },
+  "КНДР": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Кабинет ▸": {
+   "where": [
+    "graph.html:171",
+    "index.html:512"
+   ]
+  },
+  "Кабо-Верде": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Каждое твоё сообщение обрабатывает ИИ-модель через API, а её вызов стоит денег — поэтому платно любое действие, в котором ты что-то пишешь: добавить аргумент, возразить, разветвить позицию. Диалог просто дороже остальных, потому что ходов много. Читать граф можно сколько угодно и бесплатно.": {
+   "where": [
+    "dialogue.html:130"
+   ]
+  },
+  "Казахстан": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Как было у вас?": {
+   "where": [
+    "info.js:362"
+   ]
+  },
+  "Как голосовал": {
+   "where": [
+    "u.html:118"
+   ]
+  },
+  "Как здесь всё устроено": {
+   "where": [
+    "tree.js:130"
+   ]
+  },
+  "Как и за что голосует аккаунт — из этого складывается доверие к нему. Система репутацию не считает и не хранит: она лишь показывает след, а судят люди сами.": {
+   "where": [
+    "profile.html:187"
+   ]
+  },
+  "Камбоджа": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Камерун": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Канада": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Канада, США, Мексика": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Кандидаты в новые ценности": {
+   "where": [
+    "values.html:75"
+   ]
+  },
+  "Карибы": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Карта позиций →": {
+   "where": [
+    "tree.js:1442"
+   ]
+  },
+  "Карта проблем": {
+   "where": [
+    "graph.js:553"
+   ]
+  },
+  "Карта проблем и ветки обсуждений слоями — где нет ответа, где открытый вопрос, что держится": {
+   "where": [
+    "index.html:513"
+   ]
+  },
+  "Катар": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Качество решения": {
+   "where": [
+    "dialogue.js:50"
+   ]
+  },
+  "Кения": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Кибербезопасность": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Киберспорт": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Кино и сериалы": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Кипр": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Кирибати": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Китай": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Климатическая справедливость": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Климатология": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Когда (год/период)": {
+   "where": [
+    "tree.js:3021"
+   ]
+  },
+  "Когнитивные паттерны": {
+   "where": [
+    "dialogue.js:49"
+   ]
+  },
+  "Код приглашения": {
+   "where": [
+    "index.html:529"
+   ]
+  },
+  "Колумбия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Коммерциализация": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Коморы": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Компаньон посмотрит не только эту проблему, но и остальные": {
+   "where": [
+    "tree.js:2200"
+   ]
+  },
+  "Конго": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Конституция и право": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Короткий разговор с ИИ по одному вопросу. Это не экзамен на «правоту»: разговор показывает <b>сильные и слабые стороны твоего рассуждения</b>, чтобы было видно, что стоит подтянуть. Проходить можно с любым мнением.": {
+   "where": [
+    "tree.js:145"
+   ]
+  },
+  "Коррупция и прозрачность": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Космические технологии": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Космос и астрономия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Косово": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Коста-Рика": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Кот-д’Ивуар": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Криптовалюты": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Кто": {
+   "where": [
+    "tree.js:3017"
+   ]
+  },
+  "Куба": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Кувейт": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Кыргызстан": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Лаос": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Латвия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Леса и землепользование": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Лесото": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Либерия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Ливан": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Ливия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Литва": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Литература": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Лихтенштейн": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Личные данные убраны.": {
+   "where": [
+    "info.js:526"
+   ]
+  },
+  "Логин": {
+   "where": [
+    "profile.html:229"
+   ]
+  },
+  "Логин — латиница, 3–32 символа": {
+   "where": [
+    "index.html:523"
+   ]
+  },
+  "Локальные медиа": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Люди часто расходятся не в фактах, а в том, что для них важнее. Поэтому у каждого довода ИИ отмечает, на какую ценность он опирается: пункт из общего списка и формулировку своими словами. Автор видит метку и может её сменить или снять. Ничего не начисляется.": {
+   "where": [
+    "values.html:63"
+   ]
+  },
+  "Люксембург": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Маврикий": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Мавритания": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Мадагаскар": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Макроэкономика и ЦБ": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Малави": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Малайзия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Мали": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Малый бизнес и конкуренция": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Мальдивы": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Мальта": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Марокко": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Маршалловы Острова": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Масштаб": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Масштаб · где и в каких объёмах": {
+   "where": [
+    "tree.js:2810"
+   ]
+  },
+  "Математика и вычисления": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Медиасобственность": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Медицина и фармацевтика": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Международные отношения": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Мексика": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Меняешь сторону на «{0}»": {
+   "where": [
+    "tree.js:1921"
+   ]
+  },
+  "Миграционная политика": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Микронезия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Мода и дизайн": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Модель проходит по всему накопленному диалогу — стартовой позиции, каждому обмену, финальной позиции и рефлексии. 20–40 секунд.": {
+   "where": [
+    "dialogue.html:220"
+   ]
+  },
+  "Моей позиции здесь нет": {
+   "where": [
+    "opinion.js:126"
+   ]
+  },
+  "Мозамбик": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Мой вклад": {
+   "where": [
+    "profile.html:201"
+   ]
+  },
+  "Мой кабинет — вклад, баллы и остаток на счёте": {
+   "where": [
+    "graph.html:171"
+   ]
+  },
+  "Мой кабинет — вклад, баллы и остаток на счёте для работы с ИИ": {
+   "where": [
+    "index.html:512"
+   ]
+  },
+  "Молдова": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Монако": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Монголия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Музыка": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Мы отправили письмо со ссылкой. Аккаунт заработает, когда вы её откроете: до этого войти нельзя.": {
+   "where": [
+    "tree.js:490"
+   ]
+  },
+  "Мышление под давлением": {
+   "where": [
+    "dialogue.js:47"
+   ]
+  },
+  "Мьянма": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "НАТО": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "НЕТ": {
+   "where": [
+    "dialogue.js:66"
+   ]
+  },
+  "НЕТ — против": {
+   "where": [
+    "dialogue.html:153",
+    "dialogue.html:196"
+   ]
+  },
+  "На главную": {
+   "where": [
+    "create-vote.html:86",
+    "dialogue.html:95",
+    "graph.html:161",
+    "index.html:488",
+    "info.html:21"
+   ]
+  },
+  "На чём основаны действия: законы и решения. Страны применяют их с разных дат — смотрите свою страну.": {
+   "where": [
+    "info.js:70"
+   ]
+  },
+  "На этом сервере поиск кандидатов выключен: нужна локальная модель, которая сравнивает формулировки по смыслу. Формулировки при этом копятся — кандидаты появятся, когда модель включат.": {
+   "where": [
+    "values.js:33"
+   ]
+  },
+  "Назад ко входу": {
+   "where": [
+    "index.html:572"
+   ]
+  },
+  "Найти проблему в каталоге →": {
+   "where": [
+    "tree.js:3823"
+   ]
+  },
+  "Накопитель решений · {0}": {
+   "where": [
+    "tree.js:2828"
+   ]
+  },
+  "Налоги и бюджет": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Намибия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Напиши свой вариант.": {
+   "where": [
+    "vote.js:173"
+   ]
+  },
+  "Напишите текст.": {
+   "where": [
+    "opinion.js:137"
+   ]
+  },
+  "Напишите утверждение — одной фразой, что известно.": {
+   "where": [
+    "info.js:592"
+   ]
+  },
+  "Например: Принять ли предложение X?": {
+   "where": [
+    "create-vote.html:111"
+   ]
+  },
+  "Науру": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Научная этика": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Начать →": {
+   "where": [
+    "dialogue.html:140"
+   ]
+  },
+  "Не загрузилась проверка «я не робот» (Cloudflare). Отключите блокировщик для этого сайта или попробуйте другую сеть.": {
+   "where": [
+    "tree.js:2065"
+   ]
+  },
+  "Не загрузилось: {0}": {
+   "where": [
+    "graph.js:601",
+    "values.js:69"
+   ]
+  },
+  "Не получилось: {0}": {
+   "where": [
+    "antispam.js:46",
+    "create-vote.js:103",
+    "info.js:102"
+   ]
+  },
+  "Не удалось добавить вариант: {0}": {
+   "where": [
+    "vote.js:180"
+   ]
+  },
+  "Не удалось загрузить кабинет: {0}": {
+   "where": [
+    "profile.js:122"
+   ]
+  },
+  "Не удалось загрузить профиль.": {
+   "where": [
+    "u.js:71"
+   ]
+  },
+  "Не удалось закрыть: {0}": {
+   "where": [
+    "vote.js:86"
+   ]
+  },
+  "Не удалось начать: {0}": {
+   "where": [
+    "vote.js:269"
+   ]
+  },
+  "Не удалось проголосовать: {0}": {
+   "where": [
+    "vote.js:195"
+   ]
+  },
+  "Не удалось удалить: {0}": {
+   "where": [
+    "vote.js:103"
+   ]
+  },
+  "Не указан участник.": {
+   "where": [
+    "u.js:65"
+   ]
+  },
+  "Нейронауки": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Непал": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Неравенство и перераспределение": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Нет аккаунта? Создать →": {
+   "where": [
+    "index.html:562"
+   ]
+  },
+  "Нет связи с сервером — проверьте интернет и попробуйте ещё раз": {
+   "where": [
+    "info.js:36"
+   ]
+  },
+  "Нефть и газ": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Нигер": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Нигерия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Нидерланды": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Ниже — сильные и слабые стороны того, как ты вёл диалог. Число слева (PoI) — оценка качества рассуждения, а не «правоты».": {
+   "where": [
+    "dialogue.html:228"
+   ]
+  },
+  "Никарагуа": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Новая Зеландия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Новые участники без прежней позиции": {
+   "where": [
+    "opinion.js:451"
+   ]
+  },
+  "Новый адрес почты": {
+   "where": [
+    "profile.html:256"
+   ]
+  },
+  "Новый пароль": {
+   "where": [
+    "reset.html:46",
+    "reset.html:49"
+   ]
+  },
+  "Новый пароль ещё раз": {
+   "where": [
+    "profile.html:270"
+   ]
+  },
+  "Новый пароль — минимум 8 символов": {
+   "where": [
+    "profile.html:269"
+   ]
+  },
+  "Норвегия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Нормы о равенстве и запрете дискриминации.": {
+   "where": [
+    "info.js:71"
+   ]
+  },
+  "Нужно войти — открой обсуждения и нажми «Войти».": {
+   "where": [
+    "profile.js:115"
+   ]
+  },
+  "Нужно минимум два непустых варианта.": {
+   "where": [
+    "create-vote.js:86"
+   ]
+  },
+  "ОАЭ": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "ООН": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "ОПЕК": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Оборона и безопасность": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Образование": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Обсуждение": {
+   "where": [
+    "create-vote.html:107"
+   ]
+  },
+  "Обсуждения не загрузились: {0}": {
+   "where": [
+    "create-vote.js:74"
+   ]
+  },
+  "Общественное вещание": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Общественное здоровье": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Океания": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Олимпизм": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Оман": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Она будет зафиксирована — так система увидит, как твоё мышление развивается в диалоге.": {
+   "where": [
+    "dialogue.html:146"
+   ]
+  },
+  "Она может совпадать со стартовой, быть уточнённой или другой — важно, что она опирается на прожитый диалог.": {
+   "where": [
+    "dialogue.html:190"
+   ]
+  },
+  "Опирается на сведения": {
+   "where": [
+    "tree.js:1764"
+   ]
+  },
+  "Опубликованный текст нельзя отредактировать — ни сейчас, ни потом. На нём строят ответы, и он остаётся в общем корпусе.": {
+   "where": [
+    "tree.js:1992"
+   ]
+  },
+  "Опубликованный текст правится <b>только здесь</b>: после отправки он неизменен. Возражай компаньону, спрашивай его — он для этого.": {
+   "where": [
+    "tree.js:2277"
+   ]
+  },
+  "Опубликовано: <a href=\"#f{0}\" data-go=\"{1}\">#с{2}</a>. {3}": {
+   "where": [
+    "info.js:610"
+   ]
+  },
+  "Опубликовано: <a href=\"/n/{0}\">открыть в дереве</a>. В течение часа, пока нет ответов, его можно снять.": {
+   "where": [
+    "opinion.js:183"
+   ]
+  },
+  "Опыт людей всегда в какой-то стране — выберите страну.": {
+   "where": [
+    "info.js:593"
+   ]
+  },
+  "Оспаривание в суде": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "От каких условий зависело — чтобы другие поняли, похожи ли их условия": {
+   "where": [
+    "tree.js:3029"
+   ]
+  },
+  "Ответ": {
+   "where": [
+    "opinion.js:126"
+   ]
+  },
+  "Ответ признаёт часть того, на что отвечает. Признанное между ними уже не спорно — спор идёт об остальном.": {
+   "where": [
+    "tree.js:757"
+   ]
+  },
+  "Ответить": {
+   "where": [
+    "tree.js:3149"
+   ]
+  },
+  "Ответов пока нет — ответь первым (карточка → панель → «в дереве»).": {
+   "where": [
+    "graph.js:401"
+   ]
+  },
+  "Ответы": {
+   "where": [
+    "tree.js:3124"
+   ]
+  },
+  "Отвечай или заводи своё": {
+   "where": [
+    "tree.js:140"
+   ]
+  },
+  "Открытая наука": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Открытые вопросы · {0}": {
+   "where": [
+    "tree.js:2726"
+   ]
+  },
+  "Открытый вопрос: ответа пока нет.": {
+   "where": [
+    "graph.js:515"
+   ]
+  },
+  "Открытый код": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Отмена": {
+   "where": [
+    "index.html:547",
+    "profile.html:249",
+    "profile.html:260",
+    "profile.html:273"
+   ]
+  },
+  "Отметок пока мало — картины размежевания нет.": {
+   "where": [
+    "tree.js:1145"
+   ]
+  },
+  "Отображаемое имя": {
+   "where": [
+    "profile.html:246"
+   ]
+  },
+  "Отправили новое письмо. Ссылка живёт 48 часов.": {
+   "where": [
+    "verify.js:32"
+   ]
+  },
+  "Отправить →": {
+   "where": [
+    "dialogue.html:180"
+   ]
+  },
+  "Оцениваю сессию…": {
+   "where": [
+    "dialogue.html:219"
+   ]
+  },
+  "Оценить сессию →": {
+   "where": [
+    "dialogue.html:212"
+   ]
+  },
+  "Оценка не прошла: {0}": {
+   "where": [
+    "vote.js:289"
+   ]
+  },
+  "Ошибка {0}": {
+   "where": [
+    "info.js:46"
+   ]
+  },
+  "Пакистан": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Палау": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Палестина": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Панама": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Папуа — Новая Гвинея": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Парагвай": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Пароль изменён. Теперь можно войти с новым паролем.": {
+   "where": [
+    "reset.js:33"
+   ]
+  },
+  "Пароль — минимум 8 символов": {
+   "where": [
+    "index.html:524"
+   ]
+  },
+  "Партии и финансирование": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Переписать опубликованное нельзя ни в какой момент — на нём строят ответы. Поэтому ИИ-компаньон разбирает черновик <b>до</b> отправки. Если передумал позже — <b>отзови</b> довод или добавь <b>примечание</b>.": {
+   "where": [
+    "tree.js:1273"
+   ]
+  },
+  "Переход на вид на жительство": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Переход с временной защиты на вид на жительство: какие есть пути.": {
+   "where": [
+    "info.js:74"
+   ]
+  },
+  "Период": {
+   "where": [
+    "opinion.js:82"
+   ]
+  },
+  "Перу": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Питание": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Платформы и модерация": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "По этой ссылке уже есть: {0} — возможно, достаточно отметить «у меня так же».": {
+   "where": [
+    "info.js:528"
+   ]
+  },
+  "Подвести итог →": {
+   "where": [
+    "dialogue.html:181"
+   ]
+  },
+  "Подготовка с ИИ": {
+   "where": [
+    "vote.html:142"
+   ]
+  },
+  "Поддержать": {
+   "where": [
+    "tree.js:2534"
+   ]
+  },
+  "Подтверждение почты": {
+   "where": [
+    "verify.html:39"
+   ]
+  },
+  "Позиции ещё не собраны.": {
+   "where": [
+    "tree.js:3859"
+   ]
+  },
+  "Позиции ещё не собраны. Их сводит ИИ по просьбе участника — войди, чтобы собрать.": {
+   "where": [
+    "tree.js:3856"
+   ]
+  },
+  "Позиции по обсуждению": {
+   "where": [
+    "tree.js:1575"
+   ]
+  },
+  "Позиции по проблеме": {
+   "where": [
+    "tree.js:1575"
+   ]
+  },
+  "Позиции — общая карта по обсуждению": {
+   "where": [
+    "tree.js:142"
+   ]
+  },
+  "Поиск похожего сейчас недоступен — можно публиковать.": {
+   "where": [
+    "opinion.js:147"
+   ]
+  },
+  "Пока кандидатов нет — список покрывает то, на что опираются доводы.": {
+   "where": [
+    "values.js:37"
+   ]
+  },
+  "Пока не перейдёшь по ссылке из письма, аккаунт остаётся на прежнем адресе. На старый адрес уйдёт предупреждение — так угон заметен вовремя.": {
+   "where": [
+    "profile.html:262"
+   ]
+  },
+  "Пока нет реакций — будь первым.": {
+   "where": [
+    "tree.js:1902"
+   ]
+  },
+  "Пока пусто. Заведи первое кнопкой «+ Создать» сверху — проблему, вопрос, предложение, тезис или разбор.": {
+   "where": [
+    "tree.js:1005"
+   ]
+  },
+  "Пока пусто. Проблемы заводятся в дереве обсуждений.": {
+   "where": [
+    "graph.js:218"
+   ]
+  },
+  "Показать, что не доказывает": {
+   "where": [
+    "tree.js:2532"
+   ]
+  },
+  "Политическая философия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Полное прохождение расходует примерно": {
+   "where": [
+    "dialogue.html:125"
+   ]
+  },
+  "Полностью уверен": {
+   "where": [
+    "dialogue.html:162",
+    "dialogue.html:205"
+   ]
+  },
+  "Полупроводники": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Польша": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Пометить как спам — скроется у всех с включённым антиспамом": {
+   "where": [
+    "antispam.js:31"
+   ]
+  },
+  "Помечено как спам: {0}.": {
+   "where": [
+    "tree.js:1505"
+   ]
+  },
+  "Помечено как спам: {0}. Видно, потому что антиспам выключен или это ваше.": {
+   "where": [
+    "antispam.js:21"
+   ]
+  },
+  "Понятно, публикую": {
+   "where": [
+    "tree.js:1998"
+   ]
+  },
+  "Португалия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Посевной довод — PoI не считался": {
+   "where": [
+    "tree.js:894"
+   ]
+  },
+  "Последние начисления": {
+   "where": [
+    "profile.html:166"
+   ]
+  },
+  "Посмотри шире: может, этому месту в графе есть лучшая альтернатива?": {
+   "where": [
+    "tree.js:2255"
+   ]
+  },
+  "Постановка проблемы": {
+   "where": [
+    "dialogue.js:45"
+   ]
+  },
+  "Постановка: в чём вред, кого касается, каков масштаб…": {
+   "where": [
+    "tree.js:3544",
+    "tree.js:3699"
+   ]
+  },
+  "Похожая позиция уже есть: «": {
+   "where": [
+    "tree.js:4011"
+   ]
+  },
+  "Похожие по смыслу формулировки, которым нет дома в списке: они попали в «другое» или расходятся по разным пунктам. Кандидат появляется, когда такие формулировки набирают хотя бы {0} человек в {1} и более обсуждениях. Имён здесь нет.": {
+   "where": [
+    "values.js:27"
+   ]
+  },
+  "Почему отзываешь? (необязательно, одной строкой)": {
+   "where": [
+    "tree.js:1298"
+   ]
+  },
+  "Почему ты так считаешь? Главные аргументы твоей позиции.": {
+   "where": [
+    "dialogue.html:156"
+   ]
+  },
+  "Почему — необязательно, можно оставить пустым. Строка попадёт в историю мнений у этого довода; на довод можно сослаться номером, например #43. Ничего не начисляется.": {
+   "where": [
+    "tree.js:1923"
+   ]
+  },
+  "Почта": {
+   "where": [
+    "index.html:569",
+    "profile.html:233"
+   ]
+  },
+  "Почта подтверждена": {
+   "where": [
+    "verify.js:49"
+   ]
+  },
+  "Почта — для восстановления доступа": {
+   "where": [
+    "index.html:528"
+   ]
+  },
+  "Права животных": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Права и равенство": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Права человека": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Предложение — что сделать, коротко": {
+   "where": [
+    "tree.js:3702"
+   ]
+  },
+  "Предложения ·": {
+   "where": [
+    "tree.js:2709"
+   ]
+  },
+  "Предложения, высказанные в этом обсуждении. По каждому можно спорить внутри — клик открывает сам довод.": {
+   "where": [
+    "tree.js:2712"
+   ]
+  },
+  "Прежде чем опубликовать": {
+   "where": [
+    "tree.js:1990"
+   ]
+  },
+  "Преступность и наказание": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Приватность и данные": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Придумай пароль от 8 символов. Все открытые сессии на этом аккаунте будут закрыты.": {
+   "where": [
+    "reset.html:47"
+   ]
+  },
+  "Признаёт часть того, на что отвечает.": {
+   "where": [
+    "graph.js:513"
+   ]
+  },
+  "Признаёт: «{0}»": {
+   "where": [
+    "graph.js:513"
+   ]
+  },
+  "Примечание к своему доводу:": {
+   "where": [
+    "tree.js:1317"
+   ]
+  },
+  "Примечания автора": {
+   "where": [
+    "tree.js:1248"
+   ]
+  },
+  "Принимаю": {
+   "where": [
+    "index.html:537"
+   ]
+  },
+  "Прислать письмо заново": {
+   "where": [
+    "verify.html:47"
+   ]
+  },
+  "Прислать письмо на новый адрес": {
+   "where": [
+    "profile.html:259"
+   ]
+  },
+  "Прислать ссылку": {
+   "where": [
+    "tree.js:401",
+    "index.html:571",
+    "reset.html:60"
+   ]
+  },
+  "Причина (увидят те, кто выключил антиспам):": {
+   "where": [
+    "antispam.js:36",
+    "info.js:98"
+   ]
+  },
+  "Причины · проблемы уровнем выше": {
+   "where": [
+    "tree.js:2780"
+   ]
+  },
+  "Причины и составные части": {
+   "where": [
+    "tree.js:2769",
+    "tree.js:2982"
+   ]
+  },
+  "Проблема · состояние": {
+   "where": [
+    "tree.js:2760"
+   ]
+  },
+  "Проблема не оценивается — у неё состояние, а не PoI": {
+   "where": [
+    "tree.js:893"
+   ]
+  },
+  "Проблема — заявленный вред, коротко": {
+   "where": [
+    "tree.js:3514",
+    "tree.js:3698"
+   ]
+  },
+  "Проверьте поля формы — какое-то заполнено не так": {
+   "where": [
+    "info.js:45"
+   ]
+  },
+  "Проверьте почту": {
+   "where": [
+    "tree.js:483"
+   ]
+  },
+  "Проверяем ссылку…": {
+   "where": [
+    "verify.html:40"
+   ]
+  },
+  "Продление временной защиты: сроки и что требуют.": {
+   "where": [
+    "info.js:73"
+   ]
+  },
+  "Продление защиты": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Продолжаем…": {
+   "where": [
+    "vote.js:281"
+   ]
+  },
+  "Продолжить тренировку →": {
+   "where": [
+    "dialogue.html:240"
+   ]
+  },
+  "Промышленная политика": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Прочитать условия →": {
+   "where": [
+    "tree.js:270"
+   ]
+  },
+  "Психическое здоровье": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Работа с несогласием": {
+   "where": [
+    "dialogue.js:48"
+   ]
+  },
+  "Разбор твоего рассуждения": {
+   "where": [
+    "dialogue.html:227"
+   ]
+  },
+  "Разбор — о чём он, коротко": {
+   "where": [
+    "tree.js:3706"
+   ]
+  },
+  "Разбор: что известно, что спорно, что осталось открытым…": {
+   "where": [
+    "tree.js:3707"
+   ]
+  },
+  "Разговор с ИИ по одному вопросу": {
+   "where": [
+    "graph.html:170"
+   ]
+  },
+  "Разговор с ИИ по одному вопросу — покажет сильные и слабые стороны твоего рассуждения": {
+   "where": [
+    "index.html:510"
+   ]
+  },
+  "Разложить сейчас": {
+   "where": [
+    "opinion.js:682"
+   ]
+  },
+  "Размежевание в обсуждении": {
+   "where": [
+    "tree.js:1217"
+   ]
+  },
+  "Размежевание в проблеме": {
+   "where": [
+    "tree.js:1217"
+   ]
+  },
+  "Расклад сейчас": {
+   "where": [
+    "vote.html:139"
+   ]
+  },
+  "Раскладывается по разным пунктам — ни один не держит её уверенно: {0}.": {
+   "where": [
+    "values.js:50"
+   ]
+  },
+  "Реагируй: ▲ согласен / ▼ не согласен": {
+   "where": [
+    "tree.js:138"
+   ]
+  },
+  "Реакция — твоё отношение к доводу. На его PoI она не влияет: качество оценивается по самому рассуждению, а не по числу согласных.": {
+   "where": [
+    "tree.js:1478"
+   ]
+  },
+  "Регистрация": {
+   "where": [
+    "tree.js:323"
+   ]
+  },
+  "Регулировать ли {0} жёстче?": {
+   "where": [
+    "map-data.js:84"
+   ]
+  },
+  "Реклама и внимание": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Религия и светскость": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Репродуктивное здоровье": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Республика Корея": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Решения на столе ·": {
+   "where": [
+    "tree.js:2709"
+   ]
+  },
+  "Робототехника и автоматизация": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Россия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Руанда": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Румыния": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "С 10 сентября черновики и твой разговор с ИИ до публикации сохраняются на сервере и видны оператору.": {
+   "where": [
+    "tree.js:269"
+   ]
+  },
+  "С отметками: {0} чел.": {
+   "where": [
+    "tree.js:1147"
+   ]
+  },
+  "СНГ": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "США": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Сайт не пустил автоматическую проверку — это видно на карточке.": {
+   "where": [
+    "info.js:605"
+   ]
+  },
+  "Сальвадор": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Самоа": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Сан-Марино": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Сан-Томе и Принсипи": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Санкции и торговые войны": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Саудовская Аравия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Сведения · {0} →": {
+   "where": [
+    "tree.js:1452"
+   ]
+  },
+  "Сведения →": {
+   "where": [
+    "tree.js:1447"
+   ]
+  },
+  "Свобода воли": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Свобода слова": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Связь и интернет": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Северная Азия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Северная Америка": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Северная Африка": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Северная Европа": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Северная Македония": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Сейчас видно и то, что ИИ или администратор пометили как спам (с меткой «спам»). Нажмите, чтобы скрыть.": {
+   "where": [
+    "antispam.js:61"
+   ]
+  },
+  "Сейчас проблема открыта на просмотр и исчезнет при перезагрузке": {
+   "where": [
+    "tree.js:918"
+   ]
+  },
+  "Сейшелы": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Сельское хозяйство и почвы": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Семья и дети": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Сенегал": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Сент-Винсент и Гренадины": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Сент-Китс и Невис": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Сент-Люсия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Сербия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Сеть недоступна.": {
+   "where": [
+    "u.js:69"
+   ]
+  },
+  "Сингапур": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Сирия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Склоняюсь": {
+   "where": [
+    "dialogue.html:160",
+    "dialogue.html:203"
+   ]
+  },
+  "Сколько — цифра словами": {
+   "where": [
+    "tree.js:2951"
+   ]
+  },
+  "Следствия · что эта проблема порождает": {
+   "where": [
+    "tree.js:2784"
+   ]
+  },
+  "Словакия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Словения": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Служебная публикация платформы — в ранжировании не участвует": {
+   "where": [
+    "tree.js:891"
+   ]
+  },
+  "Сменить имя": {
+   "where": [
+    "profile.html:240"
+   ]
+  },
+  "Сменить пароль": {
+   "where": [
+    "profile.html:242",
+    "profile.html:272"
+   ]
+  },
+  "Сменить почту": {
+   "where": [
+    "profile.html:241"
+   ]
+  },
+  "Смысл и ценности": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Сначала войди в аккаунт, потом нажми ещё раз.": {
+   "where": [
+    "verify.js:35"
+   ]
+  },
+  "Снять довод целиком? Отменить это будет нельзя.": {
+   "where": [
+    "tree.js:1280"
+   ]
+  },
+  "Снять пометку — ИИ повторно её не поставит": {
+   "where": [
+    "antispam.js:30"
+   ]
+  },
+  "Снять сведение? Оно исчезнет для всех.": {
+   "where": [
+    "info.js:371"
+   ]
+  },
+  "Снять свой довод можно в течение часа, пока никто не ответил. Позже — только отозвать или добавить примечание": {
+   "where": [
+    "tree.js:1980"
+   ]
+  },
+  "Снять свой довод целиком можно в течение часа и только пока никто не ответил. Позже остаются отзыв («больше не настаиваю») и примечание сбоку.": {
+   "where": [
+    "tree.js:1995"
+   ]
+  },
+  "Снять строку «{0}» для всех? Рамку проблемы правит любой участник; в журнале снятие останется.": {
+   "where": [
+    "tree.js:2921"
+   ]
+  },
+  "Снять уже нельзя: {0}.": {
+   "where": [
+    "tree.js:1270"
+   ]
+  },
+  "Снять целиком можно ещё {0} — пока никто не ответил. Дальше текст остаётся в графе навсегда.": {
+   "where": [
+    "tree.js:1267"
+   ]
+  },
+  "Собеседник думает…": {
+   "where": [
+    "vote.js:275"
+   ]
+  },
+  "Создать": {
+   "where": [
+    "tree.js:3511"
+   ]
+  },
+  "Создать аккаунт": {
+   "where": [
+    "index.html:546"
+   ]
+  },
+  "Создать голосование": {
+   "where": [
+    "create-vote.html:96"
+   ]
+  },
+  "Создать и открыть голосование": {
+   "where": [
+    "create-vote.html:117"
+   ]
+  },
+  "Создаю…": {
+   "where": [
+    "create-vote.js:91"
+   ]
+  },
+  "Сознание и разум": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Соломоновы Острова": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Сомали": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Сообщение не прошло: {0}": {
+   "where": [
+    "vote.js:277"
+   ]
+  },
+  "Состояние проблемы": {
+   "where": [
+    "tree.js:2981"
+   ]
+  },
+  "Сохранить": {
+   "where": [
+    "reset.html:51"
+   ]
+  },
+  "Сохранить имя": {
+   "where": [
+    "profile.html:248"
+   ]
+  },
+  "Социальная поддержка": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Соцсети": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Спам скрыт везде: в дереве, графе, каталоге, сведениях. Нажмите, чтобы показать его с меткой.": {
+   "where": [
+    "antispam.js:62"
+   ]
+  },
+  "Список": {
+   "where": [
+    "values.html:72"
+   ]
+  },
+  "Список живой: общество меняется, и появляются ценности, которых в нём нет. Они проявляются в формулировках раньше, чем в списке, — ниже видны кандидаты. Пункты не удаляются и не меняют смысл, новые добавляются; пока решает основатель, позже — голосование участников.": {
+   "where": [
+    "values.html:67"
+   ]
+  },
+  "Список не загрузился: {0}": {
+   "where": [
+    "vote.js:46"
+   ]
+  },
+  "Список, версия {0}": {
+   "where": [
+    "values.js:13"
+   ]
+  },
+  "Спорт и активность": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Спорт и политика": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Справедливость": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Спросить": {
+   "where": [
+    "tree.js:2534"
+   ]
+  },
+  "Сработало благодаря… / переносимо на… (причинное утверждение)": {
+   "where": [
+    "tree.js:3100"
+   ]
+  },
+  "Ссылка на источник (необязательно)": {
+   "where": [
+    "tree.js:3030"
+   ]
+  },
+  "Ссылка на источник цифры": {
+   "where": [
+    "tree.js:2953"
+   ]
+  },
+  "Ссылка неполная — в ней нет кода подтверждения. Открой её из письма целиком или запроси новое письмо.": {
+   "where": [
+    "verify.js:43"
+   ]
+  },
+  "Старение и долголетие": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Страна: {0}": {
+   "where": [
+    "info.js:324",
+    "info.js:508"
+   ]
+  },
+  "Страницу по ссылке открыть не удалось — выдержку вставьте сами.": {
+   "where": [
+    "info.js:526"
+   ]
+  },
+  "Судан": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Судья перечитывает разбор и ставит вес…": {
+   "where": [
+    "vote.js:287"
+   ]
+  },
+  "Суринам": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Считается по ветке под доводом, без ИИ: возражения ослабляют его, поддержка укрепляет, а возражение, на которое ответили, бьёт слабее. PoI — про сам текст, это — про то, как он выдержал спор.": {
+   "where": [
+    "tree.js:1052"
+   ]
+  },
+  "Считается по отметкам «согласен / не согласен» у доводов и позиций. Это вид, а не членство: в группу никто не вступает, ничего не начисляется. Всем видны только размеры групп и доводы, по которым они расходятся; с кем совпадаешь ты — видишь только ты.": {
+   "where": [
+    "tree.js:1218"
+   ]
+  },
+  "Счёт для работы с ИИ": {
+   "where": [
+    "profile.html:174"
+   ]
+  },
+  "Счёт израсходован. Читать можно по-прежнему; для публикации и действий с ИИ нужно пополнение.": {
+   "where": [
+    "profile.js:150"
+   ]
+  },
+  "Счёт тратится на оценку текстов, диалог PoI, поиск и переводы.": {
+   "where": [
+    "profile.js:153"
+   ]
+  },
+  "Сьерра-Леоне": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Таджикистан": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Таиланд": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Тайвань": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Так ты показываешь своё отношение к доводу. Согласие и несогласие — это не оценка качества: сильный довод остаётся сильным, даже когда с ним не согласны.": {
+   "where": [
+    "tree.js:139"
+   ]
+  },
+  "Так устроено всё активное.": {
+   "where": [
+    "dialogue.html:130"
+   ]
+  },
+  "Такого участника нет.": {
+   "where": [
+    "u.js:70"
+   ]
+  },
+  "Такой выдержки на странице нет — это видно на карточке.": {
+   "where": [
+    "info.js:604"
+   ]
+  },
+  "Танзания": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Твоих отметок здесь: {0}. Отметь «согласен / не согласен» хотя бы у {1} доводов — появится, с кем ты совпадаешь.": {
+   "where": [
+    "tree.js:1184"
+   ]
+  },
+  "Твой голос": {
+   "where": [
+    "vote.html:145"
+   ]
+  },
+  "Твой довод…": {
+   "where": [
+    "tree.js:3155"
+   ]
+  },
+  "Твой ответ. Можно уточнять, спорить, спрашивать. (Ctrl+Enter — отправить)": {
+   "where": [
+    "dialogue.html:178"
+   ]
+  },
+  "Твой ответ…": {
+   "where": [
+    "tree.js:3155"
+   ]
+  },
+  "Твоя стартовая позиция": {
+   "where": [
+    "dialogue.html:145"
+   ]
+  },
+  "Театр и перформанс": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Теги через запятую (необязательно)": {
+   "where": [
+    "tree.js:3625"
+   ]
+  },
+  "Тезис — утверждение, коротко": {
+   "where": [
+    "tree.js:3704"
+   ]
+  },
+  "Текст варианта": {
+   "where": [
+    "create-vote.js:27"
+   ]
+  },
+  "Текст зафиксирован.": {
+   "where": [
+    "tree.js:1271"
+   ]
+  },
+  "Текст и ответы на него остались: передумавший автор не уносит с собой чужие возражения.": {
+   "where": [
+    "tree.js:1041"
+   ]
+  },
+  "Текущий пароль": {
+   "where": [
+    "profile.html:257",
+    "profile.html:268"
+   ]
+  },
+  "Термоядерный синтез": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Того": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Тонга": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Торговля и тарифы": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Трансляции и права": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Тренажёр для новичков: ты разбираешь один вопрос вместе с ИИ-собеседником, а в конце видишь": {
+   "where": [
+    "dialogue.html:112"
+   ]
+  },
+  "Тренажёр рассуждения": {
+   "where": [
+    "tree.js:144",
+    "dialogue.html:111"
+   ]
+  },
+  "Тренажёр ▸": {
+   "where": [
+    "graph.html:170",
+    "index.html:510"
+   ]
+  },
+  "Тринидад и Тобаго": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Труд и занятость": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Труд и рабочее время": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Тувалу": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Тунис": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Турецкая Республика Северного Кипра": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Туркменистан": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Турция": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Убрать вариант": {
+   "where": [
+    "create-vote.js:33"
+   ]
+  },
+  "Убрать из рабочего дерева": {
+   "where": [
+    "map-view.js:84"
+   ]
+  },
+  "Убрать проблему из своего рабочего дерева. В графе она остаётся — её видят все и найдёшь в каталоге": {
+   "where": [
+    "tree.js:925"
+   ]
+  },
+  "Уверен": {
+   "where": [
+    "dialogue.html:161",
+    "dialogue.html:204"
+   ]
+  },
+  "Уганда": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Уголь": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Удалить": {
+   "where": [
+    "vote.js:94"
+   ]
+  },
+  "Удалить пустое голосование": {
+   "where": [
+    "vote.js:95"
+   ]
+  },
+  "Удалить это голосование? Оно пустое, отменить нельзя.": {
+   "where": [
+    "vote.js:97"
+   ]
+  },
+  "Узбекистан": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Укажи почту, которую вводил при регистрации — пришлём ссылку для смены пароля.": {
+   "where": [
+    "reset.html:57"
+   ]
+  },
+  "Укажи почту, с которой регистрировался — пришлём ссылку для смены пароля.": {
+   "where": [
+    "index.html:566"
+   ]
+  },
+  "Украина": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Урбанистика и транспорт": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Уругвай": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Условия участия изменились.": {
+   "where": [
+    "tree.js:267"
+   ]
+  },
+  "Утверждение и на чём оно держится…": {
+   "where": [
+    "tree.js:3705"
+   ]
+  },
+  "Уточнить": {
+   "where": [
+    "tree.js:2533"
+   ]
+  },
+  "Участник с {0}": {
+   "where": [
+    "u.js:82"
+   ]
+  },
+  "Участники": {
+   "where": [
+    "profile.html:169"
+   ]
+  },
+  "Учтено: вы среди устоявших. Объяснение станет доводом в обсуждении.": {
+   "where": [
+    "opinion.js:418"
+   ]
+  },
+  "Ушли без позиции": {
+   "where": [
+    "opinion.js:451"
+   ]
+  },
+  "Фарерские острова": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Федерализм и автономии": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Фиджи": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Физика и энергия будущего": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Филиппины": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Философия техники": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Финальная позиция": {
+   "where": [
+    "dialogue.html:189"
+   ]
+  },
+  "Финансирование науки": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Финансы и банки": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Финляндия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Франция": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Хорватия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "ЦАР": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Ценности": {
+   "where": [
+    "values.html:62"
+   ]
+  },
+  "Ценности ▸": {
+   "where": [
+    "graph.html:169"
+   ]
+  },
+  "Ценность, на которую опирается довод. Предлагает ИИ-разбор, решаешь ты; поменять можно и после публикации — это метка, а не текст.": {
+   "where": [
+    "tree.js:3241"
+   ]
+  },
+  "Центральная Азия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Центральная Америка": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Центральная Африка": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Цены и субсидии": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Циркулярная экономика": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Цитата ещё не сверена.": {
+   "where": [
+    "info.js:606"
+   ]
+  },
+  "Цитата найдена на странице дословно.": {
+   "where": [
+    "info.js:603"
+   ]
+  },
+  "Цитату не удалось сверить, поэтому сведение показано как «сообщают».": {
+   "where": [
+    "info.js:608"
+   ]
+  },
+  "Чад": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Чего не хватает": {
+   "where": [
+    "tree.js:2845"
+   ]
+  },
+  "Чего не хватает: что ни одна из попыток не закрыла и что не переносится": {
+   "where": [
+    "tree.js:2985"
+   ]
+  },
+  "Черновик ещё не открыт — подготовка станет доступна после открытия.": {
+   "where": [
+    "vote.js:203"
+   ]
+  },
+  "Черновик — голосование ещё не открыто.": {
+   "where": [
+    "vote.js:129"
+   ]
+  },
+  "Черногория": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Четыре шага: стартовая позиция → диалог (10–30 ходов, можно прерываться и возвращаться) → финальная позиция → разбор по шести критериям. Пересдач нет — это процесс, а не экзамен.": {
+   "where": [
+    "dialogue.html:121"
+   ]
+  },
+  "Чехия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Чили": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Читай дерево слева": {
+   "where": [
+    "tree.js:134"
+   ]
+  },
+  "Что вышло (исход)": {
+   "where": [
+    "tree.js:3025"
+   ]
+  },
+  "Что делать": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Что именно непонятно и почему это важно выяснить…": {
+   "where": [
+    "tree.js:3701"
+   ]
+  },
+  "Что писал": {
+   "where": [
+    "u.html:113"
+   ]
+  },
+  "Что предлагается, зачем и что должно измениться…": {
+   "where": [
+    "tree.js:3703"
+   ]
+  },
+  "Что пробовали (вмешательство)": {
+   "where": [
+    "tree.js:3015"
+   ]
+  },
+  "Чтобы создать голосование, нужно": {
+   "where": [
+    "create-vote.html:102"
+   ]
+  },
+  "Швейцария": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Швеция": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Шри-Ланка": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Эвтаназия и конец жизни": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Эквадор": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Экваториальная Гвинея": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Электросети и хранение": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Энергобезопасность": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Энергоэффективность": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Эпистемология": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Эритрея": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Эсватини": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Эстетика": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Эстония": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Этика": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Это <b>предложения</b> — что сделать. Не путать с накопителем выше: там то, что уже пробовали, с исходом. Здесь то, что ещё только предлагают, и по каждому можно спорить внутри.": {
+   "where": [
+    "tree.js:2711"
+   ]
+  },
+  "Это вызов ИИ: он прочитает доводы и сведёт близкие в общие позиции. Списывается с твоего гранта.": {
+   "where": [
+    "tree.js:3877"
+   ]
+  },
+  "Это не запрет: можно дописать постановку, сменить вид в списке слева от «опубликовать» — вопрос, предложение, тезис, разбор — или отправить как есть.": {
+   "where": [
+    "tree.js:2291"
+   ]
+  },
+  "Это не проверка на «правоту» и не способ «заработать» вес голоса. Цель — помочь тебе увидеть, как ты рассуждаешь: где мысль сильна, а где проседает. Проходить можно с любым мнением — важно не «угадать верный ответ», а показать ход рассуждения.": {
+   "where": [
+    "dialogue.html:116"
+   ]
+  },
+  "Это про проблему, которая уже стоит? Ответ внутри неё прочитают скорее.": {
+   "where": [
+    "tree.js:3822"
+   ]
+  },
+  "Это твой довод": {
+   "where": [
+    "tree.js:1261"
+   ]
+  },
+  "Это уже есть в обсуждении: «": {
+   "where": [
+    "tree.js:4011"
+   ]
+  },
+  "Эфиопия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "ЮАР": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Юго-Восточная Азия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Южная Азия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Южная Америка": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Южная Африка": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Южная Европа": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Южный Судан": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Языки и идентичность": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Ямайка": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Япония": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "автор:": {
+   "where": [
+    "tree.js:1407"
+   ]
+  },
+  "автор: {0}": {
+   "where": [
+    "graph.js:506"
+   ]
+  },
+  "аргументация (мин. 100 символов)": {
+   "where": [
+    "dialogue.html:155"
+   ]
+  },
+  "атом": {
+   "where": [
+    "graph.js:20",
+    "tree.js:774"
+   ]
+  },
+  "атом разбора": {
+   "where": [
+    "graph.js:29",
+    "tree.js:783"
+   ]
+  },
+  "атомизация разбора": {
+   "where": [
+    "tree.js:1660"
+   ]
+  },
+  "атрибуция": {
+   "where": [
+    "profile.js:50",
+    "tree.js:776",
+    "tree.js:784",
+    "u.js:17"
+   ]
+  },
+  "атрибуция · {0} · оспорено: {1}": {
+   "where": [
+    "tree.js:3083"
+   ]
+  },
+  "атрибуция добавлена — по ней теперь можно спорить": {
+   "where": [
+    "tree.js:3112"
+   ]
+  },
+  "баллов": {
+   "where": [
+    "profile.html:149"
+   ]
+  },
+  "без изменений {0}": {
+   "where": [
+    "opinion.js:302"
+   ]
+  },
+  "без объяснения": {
+   "where": [
+    "tree.js:1935"
+   ]
+  },
+  "без ответа": {
+   "where": [
+    "graph.js:38",
+    "graph.html:199"
+   ]
+  },
+  "без ответа {0}": {
+   "where": [
+    "graph.js:186",
+    "graph.js:423"
+   ]
+  },
+  "без ответа не осталось ни одного": {
+   "where": [
+    "tree.js:2729"
+   ]
+  },
+  "без ответа: {0}": {
+   "where": [
+    "graph.js:569"
+   ]
+  },
+  "без позиции": {
+   "where": [
+    "opinion.js:702"
+   ]
+  },
+  "без причины": {
+   "where": [
+    "antispam.js:21"
+   ]
+  },
+  "безопасность": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "благосостояние": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "больше всего расходишься с": {
+   "where": [
+    "tree.js:1208"
+   ]
+  },
+  "бьёт в слабое место": {
+   "where": [
+    "tree.js:793"
+   ]
+  },
+  "бюджет ходов на этот вопрос исчерпан — дальше тренируйся в самих обсуждениях": {
+   "where": [
+    "dialogue.js:153"
+   ]
+  },
+  "в": {
+   "where": [
+    "opinion.js:701"
+   ]
+  },
+  "в дереве →": {
+   "where": [
+    "graph.js:576"
+   ]
+  },
+  "в карточке:": {
+   "where": [
+    "graph.html:198"
+   ]
+  },
+  "в обсуждении «{0}»": {
+   "where": [
+    "tree.js:2314"
+   ]
+  },
+  "в ответ на: «{0}»": {
+   "where": [
+    "tree.js:3296"
+   ]
+  },
+  "в поддержку": {
+   "where": [
+    "u.js:16"
+   ]
+  },
+  "в позиции: {0} ·": {
+   "where": [
+    "tree.js:3897"
+   ]
+  },
+  "в споре:": {
+   "where": [
+    "graph.js:522",
+    "tree.js:1056"
+   ]
+  },
+  "вернуть разговор с компаньоном ({0})": {
+   "where": [
+    "tree.js:3255"
+   ]
+  },
+  "вернуться к тексту": {
+   "where": [
+    "tree.js:2092"
+   ]
+  },
+  "верхняя ветка — что это:": {
+   "where": [
+    "tree.js:967"
+   ]
+  },
+  "вех взято": {
+   "where": [
+    "profile.html:152"
+   ]
+  },
+  "веха": {
+   "where": [
+    "profile.js:181",
+    "profile.js:208"
+   ]
+  },
+  "взять её": {
+   "where": [
+    "tree.js:2231"
+   ]
+  },
+  "вид рассуждения: «{0}» — вопрос компаньона ниже из тех, на которых такие доводы обычно ломаются": {
+   "where": [
+    "tree.js:2495"
+   ]
+  },
+  "видит свои границы": {
+   "where": [
+    "tree.js:791"
+   ]
+  },
+  "вклад {0}": {
+   "where": [
+    "points.js:57"
+   ]
+  },
+  "включить этот атом": {
+   "where": [
+    "tree.js:1704"
+   ]
+  },
+  "вложенная — как относится к тому, под чем стоит:": {
+   "where": [
+    "tree.js:976"
+   ]
+  },
+  "вмешательство внесено": {
+   "where": [
+    "tree.js:3048"
+   ]
+  },
+  "внести": {
+   "where": [
+    "tree.js:2957"
+   ]
+  },
+  "внести в реестр": {
+   "where": [
+    "tree.js:3034"
+   ]
+  },
+  "возражаю": {
+   "where": [
+    "opinion.js:101"
+   ]
+  },
+  "возражение без ответа": {
+   "where": [
+    "graph.html:207"
+   ]
+  },
+  "возражение, на которое ещё никто не ответил": {
+   "where": [
+    "tree.js:1072"
+   ]
+  },
+  "возражений: {0}": {
+   "where": [
+    "tree.js:1062",
+    "tree.js:2719"
+   ]
+  },
+  "войти": {
+   "where": [
+    "create-vote.html:103"
+   ]
+  },
+  "вопрос": {
+   "where": [
+    "graph.js:20",
+    "graph.js:28",
+    "profile.js:49",
+    "profile.js:52",
+    "profile.js:177"
+   ]
+  },
+  "вопросов": {
+   "where": [
+    "profile.html:205",
+    "u.html:103"
+   ]
+  },
+  "вписать": {
+   "where": [
+    "graph.html:180"
+   ]
+  },
+  "вписать в окно": {
+   "where": [
+    "graph.html:180"
+   ]
+  },
+  "всего в ветке {0}": {
+   "where": [
+    "graph.js:422"
+   ]
+  },
+  "всего записей": {
+   "where": [
+    "u.html:101"
+   ]
+  },
+  "всё время": {
+   "where": [
+    "opinion.js:83"
+   ]
+  },
+  "выбери проблему и ответь внутри неё — вопросом, тезисом или предложением": {
+   "where": [
+    "tree.js:3828"
+   ]
+  },
+  "выбери, о чём говорим": {
+   "where": [
+    "dialogue.html:137"
+   ]
+  },
+  "вывод": {
+   "where": [
+    "tree.js:3887"
+   ]
+  },
+  "вывод опубликован — PoI оценивается в фоне…": {
+   "where": [
+    "tree.js:3975"
+   ]
+  },
+  "вывод пустой": {
+   "where": [
+    "tree.js:3968"
+   ]
+  },
+  "выдано": {
+   "where": [
+    "profile.html:178"
+   ]
+  },
+  "вызов ИИ — оплачивается из твоего гранта": {
+   "where": [
+    "tree.js:3862"
+   ]
+  },
+  "вынесено в собственную позицию — показывается твоими словами дословно.": {
+   "where": [
+    "tree.js:1631"
+   ]
+  },
+  "выношу…": {
+   "where": [
+    "tree.js:1642"
+   ]
+  },
+  "выполнимость": {
+   "where": [
+    "tree.js:799"
+   ]
+  },
+  "выслать письмо ещё раз": {
+   "where": [
+    "tree.js:494"
+   ]
+  },
+  "выслать письмо с подтверждением ещё раз": {
+   "where": [
+    "tree.js:506"
+   ]
+  },
+  "вышел": {
+   "where": [
+    "tree.js:533"
+   ]
+  },
+  "где и в каких объёмах": {
+   "where": [
+    "info.js:66"
+   ]
+  },
+  "глубина": {
+   "where": [
+    "tree.js:788"
+   ]
+  },
+  "голос": {
+   "where": [
+    "profile.js:178"
+   ]
+  },
+  "голос учтён": {
+   "where": [
+    "tree.js:3993"
+   ]
+  },
+  "голосов: {0} · вариантов: {1} — можно проголосовать или предложить свой вариант": {
+   "where": [
+    "tree.js:3497"
+   ]
+  },
+  "голосования": {
+   "where": [
+    "vote.html:109"
+   ]
+  },
+  "граф": {
+   "where": [
+    "graph.html:164"
+   ]
+  },
+  "граф обсуждений": {
+   "where": [
+    "graph.html:186"
+   ]
+  },
+  "группа {0}: {1}": {
+   "where": [
+    "tree.js:1163",
+    "tree.js:1173"
+   ]
+  },
+  "группа: {0}": {
+   "where": [
+    "tree.js:1700"
+   ]
+  },
+  "да": {
+   "where": [
+    "graph.js:23",
+    "tree.js:770",
+    "tree.js:3173"
+   ]
+  },
+  "да, признаю эту часть": {
+   "where": [
+    "tree.js:2346"
+   ]
+  },
+  "дай заголовок проблеме-причине": {
+   "where": [
+    "tree.js:2475"
+   ]
+  },
+  "двигает разговор": {
+   "where": [
+    "tree.js:794"
+   ]
+  },
+  "день|дня|дней": {
+   "where": [
+    "opinion.js:528"
+   ],
+   "plural": true
+  },
+  "дерево": {
+   "where": [
+    "index.html:494"
+   ]
+  },
+  "дерево обсуждений": {
+   "where": [
+    "tree.js:4063",
+    "index.html:492"
+   ]
+  },
+  "держатся": {
+   "where": [
+    "graph.html:201"
+   ]
+  },
+  "держатся {0}": {
+   "where": [
+    "graph.js:188"
+   ]
+  },
+  "держатся: {0}": {
+   "where": [
+    "graph.js:571"
+   ]
+  },
+  "держится": {
+   "where": [
+    "graph.js:32",
+    "graph.js:39",
+    "graph.js:270",
+    "tree.js:1048",
+    "tree.js:2883"
+   ]
+  },
+  "для этого действия нужен аккаунт": {
+   "where": [
+    "tree.js:408"
+   ]
+  },
+  "дней подряд": {
+   "where": [
+    "profile.html:151"
+   ]
+  },
+  "добавить примечание": {
+   "where": [
+    "tree.js:1314"
+   ]
+  },
+  "добавлено {0} узла — PoI оценивается в фоне…": {
+   "where": [
+    "tree.js:3449"
+   ]
+  },
+  "добавлено в дерево: {0}": {
+   "where": [
+    "tree.js:575"
+   ]
+  },
+  "добавлено — PoI оценивается в фоне…": {
+   "where": [
+    "tree.js:3342"
+   ]
+  },
+  "добавлено — ИИ недоступен, оценки не будет": {
+   "where": [
+    "tree.js:3342"
+   ]
+  },
+  "добавляет новое": {
+   "where": [
+    "tree.js:795"
+   ]
+  },
+  "довод": {
+   "where": [
+    "profile.js:177"
+   ]
+  },
+  "довод вынесен в собственную позицию": {
+   "where": [
+    "tree.js:1645"
+   ]
+  },
+  "довод отозван": {
+   "where": [
+    "tree.js:1305"
+   ]
+  },
+  "довод снят": {
+   "where": [
+    "tree.js:1283"
+   ]
+  },
+  "довода|доводов|доводов": {
+   "where": [
+    "opinion.js:275"
+   ],
+   "plural": true
+  },
+  "доводов": {
+   "where": [
+    "profile.html:204"
+   ]
+  },
+  "доводов {0} · людей {1}": {
+   "where": [
+    "values.js:20"
+   ]
+  },
+  "доводы:": {
+   "where": [
+    "values.js:53"
+   ]
+  },
+  "домашняя проблема": {
+   "where": [
+    "tree.js:2639"
+   ]
+  },
+  "дополнение": {
+   "where": [
+    "tree.js:1616"
+   ]
+  },
+  "другое": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "думает…": {
+   "where": [
+    "tree.js:2209",
+    "dialogue.html:222"
+   ]
+  },
+  "если аккаунт с такой почтой есть, ссылка отправлена": {
+   "where": [
+    "tree.js:397"
+   ]
+  },
+  "есть проблемы про то же — может, ответить внутри?": {
+   "where": [
+    "tree.js:3533"
+   ]
+  },
+  "есть путь отсюда": {
+   "where": [
+    "tree.js:801"
+   ]
+  },
+  "ещё {0} тегов — ищи по названию": {
+   "where": [
+    "map-ui.js:208"
+   ]
+  },
+  "за": {
+   "where": [
+    "graph.js:18",
+    "profile.js:51",
+    "tree.js:773",
+    "tree.js:977",
+    "tree.js:1754"
+   ]
+  },
+  "за 30 дней": {
+   "where": [
+    "opinion.js:94"
+   ]
+  },
+  "за 7 дней": {
+   "where": [
+    "opinion.js:94"
+   ]
+  },
+  "за {0} · против {1}": {
+   "where": [
+    "tree.js:2718"
+   ]
+  },
+  "за всё время": {
+   "where": [
+    "opinion.js:94"
+   ]
+  },
+  "за: {0}": {
+   "where": [
+    "tree.js:1063"
+   ]
+  },
+  "забота о людях": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "заведена проблема": {
+   "where": [
+    "profile.js:177"
+   ]
+  },
+  "завести отдельной проблемой": {
+   "where": [
+    "tree.js:2417"
+   ]
+  },
+  "заголовок вывода": {
+   "where": [
+    "tree.js:3960"
+   ]
+  },
+  "заголовок проблемы-причины": {
+   "where": [
+    "tree.js:2450"
+   ]
+  },
+  "загрузить заново — сам граф не обновляется, чтобы ничего не двигалось": {
+   "where": [
+    "graph.html:181"
+   ]
+  },
+  "загрузка…": {
+   "where": [
+    "tree.js:943",
+    "tree.js:1476",
+    "tree.js:1765",
+    "tree.js:1836",
+    "tree.js:2761"
+   ]
+  },
+  "законы и решения": {
+   "where": [
+    "info.js:66"
+   ]
+  },
+  "закрыто": {
+   "where": [
+    "profile.js:26",
+    "vote.js:74"
+   ]
+  },
+  "закрыть (Esc)": {
+   "where": [
+    "graph.html:222"
+   ]
+  },
+  "запись": {
+   "where": [
+    "u.js:26"
+   ]
+  },
+  "запросов к ИИ": {
+   "where": [
+    "profile.html:179"
+   ]
+  },
+  "заявить": {
+   "where": [
+    "tree.js:3103"
+   ]
+  },
+  "и подтвердить адрес.": {
+   "where": [
+    "create-vote.html:103"
+   ]
+  },
+  "идентичность и традиция": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "идёт": {
+   "where": [
+    "profile.js:26"
+   ]
+  },
+  "из": {
+   "where": [
+    "opinion.js:701"
+   ]
+  },
+  "иначе": {
+   "where": [
+    "info.js:123"
+   ]
+  },
+  "интервенция": {
+   "where": [
+    "tree.js:784"
+   ]
+  },
+  "исследование": {
+   "where": [
+    "u.js:21"
+   ]
+  },
+  "история мнений": {
+   "where": [
+    "tree.js:1869"
+   ]
+  },
+  "источник": {
+   "where": [
+    "info.js:58"
+   ]
+  },
+  "источник ↗": {
+   "where": [
+    "tree.js:2817",
+    "tree.js:2934",
+    "tree.js:3072"
+   ]
+  },
+  "ищу, не сказано ли это уже…": {
+   "where": [
+    "opinion.js:139"
+   ]
+  },
+  "к обсуждениям": {
+   "where": [
+    "dialogue.html:241"
+   ]
+  },
+  "кабинет": {
+   "where": [
+    "u.html:94"
+   ]
+  },
+  "кабинете": {
+   "where": [
+    "dialogue.html:127"
+   ]
+  },
+  "каждая часть станет отдельным узлом и получит оценку по своей рубрике": {
+   "where": [
+    "tree.js:2389"
+   ]
+  },
+  "кажется, это к другой проблеме": {
+   "where": [
+    "tree.js:2404"
+   ]
+  },
+  "как усилить:": {
+   "where": [
+    "tree.js:2484"
+   ]
+  },
+  "карта позиций": {
+   "where": [
+    "opinion.html:21"
+   ]
+  },
+  "каталог": {
+   "where": [
+    "index.html:495"
+   ]
+  },
+  "каталог обсуждений": {
+   "where": [
+    "tree.js:4063"
+   ]
+  },
+  "качество вопросов": {
+   "where": [
+    "tree.js:804"
+   ]
+  },
+  "когда: {0}": {
+   "where": [
+    "info.js:108"
+   ]
+  },
+  "кого касается: {0}": {
+   "where": [
+    "info.js:108"
+   ]
+  },
+  "компаньон": {
+   "where": [
+    "tree.js:2174"
+   ]
+  },
+  "конкретность": {
+   "where": [
+    "tree.js:797"
+   ]
+  },
+  "контр-довод:": {
+   "where": [
+    "tree.js:3918"
+   ]
+  },
+  "линия:": {
+   "where": [
+    "graph.html:211"
+   ]
+  },
+  "любая страна": {
+   "where": [
+    "info.js:443"
+   ]
+  },
+  "людей {0} · обсуждений {1} · доводов {2}": {
+   "where": [
+    "values.js:46"
+   ]
+  },
+  "меньше минуты": {
+   "where": [
+    "tree.js:1033"
+   ]
+  },
+  "место": {
+   "where": [
+    "profile.html:150"
+   ]
+  },
+  "мета-паттерны диалога": {
+   "where": [
+    "dialogue.html:236"
+   ]
+  },
+  "метка, а не текст — свою можно сменить или снять": {
+   "where": [
+    "tree.js:1104"
+   ]
+  },
+  "механизм держится": {
+   "where": [
+    "tree.js:800"
+   ]
+  },
+  "мой кабинет": {
+   "where": [
+    "profile.html:130"
+   ]
+  },
+  "на что опирается:": {
+   "where": [
+    "tree.js:1096",
+    "tree.js:3240"
+   ]
+  },
+  "на что опирается: {0}{1}": {
+   "where": [
+    "graph.js:509"
+   ]
+  },
+  "на что опираются группы": {
+   "where": [
+    "tree.js:1159"
+   ]
+  },
+  "на этот вопрос уже есть ответ": {
+   "where": [
+    "tree.js:2308"
+   ]
+  },
+  "на этот тезис уже есть возражение": {
+   "where": [
+    "tree.js:2309"
+   ]
+  },
+  "наблюдатель": {
+   "where": [
+    "tree.js:187"
+   ]
+  },
+  "найти сведение: страна, слово из утверждения…": {
+   "where": [
+    "tree.js:1798"
+   ]
+  },
+  "напиши ответ": {
+   "where": [
+    "tree.js:3361"
+   ]
+  },
+  "напиши постановку — одним-двумя абзацами": {
+   "where": [
+    "tree.js:3765"
+   ]
+  },
+  "напиши причинное утверждение": {
+   "where": [
+    "tree.js:3106"
+   ]
+  },
+  "начал обсуждение": {
+   "where": [
+    "u.js:25"
+   ]
+  },
+  "начать заново": {
+   "where": [
+    "tree.js:3270",
+    "tree.js:3560"
+   ]
+  },
+  "не авторизован": {
+   "where": [
+    "dialogue.js:224"
+   ]
+  },
+  "не выбран ни один атом": {
+   "where": [
+    "tree.js:1720"
+   ]
+  },
+  "не вышло завести причину:": {
+   "where": [
+    "tree.js:3437"
+   ]
+  },
+  "не вышло: {0}": {
+   "where": [
+    "tree.js:577"
+   ]
+  },
+  "не доказывает": {
+   "where": [
+    "graph.js:18",
+    "profile.js:52",
+    "tree.js:748",
+    "tree.js:776",
+    "graph.html:214"
+   ]
+  },
+  "не доказывает этот участок": {
+   "where": [
+    "tree.js:3176"
+   ]
+  },
+  "не загрузилось: {0}": {
+   "where": [
+    "tree.js:1844",
+    "tree.js:2765",
+    "tree.js:3143"
+   ]
+  },
+  "не описано — а это главное место для довода: что во всех попытках выше осталось незакрытым": {
+   "where": [
+    "tree.js:2848"
+   ]
+  },
+  "не оспаривался": {
+   "where": [
+    "graph.js:32",
+    "tree.js:1048"
+   ]
+  },
+  "не отвечаю сейчас: {0} — можно публиковать и без меня": {
+   "where": [
+    "tree.js:2242"
+   ]
+  },
+  "не подтверждена": {
+   "where": [
+    "profile.js:251"
+   ]
+  },
+  "не получилось: {0}": {
+   "where": [
+    "tree.js:3406"
+   ]
+  },
+  "не посчиталось: {0}": {
+   "where": [
+    "tree.js:1224"
+   ]
+  },
+  "не согласен с трактовкой — выйти": {
+   "where": [
+    "tree.js:1639",
+    "tree.js:1649"
+   ]
+  },
+  "не спам": {
+   "where": [
+    "antispam.js:29",
+    "info.js:145"
+   ]
+  },
+  "не убедило {0} · частично {1} · убедило {2}": {
+   "where": [
+    "opinion.js:521"
+   ]
+  },
+  "не указана": {
+   "where": [
+    "profile.js:247",
+    "tree.js:1099",
+    "tree.js:3220"
+   ]
+  },
+  "нет": {
+   "where": [
+    "graph.js:23",
+    "tree.js:770",
+    "tree.js:3173"
+   ]
+  },
+  "неясно": {
+   "where": [
+    "tree.js:2757"
+   ]
+  },
+  "ничего не нашлось": {
+   "where": [
+    "tree.js:1811"
+   ]
+  },
+  "новая проблема:": {
+   "where": [
+    "tree.js:2447"
+   ]
+  },
+  "новый пароль введён по-разному": {
+   "where": [
+    "profile.js:323"
+   ]
+  },
+  "новых": {
+   "where": [
+    "opinion.js:702"
+   ]
+  },
+  "норма": {
+   "where": [
+    "info.js:61",
+    "tree.js:1759"
+   ]
+  },
+  "норма — текст закона или ведомства (нужны ссылка и выдержка)": {
+   "where": [
+    "info.js:570"
+   ]
+  },
+  "нормы о правах и дискриминации": {
+   "where": [
+    "info.js:67"
+   ]
+  },
+  "нужно принять условия и политику данных": {
+   "where": [
+    "tree.js:432"
+   ]
+  },
+  "нужны и регион, и цифра": {
+   "where": [
+    "tree.js:2960"
+   ]
+  },
+  "о чём говорим": {
+   "where": [
+    "dialogue.html:148"
+   ]
+  },
+  "о чём говорим · твоя стартовая позиция": {
+   "where": [
+    "dialogue.html:171"
+   ]
+  },
+  "обе части должны быть непустыми": {
+   "where": [
+    "tree.js:2394"
+   ]
+  },
+  "обновить": {
+   "where": [
+    "graph.html:181"
+   ]
+  },
+  "обозначения": {
+   "where": [
+    "tree.js:995",
+    "graph.html:195",
+    "graph.html:205"
+   ]
+  },
+  "обоснование": {
+   "where": [
+    "tree.js:2899"
+   ]
+  },
+  "обоснование (отозвано)": {
+   "where": [
+    "tree.js:2899"
+   ]
+  },
+  "обоснованность": {
+   "where": [
+    "tree.js:790"
+   ]
+  },
+  "обсуждение": {
+   "where": [
+    "graph.js:202",
+    "graph.js:318",
+    "graph.js:388",
+    "graph.js:501",
+    "opinion.js:161"
+   ]
+  },
+  "обсуждение целиком": {
+   "where": [
+    "opinion.js:159"
+   ]
+  },
+  "опиши, что пробовали": {
+   "where": [
+    "tree.js:3036"
+   ]
+  },
+  "опубликованное не редактируется": {
+   "where": [
+    "tree.js:1979"
+   ]
+  },
+  "опубликовать": {
+   "where": [
+    "tree.js:3696",
+    "tree.js:3757",
+    "tree.js:3782"
+   ]
+  },
+  "опубликовать без проверки": {
+   "where": [
+    "tree.js:2091"
+   ]
+  },
+  "опубликовать и связать как причину": {
+   "where": [
+    "tree.js:2472"
+   ]
+  },
+  "опубликовать оба": {
+   "where": [
+    "tree.js:2390"
+   ]
+  },
+  "опыт людей": {
+   "where": [
+    "info.js:63",
+    "tree.js:1759"
+   ]
+  },
+  "опыт людей — так было со мной или со знакомыми": {
+   "where": [
+    "info.js:568"
+   ]
+  },
+  "ослаблен": {
+   "where": [
+    "graph.js:33",
+    "tree.js:1049"
+   ]
+  },
+  "ослаблена": {
+   "where": [
+    "graph.js:270",
+    "tree.js:2884"
+   ]
+  },
+  "оспорено · {0}": {
+   "where": [
+    "tree.js:2889"
+   ]
+  },
+  "оспорить": {
+   "where": [
+    "tree.js:3917"
+   ]
+  },
+  "оставить у себя": {
+   "where": [
+    "tree.js:917"
+   ]
+  },
+  "осталось": {
+   "where": [
+    "profile.html:176"
+   ]
+  },
+  "осталось {0} ходов бюджета — продолжение накапливает транскрипт, итог пересчитается": {
+   "where": [
+    "dialogue.js:152"
+   ]
+  },
+  "осталось ходов: {0} — дальше только публиковать": {
+   "where": [
+    "tree.js:2223"
+   ]
+  },
+  "остров Мэн": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "острый вопрос к позиции:": {
+   "where": [
+    "tree.js:3920"
+   ]
+  },
+  "ответ": {
+   "where": [
+    "graph.js:412",
+    "graph.js:420",
+    "u.js:17"
+   ]
+  },
+  "ответ опубликован, но связать не вышло:": {
+   "where": [
+    "tree.js:3436"
+   ]
+  },
+  "ответ принят {0} из {1} спросивших · {2} ответ не устроил": {
+   "where": [
+    "opinion.js:516"
+   ]
+  },
+  "ответа": {
+   "where": [
+    "graph.js:420"
+   ]
+  },
+  "ответить": {
+   "where": [
+    "tree.js:2198",
+    "tree.js:2244"
+   ]
+  },
+  "ответить компаньону — или спросить его самому": {
+   "where": [
+    "tree.js:2194"
+   ]
+  },
+  "ответов": {
+   "where": [
+    "graph.js:420"
+   ]
+  },
+  "ответов {0}": {
+   "where": [
+    "graph.js:189"
+   ]
+  },
+  "ответов нет": {
+   "where": [
+    "graph.js:189",
+    "graph.js:409"
+   ]
+  },
+  "ответов пока нет": {
+   "where": [
+    "tree.js:3142"
+   ]
+  },
+  "ответов: {0}": {
+   "where": [
+    "tree.js:2736"
+   ]
+  },
+  "отвечает проблеме": {
+   "where": [
+    "tree.js:798"
+   ]
+  },
+  "отдалить": {
+   "where": [
+    "graph.html:178"
+   ]
+  },
+  "отдельная": {
+   "where": [
+    "tree.js:3887"
+   ]
+  },
+  "открыт {0} {1}": {
+   "where": [
+    "opinion.js:528"
+   ]
+  },
+  "открыт сегодня": {
+   "where": [
+    "opinion.js:528"
+   ]
+  },
+  "открыто": {
+   "where": [
+    "vote.js:74"
+   ]
+  },
+  "открытый вопрос": {
+   "where": [
+    "graph.js:38",
+    "graph.html:208"
+   ]
+  },
+  "открытых вопросов": {
+   "where": [
+    "graph.html:200"
+   ]
+  },
+  "открытых вопросов {0}": {
+   "where": [
+    "graph.js:187",
+    "graph.js:423"
+   ]
+  },
+  "открытых вопросов: {0}": {
+   "where": [
+    "graph.js:570"
+   ]
+  },
+  "открыть в дереве и ответить →": {
+   "where": [
+    "graph.js:540"
+   ]
+  },
+  "открыть ответ #{0}": {
+   "where": [
+    "tree.js:1235"
+   ]
+  },
+  "открыть позицию →": {
+   "where": [
+    "tree.js:3898"
+   ]
+  },
+  "открыть ту проблему": {
+   "where": [
+    "tree.js:2407"
+   ]
+  },
+  "отмена": {
+   "where": [
+    "tree.js:1740",
+    "tree.js:1937",
+    "tree.js:2501",
+    "tree.js:3718"
+   ]
+  },
+  "отметить": {
+   "where": [
+    "tree.js:2362"
+   ]
+  },
+  "отметка за/против": {
+   "where": [
+    "profile.js:178"
+   ]
+  },
+  "отметка на позиции": {
+   "where": [
+    "profile.js:178"
+   ]
+  },
+  "отмечено в форме": {
+   "where": [
+    "tree.js:2351",
+    "tree.js:2367"
+   ]
+  },
+  "отозвано": {
+   "where": [
+    "graph.js:322",
+    "tree.js:871",
+    "tree.js:2685"
+   ]
+  },
+  "отозвать": {
+   "where": [
+    "tree.js:1295"
+   ]
+  },
+  "отправить": {
+   "where": [
+    "tree.js:3179",
+    "tree.js:3371"
+   ]
+  },
+  "отправить как «{0}»": {
+   "where": [
+    "tree.js:2300"
+   ]
+  },
+  "отправить как есть": {
+   "where": [
+    "tree.js:2499"
+   ]
+  },
+  "отправлено — PoI оценивается в фоне…": {
+   "where": [
+    "tree.js:4021"
+   ]
+  },
+  "отправляю…": {
+   "where": [
+    "tree.js:388",
+    "tree.js:515"
+   ]
+  },
+  "охват проблемы": {
+   "where": [
+    "tree.js:806"
+   ]
+  },
+  "оценивается…": {
+   "where": [
+    "tree.js:1414"
+   ]
+  },
+  "оценка узла #{0} не удалась": {
+   "where": [
+    "tree.js:4039"
+   ]
+  },
+  "ошибка {0}": {
+   "where": [
+    "opinion.js:22",
+    "profile.js:273",
+    "reset.js:19",
+    "verify.js:19"
+   ]
+  },
+  "ошибка: {0}": {
+   "where": [
+    "tree.js:291",
+    "tree.js:1113",
+    "tree.js:1352",
+    "tree.js:1648",
+    "tree.js:1672"
+   ]
+  },
+  "пароли не совпадают": {
+   "where": [
+    "reset.js:28"
+   ]
+  },
+  "пароль: минимум 8 символов": {
+   "where": [
+    "reset.js:27"
+   ]
+  },
+  "первая запись": {
+   "where": [
+    "profile.html:208"
+   ]
+  },
+  "перед тем как связать, проверь: не совпадение ли это? нет ли третьей причины, которая порождает обе? не наоборот ли — не эта проблема порождает ту?": {
+   "where": [
+    "tree.js:2432"
+   ]
+  },
+  "перейти к узлу": {
+   "where": [
+    "tree.js:2316"
+   ]
+  },
+  "перейти к узлу в том обсуждении": {
+   "where": [
+    "tree.js:2316"
+   ]
+  },
+  "пересказ": {
+   "where": [
+    "graph.js:19",
+    "tree.js:773",
+    "tree.js:981",
+    "tree.js:2263",
+    "tree.js:3175"
+   ]
+  },
+  "пересказ источника: СМИ, юристы, помогающие организации": {
+   "where": [
+    "info.js:62"
+   ]
+  },
+  "письмо отправлено — проверьте почту и спам": {
+   "where": [
+    "tree.js:521"
+   ]
+  },
+  "по головам и по весу": {
+   "where": [
+    "create-vote.html:98"
+   ]
+  },
+  "по делу": {
+   "where": [
+    "tree.js:792"
+   ]
+  },
+  "поддержано · {0}": {
+   "where": [
+    "tree.js:2890"
+   ]
+  },
+  "подписать и опубликовать": {
+   "where": [
+    "tree.js:3965",
+    "tree.js:3979"
+   ]
+  },
+  "подсветка:": {
+   "where": [
+    "graph.html:206"
+   ]
+  },
+  "подтверждена": {
+   "where": [
+    "profile.js:250"
+   ]
+  },
+  "позиции собраны": {
+   "where": [
+    "tree.js:3868"
+   ]
+  },
+  "позиция": {
+   "where": [
+    "u.js:21",
+    "position.html:21"
+   ]
+  },
+  "позиция #{0}": {
+   "where": [
+    "tree.js:3911"
+   ]
+  },
+  "позиция «{0}»": {
+   "where": [
+    "tree.js:1137"
+   ]
+  },
+  "позиция, в которую вошёл довод": {
+   "where": [
+    "tree.js:1622"
+   ]
+  },
+  "поискать шире по каталогу": {
+   "where": [
+    "tree.js:2199"
+   ]
+  },
+  "пока нет записей — внеси первую попытку: где пробовали и чем кончилось": {
+   "where": [
+    "tree.js:2837"
+   ]
+  },
+  "пока ни одного": {
+   "where": [
+    "tree.js:2716",
+    "values.js:20"
+   ]
+  },
+  "пока ни одного — и это приглашение, а не недоделка": {
+   "where": [
+    "tree.js:2715"
+   ]
+  },
+  "пока ни с кем нет {0} общих отметок": {
+   "where": [
+    "tree.js:1210"
+   ]
+  },
+  "показаны {0} из {1} — уточните поиск": {
+   "where": [
+    "tree.js:1829"
+   ]
+  },
+  "показать ещё {0}": {
+   "where": [
+    "opinion.js:557"
+   ]
+  },
+  "показать отвечённые ({0})": {
+   "where": [
+    "tree.js:2732",
+    "tree.js:2741"
+   ]
+  },
+  "поправь текст и нажми «отправить» ещё раз — компаньон перечитает": {
+   "where": [
+    "tree.js:2487"
+   ]
+  },
+  "порождает (стрелка к следствию)": {
+   "where": [
+    "graph.html:196"
+   ]
+  },
+  "порождает{0}": {
+   "where": [
+    "graph.js:269"
+   ]
+  },
+  "порядок и закон": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "посев": {
+   "where": [
+    "tree.js:734"
+   ]
+  },
+  "последняя запись": {
+   "where": [
+    "profile.html:209"
+   ]
+  },
+  "потрачено": {
+   "where": [
+    "profile.html:177"
+   ]
+  },
+  "похожая позиция уже есть": {
+   "where": [
+    "tree.js:2327"
+   ]
+  },
+  "похоже, довод опирается на ценность «{0}»{1}": {
+   "where": [
+    "tree.js:2361"
+   ]
+  },
+  "похоже, здесь два вклада": {
+   "where": [
+    "tree.js:2376"
+   ]
+  },
+  "похоже, тип не совпадает.": {
+   "where": [
+    "tree.js:2294"
+   ]
+  },
+  "похоже, ты признаёшь часть довода": {
+   "where": [
+    "tree.js:2342"
+   ]
+  },
+  "похоже, это пока не проблема.": {
+   "where": [
+    "tree.js:2287"
+   ]
+  },
+  "похожие проблемы уже есть — может, сюда?": {
+   "where": [
+    "tree.js:3532"
+   ]
+  },
+  "почта": {
+   "where": [
+    "reset.html:59"
+   ]
+  },
+  "предлагает формулировку:": {
+   "where": [
+    "tree.js:2229"
+   ]
+  },
+  "предложение": {
+   "where": [
+    "graph.js:20",
+    "graph.js:28",
+    "profile.js:50",
+    "profile.js:52",
+    "tree.js:774"
+   ]
+  },
+  "предложение в реестр": {
+   "where": [
+    "profile.js:180"
+   ]
+  },
+  "предложить заново": {
+   "where": [
+    "tree.js:3938"
+   ]
+  },
+  "приблизить": {
+   "where": [
+    "graph.html:179"
+   ]
+  },
+  "привет, {0}": {
+   "where": [
+    "tree.js:458"
+   ]
+  },
+  "привёл сюда": {
+   "where": [
+    "opinion.js:581"
+   ]
+  },
+  "признали часть этого довода": {
+   "where": [
+    "tree.js:1230"
+   ]
+  },
+  "признаю часть этого довода": {
+   "where": [
+    "tree.js:3207"
+   ]
+  },
+  "признаёт": {
+   "where": [
+    "graph.js:321",
+    "tree.js:760",
+    "graph.html:210"
+   ]
+  },
+  "признаёт часть, не уточняя какую": {
+   "where": [
+    "tree.js:1240"
+   ]
+  },
+  "признаёт: {0}": {
+   "where": [
+    "graph.js:572"
+   ]
+  },
+  "признаёт: «{0}»": {
+   "where": [
+    "tree.js:1239"
+   ]
+  },
+  "примечание добавлено": {
+   "where": [
+    "tree.js:1324"
+   ]
+  },
+  "принесён сюда{0}": {
+   "where": [
+    "tree.js:2640"
+   ]
+  },
+  "природа и будущие поколения": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "проблема": {
+   "where": [
+    "graph.js:28",
+    "profile.js:49",
+    "tree.js:566",
+    "tree.js:782",
+    "tree.js:968"
+   ]
+  },
+  "проблема создана — заполни состояние ниже": {
+   "where": [
+    "tree.js:3748"
+   ]
+  },
+  "проблему": {
+   "where": [
+    "profile.js:64"
+   ]
+  },
+  "провал": {
+   "where": [
+    "tree.js:2757"
+   ]
+  },
+  "продолжение": {
+   "where": [
+    "u.js:17"
+   ]
+  },
+  "продуманы последствия": {
+   "where": [
+    "tree.js:802"
+   ]
+  },
+  "против": {
+   "where": [
+    "graph.js:18",
+    "profile.js:51",
+    "tree.js:773",
+    "tree.js:978",
+    "tree.js:1754"
+   ]
+  },
+  "профиль автора": {
+   "where": [
+    "tree.js:1401"
+   ]
+  },
+  "профиль и история голосований": {
+   "where": [
+    "tree.js:1401"
+   ]
+  },
+  "профиль и история голосований —": {
+   "where": [
+    "tree.js:903"
+   ]
+  },
+  "профиль —": {
+   "where": [
+    "tree.js:903"
+   ]
+  },
+  "прочитал, согласен": {
+   "where": [
+    "tree.js:278"
+   ]
+  },
+  "публикую…": {
+   "where": [
+    "tree.js:3969"
+   ]
+  },
+  "публичный профиль": {
+   "where": [
+    "profile.js:97"
+   ]
+  },
+  "работа с возражением": {
+   "where": [
+    "tree.js:789"
+   ]
+  },
+  "рабочее дерево — у аккаунта: войди, чтобы собирать своё": {
+   "where": [
+    "tree.js:563"
+   ]
+  },
+  "разбираю…": {
+   "where": [
+    "info.js:522"
+   ]
+  },
+  "разбор": {
+   "where": [
+    "graph.js:20",
+    "graph.js:29",
+    "profile.js:50",
+    "profile.js:53",
+    "tree.js:774"
+   ]
+  },
+  "разбор сейчас недоступен": {
+   "where": [
+    "tree.js:2087"
+   ]
+  },
+  "разбор уже атомизирован": {
+   "where": [
+    "tree.js:1678"
+   ]
+  },
+  "разбор уже был атомизирован — дубли не создаются": {
+   "where": [
+    "tree.js:1728"
+   ]
+  },
+  "развить": {
+   "where": [
+    "tree.js:3915"
+   ]
+  },
+  "расходитесь": {
+   "where": [
+    "tree.js:1203"
+   ]
+  },
+  "реакция учтена": {
+   "where": [
+    "tree.js:1964"
+   ]
+  },
+  "рефлексия (мин. 50): что сдвинуло или не сдвинуло позицию?": {
+   "where": [
+    "dialogue.html:207"
+   ]
+  },
+  "решение": {
+   "where": [
+    "u.js:21"
+   ]
+  },
+  "с твоего счёта — это самое дорогое действие в системе. Остаток виден в": {
+   "where": [
+    "dialogue.html:126"
+   ]
+  },
+  "самоуправление": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "сборка позиций…": {
+   "where": [
+    "tree.js:1579"
+   ]
+  },
+  "сведение|сведения|сведений": {
+   "where": [
+    "info.js:184"
+   ],
+   "plural": true
+  },
+  "сведения": {
+   "where": [
+    "info.html:22"
+   ]
+  },
+  "сведения не загрузились": {
+   "where": [
+    "tree.js:1785"
+   ]
+  },
+  "свобода выбора": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "связал: {0}": {
+   "where": [
+    "tree.js:2893"
+   ]
+  },
+  "связано: «{0}» → причина": {
+   "where": [
+    "tree.js:3432"
+   ]
+  },
+  "связь {0}": {
+   "where": [
+    "tree.js:2886"
+   ]
+  },
+  "связь ослаблена": {
+   "where": [
+    "graph.html:197"
+   ]
+  },
+  "связь проблем": {
+   "where": [
+    "profile.js:179"
+   ]
+  },
+  "сделать вывод": {
+   "where": [
+    "tree.js:3927",
+    "tree.js:3935"
+   ]
+  },
+  "сессия тренажёра": {
+   "where": [
+    "profile.js:180"
+   ]
+  },
+  "сильнее всего расходятся по": {
+   "where": [
+    "tree.js:1168"
+   ]
+  },
+  "сильно ослаблен": {
+   "where": [
+    "graph.js:33",
+    "tree.js:1049"
+   ]
+  },
+  "сильно ослаблена": {
+   "where": [
+    "graph.js:270",
+    "tree.js:2884"
+   ]
+  },
+  "сильные и слабые стороны своего мышления": {
+   "where": [
+    "dialogue.html:113"
+   ]
+  },
+  "скрыть отвечённые": {
+   "where": [
+    "tree.js:2740"
+   ]
+  },
+  "смешанная": {
+   "where": [
+    "tree.js:3886"
+   ]
+  },
+  "смешанно": {
+   "where": [
+    "tree.js:2756"
+   ]
+  },
+  "снять строку для всех — рамку проблемы правит любой участник": {
+   "where": [
+    "tree.js:2917"
+   ]
+  },
+  "снять строку масштаба для всех": {
+   "where": [
+    "tree.js:2918"
+   ]
+  },
+  "снять целиком": {
+   "where": [
+    "tree.js:1277"
+   ]
+  },
+  "собеседник": {
+   "where": [
+    "dialogue.js:84"
+   ]
+  },
+  "собеседник думает…": {
+   "where": [
+    "dialogue.html:176"
+   ]
+  },
+  "собрать позиции": {
+   "where": [
+    "tree.js:3861",
+    "tree.js:3870"
+   ]
+  },
+  "согласен": {
+   "where": [
+    "opinion.js:101"
+   ]
+  },
+  "создано атомов: {0}": {
+   "where": [
+    "tree.js:1729"
+   ]
+  },
+  "создать атомы": {
+   "where": [
+    "tree.js:1716",
+    "tree.js:1737"
+   ]
+  },
+  "создать голосование": {
+   "where": [
+    "create-vote.html:89"
+   ]
+  },
+  "создаю…": {
+   "where": [
+    "tree.js:1721",
+    "tree.js:3727"
+   ]
+  },
+  "сообщают": {
+   "where": [
+    "info.js:62",
+    "tree.js:1759"
+   ]
+  },
+  "сообщают — пересказ СМИ, юриста, организации (нужна ссылка)": {
+   "where": [
+    "info.js:569"
+   ]
+  },
+  "состояние сохранено": {
+   "where": [
+    "tree.js:3003"
+   ]
+  },
+  "сохранить": {
+   "where": [
+    "tree.js:1933"
+   ]
+  },
+  "сохранить состояние": {
+   "where": [
+    "tree.js:2989"
+   ]
+  },
+  "спам": {
+   "where": [
+    "antispam.js:20",
+    "antispam.js:29",
+    "antispam.js:36",
+    "info.js:98",
+    "info.js:145"
+   ]
+  },
+  "спасибо — согласие записано": {
+   "where": [
+    "tree.js:288"
+   ]
+  },
+  "список ценностей": {
+   "where": [
+    "tree.js:1121"
+   ]
+  },
+  "справедливость и равенство": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "спрашиваю": {
+   "where": [
+    "opinion.js:101"
+   ]
+  },
+  "спросили {0} · ни один ответ не принят большинством": {
+   "where": [
+    "opinion.js:517"
+   ]
+  },
+  "спутники: {0}": {
+   "where": [
+    "tree.js:3948"
+   ]
+  },
+  "средний PoI текста": {
+   "where": [
+    "u.html:104"
+   ]
+  },
+  "средний PoI текстов": {
+   "where": [
+    "profile.html:206"
+   ]
+  },
+  "ссылка на этот узел — клик копирует её": {
+   "where": [
+    "tree.js:1425"
+   ]
+  },
+  "ссылка скопирована: {0}": {
+   "where": [
+    "tree.js:1430"
+   ]
+  },
+  "сторона изменена": {
+   "where": [
+    "tree.js:1964"
+   ]
+  },
+  "страна|страны|стран": {
+   "where": [
+    "info.js:252"
+   ],
+   "plural": true
+  },
+  "строка внесена": {
+   "where": [
+    "tree.js:2970"
+   ]
+  },
+  "строка снята": {
+   "where": [
+    "tree.js:2924"
+   ]
+  },
+  "сходитесь": {
+   "where": [
+    "tree.js:1202"
+   ]
+  },
+  "считаю…": {
+   "where": [
+    "tree.js:1220"
+   ]
+  },
+  "так было с людьми — опирается на число подтверждений": {
+   "where": [
+    "info.js:63"
+   ]
+  },
+  "так же": {
+   "where": [
+    "info.js:123"
+   ]
+  },
+  "такая связь уже есть — твой ответ под ней": {
+   "where": [
+    "tree.js:3431"
+   ]
+  },
+  "твой голос": {
+   "where": [
+    "dialogue.html:150"
+   ]
+  },
+  "твой голос: {0} ({1})": {
+   "where": [
+    "dialogue.js:66"
+   ]
+  },
+  "твой текст опубликуется ответом здесь как обоснование связи; у той проблемы появится «следствие», у этой — «причина»": {
+   "where": [
+    "tree.js:2465"
+   ]
+  },
+  "твой текст станет ПОСТАНОВКОЙ новой проблемы — одной записью, без ответа здесь. Если он написан как ответ («согласен, но…»), перепиши его как описание вреда: кто страдает и в чём": {
+   "where": [
+    "tree.js:2466"
+   ]
+  },
+  "твоя отдельная позиция": {
+   "where": [
+    "tree.js:1622"
+   ]
+  },
+  "твоя отметка сейчас": {
+   "where": [
+    "tree.js:1897"
+   ]
+  },
+  "тезис": {
+   "where": [
+    "graph.js:29",
+    "graph.js:503",
+    "profile.js:49",
+    "tree.js:782",
+    "tree.js:971"
+   ]
+  },
+  "тезисов и ответов": {
+   "where": [
+    "u.html:102"
+   ]
+  },
+  "текст закона или официальное разъяснение ведомства": {
+   "where": [
+    "info.js:61"
+   ]
+  },
+  "терпимость и сосуществование": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "только что": {
+   "where": [
+    "tree.js:2143"
+   ]
+  },
+  "точность": {
+   "where": [
+    "tree.js:796"
+   ]
+  },
+  "тренажёр рассуждения": {
+   "where": [
+    "dialogue.html:99"
+   ]
+  },
+  "ты": {
+   "where": [
+    "dialogue.js:84",
+    "tree.js:2174"
+   ]
+  },
+  "ты ближе к группе {0}": {
+   "where": [
+    "tree.js:1188"
+   ]
+  },
+  "ты в этой позиции — её экран: карта позиций": {
+   "where": [
+    "tree.js:3405"
+   ]
+  },
+  "ты называешь причину этой проблемы": {
+   "where": [
+    "tree.js:2427"
+   ]
+  },
+  "ты это уже писал": {
+   "where": [
+    "tree.js:2310"
+   ]
+  },
+  "ты — это видно только тебе": {
+   "where": [
+    "tree.js:1181"
+   ]
+  },
+  "у этого обсуждения сведений пока нет": {
+   "where": [
+    "tree.js:1811"
+   ]
+  },
+  "убрано из дерева: {0} — в графе проблема осталась": {
+   "where": [
+    "tree.js:576"
+   ]
+  },
+  "убрать привязку к участку": {
+   "where": [
+    "tree.js:3297"
+   ]
+  },
+  "убрать у себя": {
+   "where": [
+    "tree.js:924"
+   ]
+  },
+  "убрать цитату — признание останется без уточнения": {
+   "where": [
+    "tree.js:3190"
+   ]
+  },
+  "уверенность": {
+   "where": [
+    "dialogue.html:158",
+    "dialogue.html:201"
+   ]
+  },
+  "увёл отсюда": {
+   "where": [
+    "opinion.js:581"
+   ]
+  },
+  "узел": {
+   "where": [
+    "tree.js:3744"
+   ]
+  },
+  "узел #{0} не найден": {
+   "where": [
+    "tree.js:671"
+   ]
+  },
+  "узлов в графе": {
+   "where": [
+    "profile.html:203"
+   ]
+  },
+  "укажи название": {
+   "where": [
+    "tree.js:3725",
+    "tree.js:3766"
+   ]
+  },
+  "укажи почту": {
+   "where": [
+    "tree.js:386"
+   ]
+  },
+  "условия и политику данных": {
+   "where": [
+    "index.html:538"
+   ]
+  },
+  "условия: {0}": {
+   "where": [
+    "tree.js:3068"
+   ]
+  },
+  "успех": {
+   "where": [
+    "tree.js:2756"
+   ]
+  },
+  "уступка": {
+   "where": [
+    "profile.js:179"
+   ]
+  },
+  "уточн.": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "уточнение": {
+   "where": [
+    "graph.js:18",
+    "profile.js:51",
+    "tree.js:773",
+    "tree.js:784",
+    "tree.js:979"
+   ]
+  },
+  "уточняю": {
+   "where": [
+    "opinion.js:101"
+   ]
+  },
+  "участник|участника|участников": {
+   "where": [
+    "tree.js:232"
+   ],
+   "plural": true
+  },
+  "факты отделены от догадок": {
+   "where": [
+    "tree.js:805"
+   ]
+  },
+  "финальная аргументация (мин. 100)": {
+   "where": [
+    "dialogue.html:198"
+   ]
+  },
+  "финальный голос": {
+   "where": [
+    "dialogue.html:193"
+   ]
+  },
+  "ход {0} · итог доступен с {1}": {
+   "where": [
+    "dialogue.js:90"
+   ]
+  },
+  "ход {0} из {1}": {
+   "where": [
+    "dialogue.js:90"
+   ]
+  },
+  "ходы кончились — публикуй или начни разговор заново": {
+   "where": [
+    "tree.js:2224"
+   ]
+  },
+  "ценности": {
+   "where": [
+    "values.html:54"
+   ]
+  },
+  "ценность обновлена": {
+   "where": [
+    "tree.js:1111"
+   ]
+  },
+  "ценность снята": {
+   "where": [
+    "tree.js:1111"
+   ]
+  },
+  "цепочка выше:": {
+   "where": [
+    "tree.js:2792"
+   ]
+  },
+  "цитата найдена на странице": {
+   "where": [
+    "tree.js:1776"
+   ]
+  },
+  "частично": {
+   "where": [
+    "tree.js:2756"
+   ]
+  },
+  "чаще всего совпадаешь с": {
+   "where": [
+    "tree.js:1207"
+   ]
+  },
+  "человек|человека|человек": {
+   "where": [
+    "opinion.js:50"
+   ],
+   "plural": true
+  },
+  "чем развить позицию?": {
+   "where": [
+    "tree.js:3916"
+   ]
+  },
+  "черновик": {
+   "where": [
+    "profile.js:26",
+    "vote.js:74"
+   ]
+  },
+  "черновик восстановлен · {0}": {
+   "where": [
+    "tree.js:3252"
+   ]
+  },
+  "черновик проблемы восстановлен · {0}": {
+   "where": [
+    "tree.js:3559"
+   ]
+  },
+  "честность к обеим сторонам": {
+   "where": [
+    "tree.js:803"
+   ]
+  },
+  "что тебя переубедило (необязательно)": {
+   "where": [
+    "tree.js:1927"
+   ]
+  },
+  "эта проблема порождает: {0}": {
+   "where": [
+    "tree.js:859"
+   ]
+  },
+  "это ИИ-композиция пула, включающая твой довод. Если она искажает твою мысль — вынеси довод в отдельную позицию (дословно).": {
+   "where": [
+    "tree.js:1637"
+   ]
+  },
+  "это вы ·": {
+   "where": [
+    "u.html:94"
+   ]
+  },
+  "это моя позиция": {
+   "where": [
+    "tree.js:2331"
+   ]
+  },
+  "это тянет на отдельную проблему": {
+   "where": [
+    "tree.js:2415"
+   ]
+  },
+  "это уже есть в обсуждении": {
+   "where": [
+    "tree.js:2327"
+   ]
+  },
+  "это уже сказано в обсуждении": {
+   "where": [
+    "tree.js:2310"
+   ]
+  },
+  "этот разбор уже разбит на атомы": {
+   "where": [
+    "tree.js:1680"
+   ]
+  },
+  "эту проблему порождает: {0}": {
+   "where": [
+    "tree.js:858"
+   ]
+  },
+  "ясность": {
+   "where": [
+    "tree.js:787"
+   ]
+  },
+  "— (ИИ недоступен, оценки не будет)": {
+   "where": [
+    "tree.js:1413"
+   ]
+  },
+  "— (атом разбора, живёт реакциями)": {
+   "where": [
+    "tree.js:1410"
+   ]
+  },
+  "— (посевной довод, PoI не считался)": {
+   "where": [
+    "tree.js:1412"
+   ]
+  },
+  "— (проблема не оценивается: у неё состояние)": {
+   "where": [
+    "tree.js:1409"
+   ]
+  },
+  "— (служебная публикация платформы)": {
+   "where": [
+    "tree.js:1411"
+   ]
+  },
+  "— вставлено в черновик": {
+   "where": [
+    "tree.js:2234"
+   ]
+  },
+  "— даёт вес голоса": {
+   "where": [
+    "vote.html:142"
+   ]
+  },
+  "— для всех, без страны": {
+   "where": [
+    "info.js:570"
+   ]
+  },
+  "— загрузка тем… —": {
+   "where": [
+    "create-vote.html:108"
+   ]
+  },
+  "— направление —": {
+   "where": [
+    "tree.js:3610"
+   ]
+  },
+  "— подветвь необязательна —": {
+   "where": [
+    "tree.js:3657"
+   ]
+  },
+  "— пройди подготовку с ИИ, чтобы поднять вес (без неё голос весит 1)": {
+   "where": [
+    "vote.js:155"
+   ]
+  },
+  "— что уже получается и что стоит подтянуть.": {
+   "where": [
+    "dialogue.html:114"
+   ]
+  },
+  "← Дерево": {
+   "where": [
+    "graph.html:168",
+    "info.html:25",
+    "opinion.html:24",
+    "position.html:24",
+    "values.html:57"
+   ]
+  },
+  "← К доводу": {
+   "where": [
+    "info.js:228"
+   ]
+  },
+  "← К обсуждению": {
+   "where": [
+    "info.js:228"
+   ]
+  },
+  "← Карта проблем": {
+   "where": [
+    "graph.js:559"
+   ]
+  },
+  "← Уже есть аккаунт? Войти": {
+   "where": [
+    "index.html:563"
+   ]
+  },
+  "← вернуться в диалог": {
+   "where": [
+    "dialogue.html:213"
+   ]
+  },
+  "← к обсуждениям": {
+   "where": [
+    "create-vote.html:92",
+    "dialogue.html:103",
+    "profile.html:133",
+    "reset.html:63",
+    "verify.html:50"
+   ]
+  },
+  "← ко всем голосованиям": {
+   "where": [
+    "vote.html:134"
+   ]
+  },
+  "↑ к дереву": {
+   "where": [
+    "tree.js:1358"
+   ]
+  },
+  "↑ причина": {
+   "where": [
+    "info.js:204"
+   ]
+  },
+  "↑ причина:": {
+   "where": [
+    "tree.js:857"
+   ]
+  },
+  "↑ что поднимет балл: {0}": {
+   "where": [
+    "dialogue.js:140"
+   ]
+  },
+  "→ есть вывод:": {
+   "where": [
+    "tree.js:3905"
+   ]
+  },
+  "↓ порождает": {
+   "where": [
+    "info.js:204"
+   ]
+  },
+  "↓ порождает:": {
+   "where": [
+    "tree.js:857"
+   ]
+  },
+  "↻ Обновить": {
+   "where": [
+    "index.html:508"
+   ]
+  },
+  "▲ {0} согласны": {
+   "where": [
+    "tree.js:1905"
+   ]
+  },
+  "▲ согласен": {
+   "where": [
+    "tree.js:1480"
+   ]
+  },
+  "▸ ещё {0}…": {
+   "where": [
+    "tree.js:948"
+   ]
+  },
+  "▼ {0} не согласны": {
+   "where": [
+    "tree.js:1908"
+   ]
+  },
+  "▼ не согласен": {
+   "where": [
+    "tree.js:1481"
+   ]
+  },
+  "⚔ оспаривает:": {
+   "where": [
+    "tree.js:3904"
+   ]
+  },
+  "⚔ оспорена:": {
+   "where": [
+    "tree.js:3905"
+   ]
+  },
+  "⚛ предложить атомизацию": {
+   "where": [
+    "tree.js:1664",
+    "tree.js:1673"
+   ]
+  },
+  "⚛ предложить заново": {
+   "where": [
+    "tree.js:1676"
+   ]
+  },
+  "✍ вывод подписал: {0}": {
+   "where": [
+    "tree.js:3893"
+   ]
+  },
+  "✎ править состояние": {
+   "where": [
+    "tree.js:2854"
+   ]
+  },
+  "✓ Голос учтён, вес <span class=\"weight-badge\">{0}</span>. Спасибо!": {
+   "where": [
+    "vote.js:194"
+   ]
+  },
+  "✓ в дереве": {
+   "where": [
+    "map-view.js:85"
+   ]
+  },
+  "✦ вывод из:": {
+   "where": [
+    "tree.js:3904"
+   ]
+  },
+  "＋ сослаться на сведение": {
+   "where": [
+    "tree.js:1793"
+   ]
+  },
+  "💡 Подсказки: вкл": {
+   "where": [
+    "tree.js:104",
+    "index.html:507"
+   ]
+  },
+  "💡 Подсказки: выкл": {
+   "where": [
+    "tree.js:104"
+   ]
+  }
+ },
+ "server": {
+  "kind: node или fact": {
+   "where": [
+    "app/main.py:4737"
+   ]
+  },
+  "{0} — текст уже держит чужое рассуждение": {
+   "where": [
+    "app/db.py:1286",
+    "app/db.py:1314"
+   ]
+  },
+  "«Сообщают» — пересказ источника: нужна ссылка на него": {
+   "where": [
+    "app/info_db.py:425"
+   ]
+  },
+  "«за» и так согласие — уступка не нужна": {
+   "where": [
+    "app/main.py:2143"
+   ]
+  },
+  "«не доказывает» целится в участок — нужен якорь": {
+   "where": [
+    "app/main.py:2134"
+   ]
+  },
+  "Ваше сведение отмечают другие люди": {
+   "where": [
+    "app/info_db.py:562"
+   ]
+  },
+  "Восстановление доступа": {
+   "where": [
+    "app/mail.py:218"
+   ]
+  },
+  "Восстановление доступа — Noosphere": {
+   "where": [
+    "app/mail.py:217"
+   ]
+  },
+  "Десять доводов": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Десять доводов или вопросов в графе": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Довод отозван автором.": {
+   "where": [
+    "app/main.py:4227"
+   ]
+  },
+  "Если вы этого не запрашивали — просто не отвечайте на письмо, ничего не произойдёт.": {
+   "where": [
+    "app/mail.py:141"
+   ]
+  },
+  "Если это были вы и забыли пароль:": {
+   "where": [
+    "app/mail.py:285"
+   ]
+  },
+  "Если это вы — подтвердите смену письмом, которое ушло на новый адрес.": {
+   "where": [
+    "app/mail.py:208"
+   ]
+  },
+  "Если это не вы, смените пароль: пока новый адрес не подтверждён, аккаунт остаётся за этим ящиком.": {
+   "where": [
+    "app/mail.py:210"
+   ]
+  },
+  "Завести проблему, которой здесь ещё нет": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Задать новый пароль": {
+   "where": [
+    "app/mail.py:220",
+    "app/mail.py:286"
+   ]
+  },
+  "Запрошена смена адреса": {
+   "where": [
+    "app/mail.py:205"
+   ]
+  },
+  "Запрошена смена адреса — Noosphere": {
+   "where": [
+    "app/mail.py:204"
+   ]
+  },
+  "Здоровье": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "ИИ-бюджет аккаунта исчерпан — напиши, пополним": {
+   "where": [
+    "app/main.py:696"
+   ]
+  },
+  "Кто-то (надеемся, вы) меняет адрес аккаунта в Noosphere на этот.": {
+   "where": [
+    "app/mail.py:193"
+   ]
+  },
+  "Кто-то другой ответил на твой довод": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Кто-то запросил сброс пароля для этого адреса.": {
+   "where": [
+    "app/mail.py:219"
+   ]
+  },
+  "Культура": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Медиа": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "На этот адрес уже зарегистрирован аккаунт, и только что кто-то пробовал зарегистрироваться заново. Новый аккаунт <b>создан не был</b>.": {
+   "where": [
+    "app/mail.py:283"
+   ]
+  },
+  "Напишите вопрос хотя бы в несколько слов": {
+   "where": [
+    "app/main.py:4681"
+   ]
+  },
+  "Напишите хотя бы пару предложений": {
+   "where": [
+    "app/main.py:4595"
+   ]
+  },
+  "Наука": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Не больше {0} отметок в сутки. Продолжить можно завтра.": {
+   "where": [
+    "app/info_db.py:578"
+   ]
+  },
+  "Не больше {0} сведений в сутки. Продолжить можно завтра.": {
+   "where": [
+    "app/info_db.py:462"
+   ]
+  },
+  "Новый адрес": {
+   "where": [
+    "app/mail.py:192"
+   ]
+  },
+  "Норма — это текст закона или ведомства: нужна ссылка и дословная выдержка": {
+   "where": [
+    "app/info_db.py:423"
+   ]
+  },
+  "Нужно короткое утверждение — что именно известно": {
+   "where": [
+    "app/info_db.py:408"
+   ]
+  },
+  "Общество": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Опыт людей всегда в какой-то стране — выберите страну": {
+   "where": [
+    "app/info_db.py:405"
+   ]
+  },
+  "Ответить в чужой ветке или начать свою": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Отмечают только опыт людей — у закона и сообщений источника подтверждать «у меня так же» нечего": {
+   "where": [
+    "app/info_db.py:567"
+   ]
+  },
+  "Первая своя проблема": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Первая связь проблем": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Первая уступка": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Первый голос": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Первый довод": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "По этому вопросу сведений пока нет. Если знаете ответ — добавьте сведение.": {
+   "where": [
+    "app/info_ai.py:181"
+   ]
+  },
+  "Под твоей проблемой пять доводов от других людей": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Подтвердите адрес": {
+   "where": [
+    "app/mail.py:179"
+   ]
+  },
+  "Подтвердите адрес — Noosphere": {
+   "where": [
+    "app/mail.py:178"
+   ]
+  },
+  "Подтвердите новый адрес — Noosphere": {
+   "where": [
+    "app/mail.py:191"
+   ]
+  },
+  "Подтвердить адрес": {
+   "where": [
+    "app/mail.py:182"
+   ]
+  },
+  "Подтвердить новый адрес": {
+   "where": [
+    "app/mail.py:194"
+   ]
+  },
+  "Пока ссылка не открыта, аккаунт остаётся на прежнем адресе. Ссылка действует 48 часов.": {
+   "where": [
+    "app/mail.py:195"
+   ]
+  },
+  "Показать, что одна проблема порождает другую": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Политика": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Похожее сведение уже есть: #с{0}. Если это то же самое — отметьте его «у меня так же». Если ваше о другом — опубликуйте всё равно.": {
+   "where": [
+    "app/main.py:4623"
+   ]
+  },
+  "Пошло обсуждение": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Появляться и работать пять дней кряду": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Признать часть довода, с которым споришь": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Проголосовать в любом голосовании": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Пройден тренажёр": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Пять дней подряд": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Раздел — хотя бы пара слов": {
+   "where": [
+    "app/info_db.py:392"
+   ]
+  },
+  "Разобрать один вопрос в разговоре с ИИ": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "С вашего аккаунта запросили смену адреса на <b>{0}</b>.": {
+   "where": [
+    "app/mail.py:206"
+   ]
+  },
+  "Снять сведение может только тот, кто его внёс": {
+   "where": [
+    "app/info_db.py:542"
+   ]
+  },
+  "Спорт": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Ссылка действует 48 часов и сработает один раз.": {
+   "where": [
+    "app/mail.py:221"
+   ]
+  },
+  "Ссылка действует 48 часов. Если кнопка не работает, откройте:": {
+   "where": [
+    "app/mail.py:183"
+   ]
+  },
+  "Ссылка не похожа на адрес страницы — проверьте её": {
+   "where": [
+    "app/info_db.py:419",
+    "app/main.py:4598"
+   ]
+  },
+  "Такого вида сведения нет — выберите из списка": {
+   "where": [
+    "app/info_db.py:395"
+   ]
+  },
+  "Такого обсуждения нет": {
+   "where": [
+    "app/info_db.py:453",
+    "app/info_db.py:499"
+   ]
+  },
+  "Такого сведения нет — возможно, его сняли": {
+   "where": [
+    "app/info_db.py:540",
+    "app/info_db.py:560",
+    "app/main.py:4555"
+   ]
+  },
+  "Такой страны нет в списке": {
+   "where": [
+    "app/info_db.py:802"
+   ]
+  },
+  "Такой страны нет в списке — выберите из списка": {
+   "where": [
+    "app/info_db.py:398"
+   ]
+  },
+  "Тебе ответили": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Технологии": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "У вас уже есть аккаунт": {
+   "where": [
+    "app/mail.py:282"
+   ]
+  },
+  "У вас уже есть аккаунт — Noosphere": {
+   "where": [
+    "app/mail.py:281"
+   ]
+  },
+  "Указан город — выберите и страну": {
+   "where": [
+    "app/info_db.py:401"
+   ]
+  },
+  "Философия": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Числа — это аккаунты, а не проверенные люди: верификации пока нет.": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Читать Noosphere можно сразу. Чтобы <b>публиковать и голосовать</b>, подтвердите, что адрес ваш.": {
+   "where": [
+    "app/mail.py:180"
+   ]
+  },
+  "Экология": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Экономика": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "Энергетика": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "адрес не подтверждён — откройте ссылку из письма": {
+   "where": [
+    "app/main.py:832"
+   ]
+  },
+  "аккаунт {0} не найден": {
+   "where": [
+    "app/main.py:2279",
+    "app/main.py:2290"
+   ]
+  },
+  "аргументация ≥100 символов, рефлексия ≥50": {
+   "where": [
+    "app/main.py:3431"
+   ]
+  },
+  "аргументация: минимум 100 символов": {
+   "where": [
+    "app/main.py:3351"
+   ]
+  },
+  "атомизация не удалась: {0}": {
+   "where": [
+    "app/main.py:4077"
+   ]
+  },
+  "атомизация применима только к исследованию": {
+   "where": [
+    "app/main.py:4061"
+   ]
+  },
+  "атомизировать разбор может только его автор": {
+   "where": [
+    "app/main.py:4063"
+   ]
+  },
+  "безопасность": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "благосостояние": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "бюджет ходов исчерпан": {
+   "where": [
+    "app/main.py:3458"
+   ]
+  },
+  "бюджет ходов исчерпан — можно завершать": {
+   "where": [
+    "app/main.py:3100"
+   ]
+  },
+  "бюджет ходов исчерпан — подведи итог": {
+   "where": [
+    "app/main.py:3377"
+   ]
+  },
+  "в дерево кладётся проблема, а не узел внутри неё": {
+   "where": [
+    "app/main.py:1466"
+   ]
+  },
+  "в обсуждении «{0}»": {
+   "where": [
+    "app/main.py:4231"
+   ]
+  },
+  "вариант — одна формулировка, до 300 символов": {
+   "where": [
+    "app/main.py:2979"
+   ]
+  },
+  "вывод не может быть пустым": {
+   "where": [
+    "app/main.py:2752"
+   ]
+  },
+  "выйти из позиции может только автор довода": {
+   "where": [
+    "app/main.py:2840"
+   ]
+  },
+  "высказывание уже отозвано": {
+   "where": [
+    "app/db.py:1352"
+   ]
+  },
+  "голосование ещё не открыто": {
+   "where": [
+    "app/main.py:3194"
+   ]
+  },
+  "голосование не открыто": {
+   "where": [
+    "app/main.py:3073",
+    "app/main.py:3167",
+    "app/main.py:3207"
+   ]
+  },
+  "голосование привязывается к корню обсуждения": {
+   "where": [
+    "app/main.py:2939"
+   ]
+  },
+  "дев-инструмент отключён (DEV_TOOLS=1 включает)": {
+   "where": [
+    "app/main.py:285"
+   ]
+  },
+  "диалог не в активной фазе": {
+   "where": [
+    "app/main.py:3371",
+    "app/main.py:3396"
+   ]
+  },
+  "диалог не готов к подведению итога": {
+   "where": [
+    "app/main.py:3422"
+   ]
+  },
+  "диалог не найден": {
+   "where": [
+    "app/main.py:3232"
+   ]
+  },
+  "диалог не начат": {
+   "where": [
+    "app/main.py:3210",
+    "app/main.py:3344"
+   ]
+  },
+  "довод уже вынесен в собственную позицию": {
+   "where": [
+    "app/main.py:2847"
+   ]
+  },
+  "доска собирается для корня обсуждения": {
+   "where": [
+    "app/main.py:1945"
+   ]
+  },
+  "достаток, работа, развитие": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "другое": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "если аккаунт с такой почтой есть, ссылка отправлена": {
+   "where": [
+    "app/main.py:861"
+   ]
+  },
+  "жить рядом с теми, кто думает иначе": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "забота о людях": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "закрыть голосование может только его автор": {
+   "where": [
+    "app/main.py:3048"
+   ]
+  },
+  "закрыть можно только открытое голосование": {
+   "where": [
+    "app/main.py:3051"
+   ]
+  },
+  "записи реестра не существует": {
+   "where": [
+    "app/db.py:4338",
+    "app/db.py:4365"
+   ]
+  },
+  "запись реестра {0} не найдена": {
+   "where": [
+    "app/main.py:1735",
+    "app/main.py:1753"
+   ]
+  },
+  "запись уже отозвана": {
+   "where": [
+    "app/db.py:4369"
+   ]
+  },
+  "защищённость жизни, здоровья, страны": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "идентичность и традиция": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "из позиции выходит только довод": {
+   "where": [
+    "app/main.py:2842"
+   ]
+  },
+  "имя длиннее 64 символов": {
+   "where": [
+    "app/main.py:971"
+   ]
+  },
+  "имя изменено": {
+   "where": [
+    "app/main.py:973"
+   ]
+  },
+  "имя не может быть пустым": {
+   "where": [
+    "app/main.py:969"
+   ]
+  },
+  "к своему узлу присоединяться незачем": {
+   "where": [
+    "app/opinion_db.py:654"
+   ]
+  },
+  "каждый атом: непустой текст и тип argument/question/detail/proposal": {
+   "where": [
+    "app/main.py:4097"
+   ]
+  },
+  "компаньон не ответил, попробуй ещё раз: {0}": {
+   "where": [
+    "app/main.py:4023"
+   ]
+  },
+  "логин занят": {
+   "where": [
+    "app/main.py:789"
+   ]
+  },
+  "логин: 3–32 символа, латиница/цифры/подчёркивание": {
+   "where": [
+    "app/main.py:753"
+   ]
+  },
+  "минимум {0} содержательных ходов до подведения итога (сейчас {1})": {
+   "where": [
+    "app/main.py:3424"
+   ]
+  },
+  "модель вернула не объект": {
+   "where": [
+    "app/info_ai.py:172"
+   ]
+  },
+  "на аккаунте нет адреса почты": {
+   "where": [
+    "app/main.py:1111"
+   ]
+  },
+  "навигатор недоступен: {0}": {
+   "where": [
+    "app/main.py:3200"
+   ]
+  },
+  "не больше {0} ИИ-запросов в минуту — подожди немного": {
+   "where": [
+    "app/main.py:630"
+   ]
+  },
+  "не больше двух своих вариантов на одно голосование": {
+   "where": [
+    "app/main.py:2984"
+   ]
+  },
+  "не выбрано ни одного варианта": {
+   "where": [
+    "app/main.py:3169"
+   ]
+  },
+  "не ложится ни в один пункт": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "не удалось собрать позиции: {0}": {
+   "where": [
+    "app/main.py:2654"
+   ]
+  },
+  "неверный логин или пароль": {
+   "where": [
+    "app/main.py:827"
+   ]
+  },
+  "неизвестная география: {0}": {
+   "where": [
+    "app/main.py:1714"
+   ]
+  },
+  "неизвестное направление: {0}": {
+   "where": [
+    "app/taxonomy.py:233"
+   ]
+  },
+  "неизвестные варианты: {0}": {
+   "where": [
+    "app/main.py:3173"
+   ]
+  },
+  "неизвестный ответ": {
+   "where": [
+    "app/opinion_db.py:574"
+   ]
+  },
+  "неизвестный статус сверки": {
+   "where": [
+    "app/info_db.py:523"
+   ]
+  },
+  "некорректные vote/confidence": {
+   "where": [
+    "app/main.py:3349",
+    "app/main.py:3429"
+   ]
+  },
+  "нельзя снять домашнюю принадлежность или её нет": {
+   "where": [
+    "app/main.py:1915"
+   ]
+  },
+  "нет активного предложения информации": {
+   "where": [
+    "app/main.py:3120"
+   ]
+  },
+  "нет ожидающего предложения информации": {
+   "where": [
+    "app/main.py:3401"
+   ]
+  },
+  "нет такого автора": {
+   "where": [
+    "app/main.py:3519",
+    "app/main.py:3538"
+   ]
+  },
+  "нет такого участника": {
+   "where": [
+    "app/main.py:2309"
+   ]
+  },
+  "новой проблеме-причине нужны заголовок и постановка (или cause_id существующей)": {
+   "where": [
+    "app/main.py:1655"
+   ]
+  },
+  "новый пароль совпадает с текущим": {
+   "where": [
+    "app/main.py:986"
+   ]
+  },
+  "нужен верный заголовок X-Admin-Token (ADMIN_TOKEN в .env)": {
+   "where": [
+    "app/main.py:296"
+   ]
+  },
+  "нужен вход": {
+   "where": [
+    "app/main.py:1126"
+   ]
+  },
+  "нужен вход или логин с паролем": {
+   "where": [
+    "app/main.py:1106"
+   ]
+  },
+  "нужен действующий код приглашения": {
+   "where": [
+    "app/main.py:783"
+   ]
+  },
+  "нужен текст своего варианта": {
+   "where": [
+    "app/main.py:2977"
+   ]
+  },
+  "нужна почта — по ней восстанавливается доступ": {
+   "where": [
+    "app/main.py:765"
+   ]
+  },
+  "нужно минимум {0} ходов, сейчас {1}": {
+   "where": [
+    "app/main.py:3148"
+   ]
+  },
+  "нужно описать, что пробовали (поле what)": {
+   "where": [
+    "app/main.py:1710"
+   ]
+  },
+  "нужно от 1 до 24 атомов": {
+   "where": [
+    "app/main.py:4094"
+   ]
+  },
+  "нужно принять условия и политику данных": {
+   "where": [
+    "app/main.py:759"
+   ]
+  },
+  "нужны и регион, и цифра": {
+   "where": [
+    "app/main.py:1685"
+   ]
+  },
+  "обоснование должно стоять в обсуждении следствия": {
+   "where": [
+    "app/main.py:1647"
+   ]
+  },
+  "обсуждение {0} не найдено": {
+   "where": [
+    "app/main.py:1943",
+    "app/main.py:2642"
+   ]
+  },
+  "обсуждения нет": {
+   "where": [
+    "app/main.py:4410",
+    "app/opinion_db.py:1114"
+   ]
+  },
+  "общий ИИ-бюджет инстанса исчерпан — ИИ-функции временно отключены, напиши Alex": {
+   "where": [
+    "app/main.py:692"
+   ]
+  },
+  "одинаковые права и правила для всех": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "одноразовые почтовые ящики не подходят — по этой почте восстанавливается доступ": {
+   "where": [
+    "app/main.py:769"
+   ]
+  },
+  "отказ: в базе {0} зарегистрированных аккаунтов. wipe() удалит их вместе со всеми текстами и оценками. Если это действительно нужно — NOOSPHERE_ALLOW_WIPE=1.": {
+   "where": [
+    "app/db.py:1061"
+   ]
+  },
+  "открыть голосование может только его автор": {
+   "where": [
+    "app/main.py:3006"
+   ]
+  },
+  "отметка: same или differs": {
+   "where": [
+    "app/info_db.py:550"
+   ]
+  },
+  "отозвать высказывание может только его автор": {
+   "where": [
+    "app/db.py:1350"
+   ]
+  },
+  "отозвать запись может только её автор": {
+   "where": [
+    "app/db.py:4367"
+   ]
+  },
+  "оценка не удалась, попробуй ещё раз: {0}": {
+   "where": [
+    "app/main.py:3441"
+   ]
+  },
+  "пароль изменён, другие сессии закрыты": {
+   "where": [
+    "app/main.py:990"
+   ]
+  },
+  "пароль не подходит": {
+   "where": [
+    "app/main.py:1002"
+   ]
+  },
+  "пароль: минимум 8 символов": {
+   "where": [
+    "app/main.py:757",
+    "app/main.py:888",
+    "app/main.py:984"
+   ]
+  },
+  "письмо ушло на новый адрес — смена произойдёт после перехода по ссылке": {
+   "where": [
+    "app/main.py:1026"
+   ]
+  },
+  "по записи уже заявлена атрибуция — факт держит чужое рассуждение": {
+   "where": [
+    "app/db.py:4346"
+   ]
+  },
+  "подветвь {0} не принадлежит направлению {1}": {
+   "where": [
+    "app/taxonomy.py:235"
+   ]
+  },
+  "подтвердите адрес почты — публиковать можно после этого": {
+   "where": [
+    "app/main.py:569"
+   ]
+  },
+  "позиции нет": {
+   "where": [
+    "app/main.py:4325",
+    "app/opinion_db.py:1193"
+   ]
+  },
+  "позиции только что пересобирали — подожди минуту": {
+   "where": [
+    "app/main.py:2647"
+   ]
+  },
+  "позиция слита или расколота — выберите её часть": {
+   "where": [
+    "app/opinion_db.py:546"
+   ]
+  },
+  "помочь слабым, не навредить": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "порядок и закон": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "правила соблюдаются, государство работает": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "право людей решать самим": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "пре-позиция уже зафиксирована": {
+   "where": [
+    "app/main.py:3346"
+   ]
+  },
+  "предложить свой вариант можно в открытом голосовании": {
+   "where": [
+    "app/main.py:2973"
+   ]
+  },
+  "признанной цитаты нет в тексте, на который отвечаешь": {
+   "where": [
+    "app/main.py:2146"
+   ]
+  },
+  "примечание к своему высказыванию добавляет только автор": {
+   "where": [
+    "app/db.py:1407"
+   ]
+  },
+  "принимает ответ тот, кто спрашивал: сначала «у меня тот же вопрос»": {
+   "where": [
+    "app/opinion_db.py:681"
+   ]
+  },
+  "принять ответ можно только на вопрос": {
+   "where": [
+    "app/opinion_db.py:679"
+   ]
+  },
+  "природа и будущие поколения": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "причины и следствия — только у проблем": {
+   "where": [
+    "app/main.py:1630"
+   ]
+  },
+  "проблема {0} не найдена": {
+   "where": [
+    "app/main.py:1464",
+    "app/main.py:1521",
+    "app/main.py:1571",
+    "app/main.py:1593",
+    "app/main.py:1901"
+   ]
+  },
+  "проблема не может быть причиной самой себя": {
+   "where": [
+    "app/db.py:4075",
+    "app/main.py:1633"
+   ]
+  },
+  "проблема — это корень обсуждения, не узел внутри": {
+   "where": [
+    "app/main.py:1573"
+   ]
+  },
+  "проверка «я не робот» не прошла — обновите страницу": {
+   "where": [
+    "app/main.py:773"
+   ]
+  },
+  "продолжать можно после подведённого итога": {
+   "where": [
+    "app/main.py:3456"
+   ]
+  },
+  "прошёл час — высказывание зафиксировано; его можно отозвать или дополнить примечанием": {
+   "where": [
+    "app/db.py:1281",
+    "app/db.py:1309"
+   ]
+  },
+  "прошёл час — запись зафиксирована, её можно отозвать": {
+   "where": [
+    "app/db.py:4342"
+   ]
+  },
+  "пустая атрибуция": {
+   "where": [
+    "app/main.py:1755"
+   ]
+  },
+  "пустое примечание": {
+   "where": [
+    "app/main.py:1857"
+   ]
+  },
+  "пустое сообщение": {
+   "where": [
+    "app/main.py:3095",
+    "app/main.py:3373"
+   ]
+  },
+  "пустой вопрос": {
+   "where": [
+    "app/main.py:3191"
+   ]
+  },
+  "пустой вопрос голосования": {
+   "where": [
+    "app/main.py:2936"
+   ]
+  },
+  "пустой ключ": {
+   "where": [
+    "app/main.py:3536"
+   ]
+  },
+  "пустой текст": {
+   "where": [
+    "app/main.py:4405"
+   ]
+  },
+  "пустой черновик": {
+   "where": [
+    "app/main.py:3990"
+   ]
+  },
+  "разговор дошёл до потолка в {0} ходов — публикуй или начни заново": {
+   "where": [
+    "app/main.py:3996"
+   ]
+  },
+  "раскалывать можно только живую позицию": {
+   "where": [
+    "app/opinion_db.py:848"
+   ]
+  },
+  "раскол — это хотя бы две части": {
+   "where": [
+    "app/opinion_db.py:843"
+   ]
+  },
+  "рубрика ставится только корню обсуждения": {
+   "where": [
+    "app/main.py:1523"
+   ]
+  },
+  "самоуправление": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "свобода выбора": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "связать может автор ответа-обоснования": {
+   "where": [
+    "app/main.py:1644"
+   ]
+  },
+  "сливать можно две разные позиции одного обсуждения": {
+   "where": [
+    "app/opinion_db.py:811"
+   ]
+  },
+  "слитую или расколотую позицию не сливают": {
+   "where": [
+    "app/opinion_db.py:813"
+   ]
+  },
+  "слишком много голосований за час — подожди": {
+   "where": [
+    "app/main.py:2941"
+   ]
+  },
+  "слишком много попыток — подожди минуту": {
+   "where": [
+    "app/main.py:651"
+   ]
+  },
+  "служебный аккаунт платформы не пользуется ИИ": {
+   "where": [
+    "app/main.py:669"
+   ]
+  },
+  "смещения якоря вне текста цели": {
+   "where": [
+    "app/main.py:2126"
+   ]
+  },
+  "сначала ответь на предложение информации": {
+   "where": [
+    "app/main.py:3098",
+    "app/main.py:3375"
+   ]
+  },
+  "снять высказывание может только его автор": {
+   "where": [
+    "app/db.py:1278",
+    "app/db.py:1307"
+   ]
+  },
+  "снять запись может только её автор": {
+   "where": [
+    "app/db.py:4340"
+   ]
+  },
+  "собеседник недоступен: {0}": {
+   "where": [
+    "app/main.py:3082",
+    "app/main.py:3107",
+    "app/main.py:3133",
+    "app/main.py:3360",
+    "app/main.py:3386"
+   ]
+  },
+  "справедливость и равенство": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "среда, долгий горизонт": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "ссылка недействительна или уже использована": {
+   "where": [
+    "app/main.py:891",
+    "app/main.py:908"
+   ]
+  },
+  "строка масштаба {0} не найдена": {
+   "where": [
+    "app/main.py:1699"
+   ]
+  },
+  "судья недоступен: {0}": {
+   "where": [
+    "app/main.py:3156"
+   ]
+  },
+  "такого обсуждения нет": {
+   "where": [
+    "app/main.py:1431"
+   ]
+  },
+  "такого обсуждения нет — размежевание считается по корню": {
+   "where": [
+    "app/main.py:2457"
+   ]
+  },
+  "такой позиции в этом обсуждении нет": {
+   "where": [
+    "app/opinion_db.py:544"
+   ]
+  },
+  "такой ценности нет в списке": {
+   "where": [
+    "app/main.py:2023",
+    "app/main.py:2153"
+   ]
+  },
+  "текущий пароль не подходит": {
+   "where": [
+    "app/main.py:982"
+   ]
+  },
+  "терпимость и сосуществование": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "только для администратора": {
+   "where": [
+    "app/main.py:4727",
+    "app/main.py:4735"
+   ]
+  },
+  "требуется вход": {
+   "where": [
+    "app/main.py:542"
+   ]
+  },
+  "у постановки проблемы ценности нет": {
+   "where": [
+    "app/main.py:2018"
+   ]
+  },
+  "у этого автора нет диалога": {
+   "where": [
+    "app/main.py:3551"
+   ]
+  },
+  "удалить голосование может только его автор или админ": {
+   "where": [
+    "app/main.py:3062"
+   ]
+  },
+  "удалить можно только голосование без голосов и без начатых разборов": {
+   "where": [
+    "app/main.py:3064"
+   ]
+  },
+  "узел кладётся под КОРЕНЬ проблемы, не под узел внутри": {
+   "where": [
+    "app/main.py:1903"
+   ]
+  },
+  "узел-обоснование {0} не найден": {
+   "where": [
+    "app/main.py:1642"
+   ]
+  },
+  "узла не существует": {
+   "where": [
+    "app/db.py:1276",
+    "app/db.py:1305",
+    "app/db.py:1348",
+    "app/db.py:1405"
+   ]
+  },
+  "узла нет": {
+   "where": [
+    "app/opinion_db.py:568"
+   ]
+  },
+  "узла-причины нет": {
+   "where": [
+    "app/opinion_db.py:552"
+   ]
+  },
+  "уступка бывает только у ответа": {
+   "where": [
+    "app/main.py:2141"
+   ]
+  },
+  "цель ответа не в этом обсуждении": {
+   "where": [
+    "app/main.py:4415"
+   ]
+  },
+  "ценность довода меняет только его автор": {
+   "where": [
+    "app/main.py:2016"
+   ]
+  },
+  "цитата якоря не совпадает с текстом по смещениям": {
+   "where": [
+    "app/main.py:2128"
+   ]
+  },
+  "человек сам решает, как жить и говорить": {
+   "where": [
+    "vocab"
+   ]
+  },
+  "это и есть текущий адрес": {
+   "where": [
+    "app/main.py:1007"
+   ]
+  },
+  "это не ответ на этот вопрос": {
+   "where": [
+    "app/opinion_db.py:686"
+   ]
+  },
+  "это не похоже на адрес почты": {
+   "where": [
+    "app/main.py:1005"
+   ]
+  },
+  "этот адрес уже занят другим аккаунтом": {
+   "where": [
+    "app/main.py:1012"
+   ]
+  },
+  "этот довод не входит ни в одну позицию": {
+   "where": [
+    "app/main.py:2845"
+   ]
+  },
+  "этот код приглашения уже использован — нужен другой": {
+   "where": [
+    "app/main.py:785"
+   ]
+  },
+  "язык, культура, память, принадлежность": {
+   "where": [
+    "vocab"
+   ]
+  }
+ }
+}

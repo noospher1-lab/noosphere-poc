@@ -17,9 +17,8 @@
   function tag(reason) {
     const t = document.createElement("span");
     t.className = "spam-tag";
-    t.textContent = "спам";
-    t.title = "Помечено как спам: " + (reason || "без причины") +
-      ". Видно, потому что антиспам выключен или это ваше.";
+    t.textContent = __("спам");
+    t.title = __("Помечено как спам: {0}. Видно, потому что антиспам выключен или это ваше.", (reason || __("без причины")));
     return t;
   }
 
@@ -27,14 +26,14 @@
   function adminButton(kind, id, isSpam, done) {
     const b = document.createElement("button");
     b.className = "mini spam-admin";
-    b.textContent = isSpam ? "не спам" : "спам";
-    b.title = isSpam ? "Снять пометку — ИИ повторно её не поставит"
-                     : "Пометить как спам — скроется у всех с включённым антиспамом";
+    b.textContent = isSpam ? __("не спам") : __("спам");
+    b.title = isSpam ? __("Снять пометку — ИИ повторно её не поставит")
+                     : __("Пометить как спам — скроется у всех с включённым антиспамом");
     b.onclick = async (e) => {
       e.stopPropagation();
       let reason = null;
       if (!isSpam) {
-        reason = prompt("Причина (увидят те, кто выключил антиспам):", "спам");
+        reason = prompt(__("Причина (увидят те, кто выключил антиспам):"), __("спам"));
         if (reason === null) return;
       }
       b.disabled = true;
@@ -44,7 +43,7 @@
       });
       b.disabled = false;
       if (r.ok && done) done();
-      else if (!r.ok) alert("Не получилось: " + r.status);
+      else if (!r.ok) alert(__("Не получилось: {0}", r.status));
     };
     return b;
   }
@@ -56,11 +55,11 @@
     b.id = "antispamBtn";
     b.type = "button";
     b.className = "antispam-btn" + (off ? " is-off" : "");
-    b.textContent = off ? "Антиспам: выкл" : "Антиспам: вкл";
+    b.textContent = off ? __("Антиспам: выкл") : __("Антиспам: вкл");
     b.setAttribute("aria-pressed", off ? "false" : "true");
     b.title = off
-      ? "Сейчас видно и то, что ИИ или администратор пометили как спам (с меткой «спам»). Нажмите, чтобы скрыть."
-      : "Спам скрыт везде: в дереве, графе, каталоге, сведениях. Нажмите, чтобы показать его с меткой.";
+      ? __("Сейчас видно и то, что ИИ или администратор пометили как спам (с меткой «спам»). Нажмите, чтобы скрыть.")
+      : __("Спам скрыт везде: в дереве, графе, каталоге, сведениях. Нажмите, чтобы показать его с меткой.");
     b.onclick = () => set(!off);
     const anchor = document.getElementById("hintsBtn") || header.querySelector("nav");
     if (anchor && anchor.id === "hintsBtn") anchor.after(b);

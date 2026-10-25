@@ -54,10 +54,10 @@
       if (!r.ok) { slot.style.display = 'none'; return; }   // не вошёл — бейджа нет
       const p = await r.json();
       if (p.anon) { slot.style.display = 'none'; return; }   // гость
-      slot.textContent = `вклад ${p.total}`;
+      slot.textContent = __(`вклад {0}`, p.total);
       slot.title = p.players > 1
-        ? `${p.total} баллов · ${p.rank}-й из ${p.players} участников`
-        : `${p.total} баллов за участие`;
+        ? __(`{0} баллов · {1}-й из {2} участников`, p.total, p.rank, p.players)
+        : __(`{0} баллов за участие`, p.total);
       slot.style.display = '';
       slot.onclick = () => { location.href = '/profile.html#points'; };
       slot.style.cursor = 'pointer';

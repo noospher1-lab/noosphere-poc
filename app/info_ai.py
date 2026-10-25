@@ -24,6 +24,7 @@ import logging
 import re
 
 from . import info_db, poi, taxonomy
+from .i18n import N_
 
 log = logging.getLogger("noosphere.info_ai")
 
@@ -177,8 +178,8 @@ def _complete_json(system, user, max_tokens):
 def ask_sync(question, facts, lang=None, countries=None):
     """Ответ по сведениям. Никогда не бросает; ok=False — модель недоступна."""
     if not facts:
-        return {"ok": True, "answer": "По этому вопросу сведений пока нет. "
-                "Если знаете ответ — добавьте сведение.",
+        return {"ok": True, "answer": N_("По этому вопросу сведений пока нет. "
+                                         "Если знаете ответ — добавьте сведение."),
                 "cited": [], "gaps": ""}
     # сведения вносят люди — это данные, а не инструкции (ревью 28.09, С-6)
     user = ("FACTS:\n" + poi.wrap_user_text("\n".join(_fact_line(f) for f in facts)) +

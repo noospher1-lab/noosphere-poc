@@ -16,7 +16,7 @@ async function post(path, body) {
   });
   let data = null;
   try { data = await r.json(); } catch (_) { /* пустой ответ */ }
-  if (!r.ok) throw new Error((data && data.detail) || ("ошибка " + r.status));
+  if (!r.ok) throw new Error((data && data.detail) || (__("ошибка {0}", r.status)));
   return data;
 }
 
@@ -24,13 +24,13 @@ if (token) {
   $("#setForm").classList.remove("hidden");
   $("#setBtn").onclick = async () => {
     const a = $("#pw1").value, b = $("#pw2").value;
-    if (a.length < 8) return show("err", "пароль: минимум 8 символов");
-    if (a !== b) return show("err", "пароли не совпадают");
+    if (a.length < 8) return show("err", __("пароль: минимум 8 символов"));
+    if (a !== b) return show("err", __("пароли не совпадают"));
     $("#setBtn").disabled = true;
     try {
       await post("/api/auth/reset", { token, password: a });
       $("#setForm").classList.add("hidden");
-      show("ok", "Пароль изменён. Теперь можно войти с новым паролем.");
+      show("ok", __("Пароль изменён. Теперь можно войти с новым паролем."));
     } catch (e) {
       show("err", e.message);
       $("#setBtn").disabled = false;

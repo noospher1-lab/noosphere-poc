@@ -391,7 +391,7 @@ def test_dead_companion_says_so_but_review_stays_silent(client, monkeypatch):
 
     r = client.post("/api/draft/companion", json={"text": "любой довод"})
     assert r.status_code == 502
-    assert "компаньон" in r.json()["detail"]
+    assert "компаньон" in r.json()["source"]
 
 
 # ------------------------------------------------- служебный аккаунт
@@ -415,7 +415,7 @@ def test_service_account_gets_no_ai_and_no_poi(service_client, monkeypatch):
     # ИИ закрыт отдельным кодом: дело не в деньгах, которые можно доложить
     r = service_client.post("/api/draft/companion", json={"text": "черновик"})
     assert r.status_code == 403, r.text
-    assert "служебный" in r.json()["detail"]
+    assert "служебный" in r.json()["source"]
 
     r = service_client.post("/api/draft/review",
                             json={"text": "черновик", "kind": "argument"})

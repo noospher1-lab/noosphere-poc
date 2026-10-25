@@ -27,34 +27,32 @@ function topicName(t) {
 // ---------- СПИСОК ----------
 function voteCard(d) {
   const isOpen = d.status === "open";
-  const badge = isOpen ? '<span class="badge open">открыто</span>'
-                       : '<span class="badge">завершено</span>';
-  return `
-    <a class="card vote-card" href="/vote.html?id=${+d.id}">
-      <div class="vc-q">${esc(d.question)}</div>
-      <div class="vc-topic">Обсуждение: ${esc(topicName(d))}</div>
-      <div class="vc-meta">${badge}
-        &nbsp;· голосов: ${esc(d.voters)} · вариантов: ${esc(d.options)}
+  const badge = isOpen ? __("<span class=\"badge open\">открыто</span>")
+                       : __("<span class=\"badge\">завершено</span>");
+  return __(`
+    <a class="card vote-card" href="/vote.html?id={0}">
+      <div class="vc-q">{1}</div>
+      <div class="vc-topic">Обсуждение: {2}</div>
+      <div class="vc-meta">{3}
+        &nbsp;· голосов: {4} · вариантов: {5}
       </div>
-    </a>`;
+    </a>`, +d.id, esc(d.question), esc(topicName(d)), badge, esc(d.voters), esc(d.options));
 }
 
 async function renderList() {
   $("#list").classList.remove("hidden");
   let rows = [];
   try { rows = await api("/api/decisions?status=all"); }
-  catch (e) { err("Список не загрузился: " + e.message); }
+  catch (e) { err(__("Список не загрузился: {0}", e.message)); }
   const open = rows.filter((d) => d.status === "open");
   const closed = rows.filter((d) => d.status === "closed");
 
   $("#list-body").innerHTML = open.length
     ? open.map(voteCard).join("")
-    : '<div class="note">Пока нет открытых голосований. '
-      + '<a href="/create-vote.html">Создай первое</a>.</div>';
+    : __("<div class=\"note\">Пока нет открытых голосований. <a href=\"/create-vote.html\">Создай первое</a>.</div>");
 
   $("#list-closed").innerHTML = closed.length
-    ? '<div class="sec-h" style="margin-top:26px">Завершённые</div>'
-      + closed.map(voteCard).join("")
+    ? __("<div class=\"sec-h\" style=\"margin-top:26px\">Завершённые</div>{0}", closed.map(voteCard).join(""))
     : "";
 }
 
@@ -73,7 +71,7 @@ async function loadDetail(id) {
 function renderControls(view) {
   const d = view.decision;
   const ctl = $("#dctl");
-  const st = { open: "открыто", closed: "закрыто", draft: "черновик" }[d.status] || d.status;
+  const st = { open: __("открыто"), closed: __("закрыто"), draft: __("черновик") }[d.status] || d.status;
   const isCreator = ME && d.created_by === ME.id;
   const canManage = isCreator || (ME && ME.is_admin);
   const empty = (view.tally.voters || 0) === 0;
@@ -81,11 +79,11 @@ function renderControls(view) {
 
   if (isCreator && d.status === "open") {
     const b = document.createElement("button");
-    b.className = "btn ghost"; b.textContent = "Закрыть голосование";
+    b.className = "btn ghost"; b.textContent = __("Закрыть голосование");
     b.onclick = async () => {
       b.disabled = true;
       try { await api(`/api/decisions/${d.id}/close`, {}); location.reload(); }
-      catch (e) { err("Не удалось закрыть: " + e.message); b.disabled = false; }
+      catch (e) { err(__("Не удалось закрыть: {0}", e.message)); b.disabled = false; }
     };
     ctl.appendChild(b);
   }
@@ -93,16 +91,16 @@ function renderControls(view) {
   // Удалить можно только пустое (0 голосов) — автору или админу.
   if (canManage && empty) {
     const del = document.createElement("button");
-    del.className = "btn ghost"; del.textContent = "Удалить";
-    del.title = "Удалить пустое голосование";
+    del.className = "btn ghost"; del.textContent = __("Удалить");
+    del.title = __("Удалить пустое голосование");
     del.onclick = async () => {
-      if (!confirm("Удалить это голосование? Оно пустое, отменить нельзя.")) return;
+      if (!confirm(__("Удалить это голосование? Оно пустое, отменить нельзя."))) return;
       del.disabled = true;
       try {
         const r = await fetch(`/api/decisions/${d.id}`, { method: "DELETE" });
         if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.status);
         location.href = "/vote.html";
-      } catch (e) { err("Не удалось удалить: " + e.message); del.disabled = false; }
+      } catch (e) { err(__("Не удалось удалить: {0}", e.message)); del.disabled = false; }
     };
     ctl.appendChild(del);
   }
@@ -111,44 +109,36 @@ function renderControls(view) {
 function renderTally(t) {
   const maxH = Math.max(1, ...t.answers.map((a) => a.heads));
   const maxW = Math.max(1, ...t.answers.map((a) => Number(a.weighted)));
-  $("#tally").innerHTML = `
+  $("#tally").innerHTML = __(`
     <div class="muted" style="font-size:12.5px;margin-bottom:8px">
-      участников: ${esc(t.voters)} · средний вес: ${esc(Number(t.avg_weight).toFixed(2))}</div>
-    ${t.answers.map((a) => `
+      участников: {0} · средний вес: {1}</div>
+    {2}`, esc(t.voters), esc(Number(t.avg_weight).toFixed(2)), t.answers.map((a) => __(`
       <div class="opt">
-        <div class="opt-top"><span class="opt-label">${esc(a.label || a.headline || "—")}</span></div>
-        <div class="bar-track"><div class="bar-fill bar-heads" style="width:${Math.round(a.heads / maxH * 100)}%"></div></div>
-        <div class="bars">по головам: ${esc(a.heads)}
-          &nbsp;·&nbsp; по весу: ${Number(a.weighted).toFixed(1)}</div>
-        <div class="bar-track"><div class="bar-fill bar-weight" style="width:${Math.round(Number(a.weighted) / maxW * 100)}%"></div></div>
-      </div>`).join("")}`;
+        <div class="opt-top"><span class="opt-label">{0}</span></div>
+        <div class="bar-track"><div class="bar-fill bar-heads" style="width:{1}%"></div></div>
+        <div class="bars">по головам: {2}
+          &nbsp;·&nbsp; по весу: {3}</div>
+        <div class="bar-track"><div class="bar-fill bar-weight" style="width:{4}%"></div></div>
+      </div>`, esc(a.label || a.headline || "—"), Math.round(a.heads / maxH * 100), esc(a.heads), Number(a.weighted).toFixed(1), Math.round(Number(a.weighted) / maxW * 100))).join(""));
 }
 
 function renderVote(view) {
   const box = $("#vote");
   if (view.decision.status !== "open") {
     box.innerHTML = `<div class="note">${view.decision.status === "draft"
-      ? "Черновик — голосование ещё не открыто."
-      : "Голосование закрыто — приём голосов завершён. Итог выше."}</div>`;
+      ? __("Черновик — голосование ещё не открыто.")
+      : __("Голосование закрыто — приём голосов завершён. Итог выше.")}</div>`;
     return;
   }
-  if (!ME) { box.innerHTML = '<div class="note">Чтобы проголосовать, <a href="/">войди</a> и подтверди адрес.</div>'; return; }
+  if (!ME) { box.innerHTML = __("<div class=\"note\">Чтобы проголосовать, <a href=\"/\">войди</a> и подтверди адрес.</div>"); return; }
   const w = (DLG && DLG.finished) ? DLG.weight : 1;
   // reframe — не ответ на вопрос, а его отклонение; за него не голосуют.
   const votable = view.options.filter((o) => o.origin !== "reframe");
-  box.innerHTML = `
+  box.innerHTML = __(`
     <div class="muted" style="font-size:13px;margin-bottom:8px">
-      Твой вес: <span class="weight-badge">${esc(w)}</span>
-      ${(DLG && DLG.finished) ? "" : "— пройди подготовку с ИИ, чтобы поднять вес (без неё голос весит 1)"}</div>
-    ${votable.map((o) => `
-      <label class="opt-top" style="margin:6px 0">
-        <input type="checkbox" name="opt" value="${+o.id}" />
-        <span class="opt-label">${esc(o.label || o.headline || "—")}</span>
-        ${o.origin === "proposed"
-          ? `<span class="muted" style="font-size:12px"> — свой вариант${
-               o.proposed_by_name ? ", " + esc(o.proposed_by_name) : ""}</span>`
-          : ""}
-      </label>`).join("")}
+      Твой вес: <span class="weight-badge">{0}</span>
+      {1}</div>
+    {2}
     <details style="margin-top:10px">
       <summary class="muted" style="font-size:13px;cursor:pointer">
         ни один вариант не выражает твою позицию? предложи свой</summary>
@@ -162,7 +152,14 @@ function renderVote(view) {
       </div>
     </details>
     <button class="btn primary" id="cast" style="margin-top:12px">Проголосовать</button>
-    <div id="cast-done" class="note hidden" style="margin-top:10px"></div>`;
+    <div id="cast-done" class="note hidden" style="margin-top:10px"></div>`, esc(w), (DLG && DLG.finished) ? "" : __("— пройди подготовку с ИИ, чтобы поднять вес (без неё голос весит 1)"), votable.map((o) => `
+      <label class="opt-top" style="margin:6px 0">
+        <input type="checkbox" name="opt" value="${+o.id}" />
+        <span class="opt-label">${esc(o.label || o.headline || "—")}</span>
+        ${o.origin === "proposed"
+          ? __(`<span class="muted" style="font-size:12px"> — свой вариант{0}</span>`, o.proposed_by_name ? ", " + esc(o.proposed_by_name) : "")
+          : ""}
+      </label>`).join(""));
   $("#cast").onclick = castVote;
   $("#add-own").onclick = addOwnOption;
 }
@@ -173,29 +170,29 @@ function renderVote(view) {
 async function addOwnOption() {
   const input = $("#own-opt");
   const label = (input.value || "").trim();
-  if (!label) return err("Напиши свой вариант.");
+  if (!label) return err(__("Напиши свой вариант."));
   const btn = $("#add-own"); btn.disabled = true;
   try {
     await api(`/api/decisions/${D.decision.id}/options`,
               { label, origin: "proposed" });
     await loadDetail(D.decision.id);
   } catch (e) {
-    err("Не удалось добавить вариант: " + e.message);
+    err(__("Не удалось добавить вариант: {0}", e.message));
     btn.disabled = false;
   }
 }
 
 async function castVote() {
   const ids = [...document.querySelectorAll('input[name=opt]:checked')].map((i) => Number(i.value));
-  if (!ids.length) return err("Выбери хотя бы один вариант.");
+  if (!ids.length) return err(__("Выбери хотя бы один вариант."));
   const btn = $("#cast"); btn.disabled = true;
   try {
     const res = await api(`/api/decisions/${D.decision.id}/vote`, { option_ids: ids });
     renderTally(res.tally);
     const done = $("#cast-done");
     done.classList.remove("hidden");
-    done.innerHTML = `✓ Голос учтён, вес <span class="weight-badge">${esc(res.weight)}</span>. Спасибо!`;
-  } catch (e) { err("Не удалось проголосовать: " + e.message); btn.disabled = false; }
+    done.innerHTML = __(`✓ Голос учтён, вес <span class="weight-badge">{0}</span>. Спасибо!`, esc(res.weight));
+  } catch (e) { err(__("Не удалось проголосовать: {0}", e.message)); btn.disabled = false; }
 }
 
 // ---------- ПОДГОТОВКА (диалог) ----------
@@ -203,18 +200,18 @@ function renderPrepare() {
   const box = $("#prepare");
   if (D && D.decision.status !== "open") {
     box.innerHTML = `<div class="note">${D.decision.status === "draft"
-      ? "Черновик ещё не открыт — подготовка станет доступна после открытия."
-      : "Голосование закрыто — подготовка больше не нужна."}</div>`;
+      ? __("Черновик ещё не открыт — подготовка станет доступна после открытия.")
+      : __("Голосование закрыто — подготовка больше не нужна.")}</div>`;
     return;
   }
-  if (!ME) { box.innerHTML = '<div class="note">Подготовка доступна после входа.</div>'; return; }
+  if (!ME) { box.innerHTML = __("<div class=\"note\">Подготовка доступна после входа.</div>"); return; }
   if (!DLG) {
-    box.innerHTML = `
+    box.innerHTML = __(`
       <p class="muted" style="font-size:13.5px;margin-top:0">
         Разбери вопрос с ИИ-собеседником: он идёт по реальному срезу спора, без подсказок
-        «правильного» ответа. После ${D ? "" : ""}разбора судья оценит понимание и даст твоему
+        «правильного» ответа. После {0}разбора судья оценит понимание и даст твоему
         голосу вес от 1 до 5.</p>
-      <button class="btn primary" id="dlg-start">Начать разбор</button>`;
+      <button class="btn primary" id="dlg-start">Начать разбор</button>`, D ? "" : "");
     $("#dlg-start").onclick = startDialogue;
     return;
   }
@@ -231,23 +228,23 @@ function renderPrepare() {
     }
   }
   html += "</div>";
-  html += `<div class="prog">ходов: ${esc(DLG.user_turns)} / ${esc(DLG.min_turns)} (мин.) · до ${esc(DLG.max_turns)} макс.</div>`;
+  html += __(`<div class="prog">ходов: {0} / {1} (мин.) · до {2} макс.</div>`, esc(DLG.user_turns), esc(DLG.min_turns), esc(DLG.max_turns));
 
   if (DLG.finished) {
-    html += `<div class="note">Разбор завершён. Твой вес: <span class="weight-badge">${esc(DLG.weight)}</span>.
-      ${DLG.summary ? '<div class="summary">' + esc(DLG.summary) + "</div>" : ""}</div>`;
+    html += __(`<div class="note">Разбор завершён. Твой вес: <span class="weight-badge">{0}</span>.
+      {1}</div>`, esc(DLG.weight), DLG.summary ? '<div class="summary">' + esc(DLG.summary) + "</div>" : "");
   } else if (pending) {
-    html += `<div class="row" style="margin-top:8px">
+    html += __(`<div class="row" style="margin-top:8px">
         <span class="muted" style="font-size:13px">ИИ предлагает пояснение:</span>
         <button class="btn" id="inf-yes">Показать</button>
-        <button class="btn ghost" id="inf-no">Не нужно</button></div>`;
+        <button class="btn ghost" id="inf-no">Не нужно</button></div>`);
   } else {
-    html += `<div class="compose">
+    html += __(`<div class="compose">
         <textarea id="msg" placeholder="Твой ответ…"></textarea>
-        <button class="btn" id="send">Отправить</button></div>`;
+        <button class="btn" id="send">Отправить</button></div>`);
     const canFinalize = DLG.user_turns >= DLG.min_turns;
     html += `<button class="btn primary" id="finalize" style="margin-top:10px" ${canFinalize ? "" : "disabled"}>
-        ${canFinalize ? "Готов — оценить и открыть голос" : `Ещё минимум ${+(DLG.min_turns - DLG.user_turns) || 0} ход(а)`}</button>`;
+        ${canFinalize ? __("Готов — оценить и открыть голос") : __n(+(DLG.min_turns - DLG.user_turns) || 0, "Ещё минимум {0} ход", "Ещё минимум {0} хода", "Ещё минимум {0} ходов")}</button>`;
   }
   box.innerHTML = html;
   $("#chat") && ($("#chat").scrollTop = $("#chat").scrollHeight);
@@ -267,29 +264,29 @@ function busy(text) {
 }
 
 async function startDialogue() {
-  busy("ИИ читает срез спора и открывает разговор…");
+  busy(__("ИИ читает срез спора и открывает разговор…"));
   try { DLG = await api(`/api/decisions/${D.decision.id}/dialogue/start`, {}); }
-  catch (e) { err("Не удалось начать: " + e.message); }
+  catch (e) { err(__("Не удалось начать: {0}", e.message)); }
   renderPrepare(); renderVote(D);
 }
 async function sendMessage() {
   const text = $("#msg").value.trim();
   if (!text) return;
-  busy("Собеседник думает…");
+  busy(__("Собеседник думает…"));
   try { DLG = await api(`/api/decisions/${D.decision.id}/dialogue/message`, { text }); }
-  catch (e) { err("Сообщение не прошло: " + e.message); }
+  catch (e) { err(__("Сообщение не прошло: {0}", e.message)); }
   renderPrepare();
 }
 async function informOffer(accept) {
-  busy(accept ? "ИИ поясняет…" : "Продолжаем…");
+  busy(accept ? __("ИИ поясняет…") : __("Продолжаем…"));
   try { DLG = await api(`/api/decisions/${D.decision.id}/dialogue/inform`, { accept }); }
   catch (e) { err(e.message); }
   renderPrepare();
 }
 async function finalize() {
-  busy("Судья перечитывает разбор и ставит вес…");
+  busy(__("Судья перечитывает разбор и ставит вес…"));
   try { DLG = await api(`/api/decisions/${D.decision.id}/dialogue/finalize`, {}); }
-  catch (e) { err("Оценка не прошла: " + e.message); }
+  catch (e) { err(__("Оценка не прошла: {0}", e.message)); }
   renderPrepare(); renderVote(D);
 }
 
@@ -298,7 +295,7 @@ async function boot() {
   try { ME = await api("/api/auth/me"); } catch (_) {}
   if (ME && ME.name) $("#user").textContent = ME.name;
   const id = qs.get("id");
-  if (id) { try { await loadDetail(Number(id)); } catch (e) { err("Голосование не найдено: " + e.message); renderList(); } }
+  if (id) { try { await loadDetail(Number(id)); } catch (e) { err(__("Голосование не найдено: {0}", e.message)); renderList(); } }
   else renderList();
 }
 boot();
