@@ -312,6 +312,9 @@ function setAuthMode(mode) {
   }
   // у строки согласия свой display (flex) — его нельзя затирать пустой строкой
   $("#authTermsLine").style.display = reg ? "flex" : "none";
+  // подсказка о псевдонимности — над логином, только при регистрации
+  const anon = $("#authAnonNote");
+  if (anon) anon.style.display = reg ? "" : "none";
   // капча — только когда человек открыл регистрацию: скрипт Cloudflare не
   // должен грузиться у каждого читателя (ревью 28.09, С-7)
   if (reg) mountCaptcha();

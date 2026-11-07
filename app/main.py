@@ -740,9 +740,11 @@ async def _send_verification(author_id: int, email: str, lang: str) -> None:
                                        _hash_reset_token(token))
     link = f"{PUBLIC_URL}/verify.html?token={token}"
     if not await asyncio.to_thread(mail.send_verification, email, link, lang):
-        # Same fallback as password reset before mail existed: the link goes to
-        # the log so Alex can hand it over rather than the account being stuck.
-        log.warning("EMAIL VERIFY for author %s <%s>: %s", author_id, email, link)
+        # Ни адреса, ни ссылки в журнале (Alex 07.11.2026, аудит группы A):
+        # журнал хостинга читают не только владельцы базы, а почта рядом с
+        # аккаунтом — ровно то, что выдаёт псевдонимного участника. Письмо
+        # можно запросить ещё раз из кабинета.
+        log.warning("EMAIL VERIFY letter not sent for author %s", author_id)
 
 
 @app.post("/api/auth/register")
@@ -873,11 +875,10 @@ async def forgot_password(body: ForgotIn, request: Request):
     # the single worker keeps serving while the provider answers.
     if not await asyncio.to_thread(mail.send_password_reset, email, link,
                                    i18n.request_lang(request)):
-        # The pre-mail behaviour, kept as the fallback: the link goes to the
-        # log and Alex hands it over. Losing the provider must not turn a
-        # forgotten password into a lost account.
-        log.warning("PASSWORD RESET for author %s <%s>: %s",
-                    author_id, email, link)
+        # Раньше ссылка с токеном и адрес шли в журнал, чтобы Alex передал их
+        # руками. Убрано 07.11.2026: токен в журнале — это вход в чужой аккаунт,
+        # а адрес раскрывает псевдоним. Человек может запросить сброс снова.
+        log.warning("PASSWORD RESET letter not sent for author %s", author_id)
     return same_answer
 
 
@@ -1017,7 +1018,7 @@ async def change_email_endpoint(body: EmailChangeIn, request: Request,
     link = f"{PUBLIC_URL}/verify.html?token={token}"
     lang = i18n.request_lang(request)
     if not await asyncio.to_thread(mail.send_email_change, email, link, lang):
-        log.warning("EMAIL CHANGE for author %s <%s>: %s", author["id"], email, link)
+        log.warning("EMAIL CHANGE letter not sent for author %s", author["id"])
     # предупреждение на СТАРЫЙ адрес — единственный способ узнать об угоне вовремя
     old = author.get("email")
     if old:
@@ -1055,8 +1056,8 @@ async def request_balance(body: BalanceRequestIn, request: Request,
             link = f"{PUBLIC_URL}/u/{author.get('username')}"
             if not await asyncio.to_thread(mail.send_balance_request,
                                            ADMIN_EMAIL, person, link):
-                log.warning("BALANCE REQUEST from %s <%s> (letter not sent)",
-                            author.get("username"), author.get("email"))
+                log.warning("BALANCE REQUEST from %s (letter not sent)",
+                            author.get("username"))
     else:
         # No admin address configured: the request still exists in the table
         # and shows up in the queue, it just does not ring anywhere.

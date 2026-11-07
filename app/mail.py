@@ -60,8 +60,15 @@ def send(to: str, subject: str, text: str, html: str | None = None,
     if not api_key:
         # Not an error worth failing on — see the module docstring. WARNING and
         # not INFO so it is visible in the log of a prod that lost its key.
-        log.warning("MAIL (no RESEND_API_KEY, not sent) to=%s subject=%s\n%s",
-                    to, subject, text)
+        # Адрес и текст письма (в нём ссылка с токеном) — только на локальных
+        # стендах (DEV_TOOLS=1), где без них не проверить вход. На проде,
+        # потерявшем ключ, в журнал идёт одна тема: адрес раскрывает
+        # псевдонимного участника, токен открывает его аккаунт (07.11.2026).
+        if os.environ.get("DEV_TOOLS") == "1":
+            log.warning("MAIL (no RESEND_API_KEY, not sent) to=%s subject=%s\n%s",
+                        to, subject, text)
+        else:
+            log.warning("MAIL (no RESEND_API_KEY, not sent) subject=%s", subject)
         return False
 
     payload = {

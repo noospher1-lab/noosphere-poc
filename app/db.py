@@ -3451,12 +3451,30 @@ async def get_events(after_id=0, limit=200):
         rows = await conn.fetch(
             "SELECT id, ts, type, author_id, payload FROM events "
             "WHERE id > $1 ORDER BY id LIMIT $2", after_id, limit)
-    out = []
-    for r in rows:
-        d = dict(r)
-        d["ts"] = d["ts"].isoformat()
-        d["payload"] = json.loads(d["payload"])
-        out.append(d)
+        out = []
+        for r in rows:
+            d = dict(r)
+            d["ts"] = d["ts"].isoformat()
+            d["payload"] = json.loads(d["payload"])
+            out.append(d)
+        # Текст снятого высказывания в публичной выдаче журнала не отдаём
+        # (decisions/edit-delete-window: «для всех выдач снятого не
+        # существует»; Alex 07.11.2026 — снятое не должно выдавать автора).
+        # Сама запись в events не меняется: хэш-цепочку проверяет
+        # `python -m app.chain verify` по базе, а не по этой выдаче.
+        ids = {e["payload"].get("node_id") for e in out
+               if isinstance(e["payload"], dict) and "text" in e["payload"]}
+        ids.discard(None)
+        if ids:
+            gone = {r["id"] for r in await conn.fetch(
+                "SELECT id FROM nodes WHERE id = ANY($1::int[]) "
+                "AND deleted_at IS NOT NULL",
+                [int(i) for i in ids if str(i).isdigit()])}
+            for e in out:
+                p = e["payload"]
+                if isinstance(p, dict) and p.get("node_id") in gone and "text" in p:
+                    p["text"] = None
+                    p["text_withdrawn"] = True
     return out
 
 

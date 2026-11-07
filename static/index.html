@@ -520,6 +520,17 @@
 <div id="authModal" class="modal" style="display:none">
   <div class="card modal-card">
     <div class="section-title" id="authTitle">Вход</div>
+    <!-- Подсказка о псевдонимности — только в режиме регистрации (Alex 07.11.2026):
+         люди боятся последствий за сказанное, и сказать об этом надо до того,
+         как они выбрали логин и почту. Совпадает с ToS п.3. Два текстовых узла —
+         каждый переводится каталогом отдельно. -->
+    <div id="authAnonNote" style="display:none;margin:2px 0 10px;padding:10px 12px;
+         border:1px solid var(--accent, #c9a063);border-radius:8px;
+         background:rgba(201,160,99,.08);font-size:13px;line-height:1.45">
+      <strong style="display:block;margin-bottom:4px">Говорите свободно. Мы не просим настоящее имя.</strong>
+      <span>Если опасаетесь последствий за сказанное здесь, заведите отдельную почту, не связанную с вашим именем, и выберите ник, по которому вас не узнают. И не пишите в текстах того, что вас выдаёт: имя, место работы, город.</span>
+      <span style="display:block;margin-top:4px">Если риск для вас серьёзный — заходите через VPN или Tor. <a href="/tos.html#who-sees" target="_blank" rel="noopener">Кто что видит</a></span>
+    </div>
     <input id="authUser" placeholder="Логин — латиница, 3–32 символа" autocomplete="username">
     <input id="authPass" type="password" placeholder="Пароль — минимум 8 символов" autocomplete="current-password">
     <!-- Поля регистрации. Пришедший войти видит два поля, а не пять: показывает
