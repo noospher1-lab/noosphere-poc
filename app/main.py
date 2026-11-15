@@ -753,6 +753,15 @@ async def register(body: RegisterIn, response: Response, request: Request):
     username = body.username.strip().lower()
     if not re.fullmatch(r"[a-z0-9_]{3,32}", username):
         raise HTTPException(400, "логин: 3–32 символа, латиница/цифры/подчёркивание")
+    # Логин администратора нельзя занять первым: права даёт само имя
+    # (ADMIN_USERNAMES), и на свежей базе — после пересева или на новом
+    # стенде — его мог зарегистрировать кто угодно (аудит 07.11.2026, A1).
+    # Занять его можно только с почтой администратора: письмо подтверждения
+    # уйдёт на ADMIN_EMAIL, так что закончить регистрацию сможет лишь её
+    # владелец. Ответ тот же, что у занятого логина — имена публичны.
+    if username in ADMIN_USERNAMES and not (
+            ADMIN_EMAIL and (body.email or "").strip().lower() == ADMIN_EMAIL.lower()):
+        raise HTTPException(409, "логин занят")
     # 8, matching the reset endpoint. It required 8 while registration allowed
     # 6, so the weakest password on the site was always a freshly made one.
     if len(body.password) < 8:
@@ -1910,8 +1919,15 @@ async def belong_node(node_id: int, topic_root_id: int,
 @app.delete("/api/nodes/{node_id}/belong/{topic_root_id}")
 async def unbelong_node(node_id: int, topic_root_id: int,
                         author=Depends(verified_author)):
-    """Снять дополнительную принадлежность. Домашнюю снять нельзя."""
-    removed = await db.remove_belonging(node_id, topic_root_id)
+    """Снять дополнительную принадлежность. Домашнюю снять нельзя.
+
+    Снять может тот, кто положил, или администратор (аудит 07.11.2026, A4):
+    раньше это мог любой вошедший, а автор довода, сняв чужую привязку,
+    заново открывал себе окно правки, которое она закрыла."""
+    removed = await db.remove_belonging(node_id, topic_root_id, author["id"],
+                                        admin=is_admin_author(author))
+    if removed == "forbidden":
+        raise HTTPException(403, "снять привязку может тот, кто её поставил, или администратор")
     if not removed:
         raise HTTPException(400, "нельзя снять домашнюю принадлежность или её нет")
     return {"ok": True, "node_id": node_id, "topic_root_id": topic_root_id,
@@ -2918,6 +2934,21 @@ async def _decision_or_404(decision_id):
     return d
 
 
+async def _readable_decision_or_404(decision_id, request):
+    """Голосование для ЧТЕНИЯ: черновик виден только автору и администратору.
+
+    Список (/api/decisions) чужие черновики и так прячет, а по id их отдавали
+    любому (аудит 07.11.2026, A5). Чужому черновик отвечает тем же 404, что
+    несуществующий id, — иначе перебор номеров показывал бы, что он есть."""
+    d = await _decision_or_404(decision_id)
+    if d["status"] == "draft":
+        viewer = await optional_author(request)
+        if not (viewer and (d.get("created_by") == viewer["id"]
+                            or is_admin_author(viewer))):
+            raise HTTPException(404, f"decision {decision_id} not found")
+    return d
+
+
 async def _render_material(topic_root_id, question):
     m = await db.topic_material(topic_root_id)
     return material.render(question, m["positions"], m["questions"],
@@ -3034,8 +3065,8 @@ async def get_decisions_list(request: Request, status: str = "open"):
 
 
 @app.get("/api/decisions/{decision_id}")
-async def read_decision(decision_id: int):
-    d = await _decision_or_404(decision_id)
+async def read_decision(decision_id: int, request: Request):
+    d = await _readable_decision_or_404(decision_id, request)
     return {"decision": d,
             "options": await db.list_options(decision_id),
             "tally": await db.tally(decision_id)}

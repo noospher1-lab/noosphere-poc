@@ -1755,6 +1755,7 @@
   "неизвестный статус сверки": "unknown verification status",
   "некорректные vote/confidence": "invalid vote/confidence",
   "нельзя снять домашнюю принадлежность или её нет": "the home membership cannot be removed, or there is none",
+  "снять привязку может тот, кто её поставил, или администратор": "only the person who placed this link, or an administrator, can remove it",
   "нет активного предложения информации": "there is no active offer of information",
   "нет ожидающего предложения информации": "there is no pending offer of information",
   "нет такого автора": "no such author",

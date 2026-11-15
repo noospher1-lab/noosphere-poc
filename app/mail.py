@@ -236,8 +236,10 @@ def send_balance_request(to: str, person: dict, profile_link: str) -> bool:
     have been here and whether they have written anything — not by a login.
     """
     def row(k, v):
+        # v приходит от человека (имя, почта) — экранируем: без этого имя
+        # «<a href=…>» становилось ссылкой в письме администратору (аудит A6)
         return f"<tr><td style='padding:3px 12px 3px 0;color:#777'>{k}</td>" \
-               f"<td style='padding:3px 0'><b>{v}</b></td></tr>"
+               f"<td style='padding:3px 0'><b>{html.escape(str(v))}</b></td></tr>"
 
     note = (person.get("note") or "").strip()
     lines = [
@@ -255,7 +257,7 @@ def send_balance_request(to: str, person: dict, profile_link: str) -> bool:
     text = ("Запрос стартового баланса в Noosphere.\n\n"
             + "\n".join(lines) + f"\n\nПрофиль: {profile_link}\n")
 
-    html = _wrap("ru", "Запрос стартового баланса", f"""
+    body_html = _wrap("ru", "Запрос стартового баланса", f"""
     <table style="border-collapse:collapse;font-size:15px">
       {row('логин', person.get('username'))}
       {row('имя', person.get('name'))}
@@ -268,10 +270,10 @@ def send_balance_request(to: str, person: dict, profile_link: str) -> bool:
       {row('текущий баланс', '$' + str(person.get('balance_usd')))}
     </table>
     {'<p style="margin-top:16px;padding:12px;background:#f6f6f4;border-radius:6px">'
-     + note + '</p>' if note else ''}
-    <p style="margin-top:20px"><a href="{profile_link}">Открыть профиль</a></p>""")
+     + html.escape(note).replace(chr(10), '<br>') + '</p>' if note else ''}
+    <p style="margin-top:20px"><a href="{html.escape(profile_link, quote=True)}">Открыть профиль</a></p>""")
     return send(to, f"Запрос баланса: {person.get('username')} — Noosphere",
-                text, html)
+                text, body_html)
 
 
 def send_already_registered(to: str, reset_link: str, lang: str = "ru") -> bool:
