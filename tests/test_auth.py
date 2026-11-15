@@ -253,3 +253,19 @@ def test_display_name_changes_but_login_does_not():
         assert a["username"] == "renamer"
         await db.close_pool()
     asyncio.run(go())
+
+
+def test_failed_mail_logs_no_address_or_token(monkeypatch, caplog):
+    """07.11.2026: при сбое почты в журнал не идут ни адрес, ни ссылка с
+    токеном — журнал хостинга не должен раскрывать псевдоним и открывать вход."""
+    import logging
+    from app import mail
+    monkeypatch.delenv("RESEND_API_KEY", raising=False)
+    monkeypatch.delenv("DEV_TOOLS", raising=False)
+    with caplog.at_level(logging.WARNING):
+        ok = mail.send_password_reset("secret.person@example.org",
+                                      "https://x/reset.html?token=TOPSECRET", "ru")
+    assert ok is False
+    text = caplog.text
+    assert "secret.person@example.org" not in text
+    assert "TOPSECRET" not in text

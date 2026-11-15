@@ -1577,9 +1577,12 @@ async def redeem_password_reset(token_hash, new_password_hash):
             await conn.execute(
                 "UPDATE authors SET password_hash = $1 WHERE id = $2",
                 new_password_hash, row["author_id"])
+            # Гасим ВСЕ неиспользованные ссылки сброса этого аккаунта, не
+            # только эту (аудит 07.11.2026, A3): человек, вернувший себе доступ,
+            # не должен оставлять рабочей ссылку из более раннего письма.
             await conn.execute(
-                "UPDATE password_resets SET used_at = now() WHERE token_hash = $1",
-                token_hash)
+                "UPDATE password_resets SET used_at = now() "
+                "WHERE author_id = $1 AND used_at IS NULL", row["author_id"])
             # every existing session is invalidated: if the reset was a
             # recovery from someone else having the password, leaving their
             # session alive would defeat the whole exercise
@@ -1616,6 +1619,11 @@ async def change_password(author_id, new_hash, keep_token=None):
             await conn.execute(
                 "DELETE FROM sessions WHERE author_id = $1 "
                 "AND ($2::text IS NULL OR token <> $2)", author_id, keep_token)
+            # и висящие ссылки сброса: «кажется, меня взломали» не лечится,
+            # пока ссылка из чужого ящика ещё действует (аудит A3)
+            await conn.execute(
+                "UPDATE password_resets SET used_at = now() "
+                "WHERE author_id = $1 AND used_at IS NULL", author_id)
             await _log(conn, "password_changed", {}, author_id)
     return True
 
@@ -1709,6 +1717,12 @@ async def redeem_email_verification(token_hash):
                 "UPDATE email_verifications SET used_at = now() "
                 "WHERE author_id = $1 AND used_at IS NULL "
                 "AND token_hash <> $2", row["author_id"], token_hash)
+            # Ссылки сброса пароля ушли на ПРЕЖНИЙ адрес. После смены почты
+            # они не должны открывать аккаунт тому, у кого остался старый ящик
+            # (аудит 07.11.2026, A3).
+            await conn.execute(
+                "UPDATE password_resets SET used_at = now() "
+                "WHERE author_id = $1 AND used_at IS NULL", row["author_id"])
             return ok
 
 
@@ -3451,12 +3465,47 @@ async def get_events(after_id=0, limit=200):
         rows = await conn.fetch(
             "SELECT id, ts, type, author_id, payload FROM events "
             "WHERE id > $1 ORDER BY id LIMIT $2", after_id, limit)
-    out = []
-    for r in rows:
-        d = dict(r)
-        d["ts"] = d["ts"].isoformat()
-        d["payload"] = json.loads(d["payload"])
-        out.append(d)
+        out = []
+        for r in rows:
+            d = dict(r)
+            d["ts"] = d["ts"].isoformat()
+            d["payload"] = json.loads(d["payload"])
+            out.append(d)
+        # Текст снятого высказывания в публичной выдаче журнала не отдаём
+        # (decisions/edit-delete-window: «для всех выдач снятого не
+        # существует»; Alex 07.11.2026 — снятое не должно выдавать автора).
+        # Сама запись в events не меняется: хэш-цепочку проверяет
+        # `python -m app.chain verify` по базе, а не по этой выдаче.
+        ids = {e["payload"].get("node_id") for e in out
+               if isinstance(e["payload"], dict) and "text" in e["payload"]}
+        ids.discard(None)
+        if ids:
+            gone = {r["id"] for r in await conn.fetch(
+                "SELECT id FROM nodes WHERE id = ANY($1::int[]) "
+                "AND deleted_at IS NOT NULL",
+                [int(i) for i in ids if str(i).isdigit()])}
+            for e in out:
+                p = e["payload"]
+                if isinstance(p, dict) and p.get("node_id") in gone and "text" in p:
+                    p["text"] = None
+                    p["text_withdrawn"] = True
+        # Вопрос голосования, которое ещё в черновике, журнал не показывает
+        # (аудит 07.11.2026, A5): список чужие черновики прячет, а событие
+        # decision_created отдавало их формулировку всем в момент создания.
+        # После открытия голосования вопрос в выдаче появляется.
+        dids = {e["payload"].get("decision_id") for e in out
+                if e["type"] == "decision_created" and isinstance(e["payload"], dict)}
+        dids.discard(None)
+        if dids:
+            drafts = {r["id"] for r in await conn.fetch(
+                "SELECT id FROM decisions WHERE id = ANY($1::int[]) "
+                "AND status = 'draft'", [int(i) for i in dids if str(i).isdigit()])}
+            for e in out:
+                p = e["payload"]
+                if (e["type"] == "decision_created" and isinstance(p, dict)
+                        and p.get("decision_id") in drafts):
+                    p["question"] = None
+                    p["draft"] = True
     return out
 
 
@@ -4446,10 +4495,12 @@ async def add_belonging(node_id, topic_root_id, author_id=None):
     return created
 
 
-async def remove_belonging(node_id, topic_root_id):
+async def remove_belonging(node_id, topic_root_id, actor_id=None, admin=False):
     """Снять ДОПОЛНИТЕЛЬНУЮ принадлежность. Домашнюю (== nodes.topic_root_id)
     снять нельзя: это первичная тема узла и ключ начисления PoI. Возвращает
-    False, если пытались снять домашнюю или связи не было."""
+    False, если пытались снять домашнюю или связи не было; "forbidden", если
+    снимает не тот, кто положил, и не администратор. Связь без автора (посев)
+    снимает только администратор. Событие несёт того, кто снял."""
     pool = _pool_or_raise()
     async with pool.acquire() as conn:
         home = await conn.fetchval(
@@ -4457,13 +4508,20 @@ async def remove_belonging(node_id, topic_root_id):
         if home == topic_root_id:
             return False
         async with conn.transaction():
-            deleted = await conn.fetchval(
-                "DELETE FROM node_topics WHERE node_id = $1 AND topic_root_id = $2 "
-                "RETURNING node_id", node_id, topic_root_id) is not None
-            if deleted:
-                await _log(conn, "belonging_removed",
-                           {"node_id": node_id, "topic_root_id": topic_root_id})
-    return deleted
+            row = await conn.fetchrow(
+                "SELECT author_id FROM node_topics WHERE node_id = $1 "
+                "AND topic_root_id = $2 FOR UPDATE", node_id, topic_root_id)
+            if row is None:
+                return False
+            if not admin and (actor_id is None or row["author_id"] != actor_id):
+                return "forbidden"
+            await conn.execute(
+                "DELETE FROM node_topics WHERE node_id = $1 AND topic_root_id = $2",
+                node_id, topic_root_id)
+            await _log(conn, "belonging_removed",
+                       {"node_id": node_id, "topic_root_id": topic_root_id},
+                       actor_id)
+    return True
 
 
 async def node_topics_of(node_id):

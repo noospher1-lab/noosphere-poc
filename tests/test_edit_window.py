@@ -320,3 +320,39 @@ def test_no_edit_path_exists():
     from app import db
     assert not hasattr(db, "edit_node")
     assert not hasattr(db, "edit_intervention")
+
+
+# --------------------------------------------- публичный журнал (07.11.2026)
+@needs_db
+def test_public_log_hides_text_of_withdrawn_node():
+    """Снятое высказывание не выдаёт автора через /api/log: текст в выдаче
+    журнала пустой, а сама запись в events и хэш-цепочка целы."""
+    async def go():
+        db = await _fresh_db()
+        uid = await _author(db, "withdrawer")
+        root = await db.add_node("Тема о дорогах", author_id=uid, kind="problem",
+                                 title="Дороги")
+        keep = await db.add_node("Довод, который останется", author_id=uid,
+                                 topic_root_id=root)
+        gone = await db.add_node("Слишком личное, сниму", author_id=uid,
+                                 topic_root_id=root)
+        assert await db.soft_delete_node(gone, uid) is True
+
+        events = await db.get_events(0, 1000)
+        about_gone = [e for e in events
+                      if e["payload"].get("node_id") == gone and "text" in e["payload"]]
+        assert about_gone, "события о снятом узле должны остаться в журнале"
+        for e in about_gone:
+            assert e["payload"]["text"] is None
+            assert e["payload"]["text_withdrawn"] is True
+        assert not any("Слишком личное" in str(e["payload"]) for e in events)
+        kept = [e for e in events if e["payload"].get("node_id") == keep]
+        assert kept and kept[0]["payload"]["text"] == "Довод, который останется"
+
+        # в базе запись не тронута — цепочка проверяется по ней
+        pool = db._pool_or_raise()
+        async with pool.acquire() as conn:
+            raw = await conn.fetchval(
+                "SELECT payload::text FROM events WHERE type = 'node_deleted'")
+        assert "Слишком личное" in raw
+    _run(go)
