@@ -6,7 +6,8 @@
 <title>Noosphere — Тренажёр</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Saira:wght@400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/brand.css" />
 <style>
   :root {
     --bg:#0e1016; --panel:#161922; --panel2:#1d212c; --line:#272c39; --line2:#333a49;
@@ -24,16 +25,8 @@
   /* переносится, а не обрезается: телефон */
   header { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; padding:11px 18px;
     border-bottom:1px solid var(--line); background:var(--panel); }
-  #logoCanvas { width:30px; height:30px; display:block; flex:none; }
   /* Лого и название — ссылка домой: щёлкнул по имени в углу, вернулся в
      начало. Ожидание из любого сайта, а до сих пор здесь был тупик. */
-  .home { display:flex; align-items:center; gap:10px; flex:none; }
-  .home:hover { text-decoration:none; }
-  .home:hover .header-word, .home:hover.brand { opacity:.82; }
-  .header-word { font-family:var(--mono); font-weight:500; letter-spacing:.24em;
-    font-size:14px; text-transform:uppercase; }
-  .header-word .noo { color:var(--blue); }
-  .header-word .sphere { color:var(--bronze); }
   header .tagline { color:var(--dim2); font-size:13px; }
   header .spacer { flex:1; }
   #wrap { max-width:720px; margin:0 auto; padding:20px 16px 60px; }
@@ -93,8 +86,7 @@
 <body>
 <header>
   <a class="home" href="/" title="На главную">
-    <canvas id="logoCanvas" width="88" height="88" aria-hidden="true"></canvas>
-    <span class="header-word"><span class="noo">NOO</span><span class="sphere">SPHERE</span></span>
+    <canvas class="brand-mark" width="96" height="96" aria-hidden="true"></canvas><span class="header-word">Noosphere</span>
   </a>
   <span class="tagline">тренажёр рассуждения</span>
   <span class="spacer"></span>

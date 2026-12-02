@@ -4,6 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Noosphere — диалоги (dev)</title>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/brand.css" />
 <style>
   :root {
     --bg:#05060a; --panel:#0b0d14; --panel2:#10131d; --line:#1e2230;
@@ -18,7 +20,6 @@
   /* переносится, а не обрезается: телефон */
   header { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; padding:10px 16px;
     border-bottom:1px solid var(--line); background:var(--panel); }
-  header .brand { font-weight:600; letter-spacing:.08em; color:var(--bronze); }
   header .spacer { flex:1; }
   .muted { color:var(--dim); }
   .card { background:var(--panel); border:1px solid var(--line); border-radius:8px;
@@ -63,7 +64,7 @@
 </head>
 <body>
 <header>
-  <a class="brand home" href="/" title="На главную">NOOSPHERE</a>
+  <a class="home" href="/" title="На главную"><canvas class="brand-mark" width="96" height="96" aria-hidden="true"></canvas><span class="header-word">Noosphere</span></a>
   <span class="muted">диалоги · dev</span>
   <span class="spacer"></span>
   <a href="/stats.html">статистика ▸</a>
@@ -77,5 +78,6 @@
 
 <script src="/safe.js"></script>
 <script src="/dialogue-admin.js"></script>
+<script src="/logo.js"></script>
 </body>
 </html>

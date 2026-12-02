@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Noosphere — статистика</title>
 <link rel="stylesheet" href="/tokens.css" />
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/brand.css" />
 <style>
   :root { --bg:#05060a; --panel:#0b0d14; --panel2:#10131d; --line:#1e2230; --ivory:#ece6d8; --dim:#8a8f9e; --bronze:#d8af6e; --green:#57d98a; --red:#e25b56; --blue:#5aa9e6; --violet:#b98cff; --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace; }
   * { box-sizing:border-box; }
@@ -17,7 +19,6 @@
   header { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px;
     padding:10px 16px; border-bottom:1px solid var(--line); background:var(--panel);
     position:sticky; top:0; z-index:5; }
-  header .brand { font-weight:600; letter-spacing:.08em; color:var(--bronze); }
   header .spacer { flex:1; }
   .muted { color:var(--dim); }
   main { max-width:1080px; margin:0 auto; padding:20px 20px 80px; }
@@ -107,7 +108,7 @@
 </head>
 <body>
 <header>
-  <a class="brand home" href="/" title="На главную">NOOSPHERE</a>
+  <a class="home" href="/" title="На главную"><canvas class="brand-mark" width="96" height="96" aria-hidden="true"></canvas><span class="header-word">Noosphere</span></a>
   <span class="muted">статистика</span>
   <span class="spacer"></span>
   <span class="muted" id="updated"></span>
@@ -146,5 +147,6 @@
 </main>
 
 <script src="/stats.js"></script>
+<script src="/logo.js"></script>
 </body>
 </html>

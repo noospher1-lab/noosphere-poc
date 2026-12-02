@@ -4,17 +4,15 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Noosphere — Подтверждение почты</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Saira:wght@400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/tokens.css" />
+<link rel="stylesheet" href="/brand.css" />
 <style>
   * { box-sizing:border-box; }
   html,body { margin:0; background:var(--bg); color:var(--ivory);
     font-family:var(--sans); font-size:15px; line-height:1.5; }
   a { color:var(--blue); text-decoration:none; }
   #wrap { max-width:420px; margin:0 auto; padding:12svh 18px; }
-  .word { font-family:var(--mono); letter-spacing:.24em; font-size:14px;
-    text-transform:uppercase; margin-bottom:26px; }
-  .word .noo { color:var(--blue); } .word .sphere { color:var(--bronze); }
   h1 { font-size:20px; font-weight:600; margin:0 0 6px; }
   p.lead { color:var(--dim); margin:0 0 18px; }
   button { width:100%; padding:12px; margin-top:10px; border-radius:8px;
@@ -34,7 +32,7 @@
 </head>
 <body>
 <div id="wrap">
-  <div class="word"><span class="noo">NOO</span><span class="sphere">SPHERE</span></div>
+  <div class="word"><canvas class="brand-mark" width="96" height="96" aria-hidden="true"></canvas><span class="header-word">Noosphere</span></div>
 
   <h1 id="head">Подтверждение почты</h1>
   <p class="lead" id="lead">Проверяем ссылку…</p>
@@ -51,5 +49,6 @@
 </div>
 
 <script src="/verify.js"></script>
+<script src="/logo.js"></script>
 </body>
 </html>

@@ -6,8 +6,9 @@
 <title>Noosphere — граф</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Saira:wght@400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/tokens.css" />
+<link rel="stylesheet" href="/brand.css" />
 <style>
   /* Плоский граф (vault: decisions/2026-09-15-flat-graph). Палитра — та же, что
      в дереве. Здесь нет ни одной анимации, перехода или свечения: картинка
@@ -24,10 +25,6 @@
 
   header { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px;
     padding: 11px 18px; border-bottom: 1px solid var(--line); background: var(--panel); }
-  .home:hover { text-decoration: none; opacity: .82; }
-  .header-word { font-family: var(--mono); font-weight: 500; letter-spacing: .24em; font-size: 14px; }
-  .header-word .noo { color: var(--blue); }
-  .header-word .sphere { color: var(--bronze); }
   header .tagline { color: var(--dim2); font-size: 13px; }
   header .spacer { flex: 1; }
   header nav a { font-size: 13px; color: var(--dim); margin-left: 14px; }
@@ -159,7 +156,7 @@
 <body>
   <header>
     <a class="home" href="/" title="На главную">
-      <span class="header-word"><span class="noo">NOO</span><span class="sphere">SPHERE</span></span>
+      <canvas class="brand-mark" data-still width="96" height="96" aria-hidden="true"></canvas><span class="header-word">Noosphere</span>
     </a>
     <span class="tagline">граф</span>
     <span class="spacer"></span>
@@ -226,5 +223,6 @@
 
   <script src="/graph.js"></script>
 <script src="/points.js"></script>
+<script src="/logo.js"></script>
 </body>
 </html>

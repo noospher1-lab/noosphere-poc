@@ -1,0 +1,14 @@
+/* Знак и слово Noosphere — одни на все экраны (и те же, что на noosphere.live):
+   мини-сфера Вернадского (рисует logo.js) и слово в цветах затмения. */
+.home, .word { display: flex; align-items: center; gap: 10px; flex: none; }
+.home:hover { text-decoration: none; }
+.home:hover .header-word { opacity: .82; }
+.brand-mark { width: 32px; height: 32px; display: block; flex: none; }
+.word { margin-bottom: 26px; }
+.word .brand-mark { width: 40px; height: 40px; }
+.header-word {
+  font-family: 'Saira', var(--sans, sans-serif); font-weight: 400; font-size: 14px;
+  letter-spacing: .3em; text-transform: uppercase; white-space: nowrap;
+  background: linear-gradient(90deg, #78acff 0%, #b7c5d4 28%, #f6deaa 50%, #b7c5d4 72%, #78acff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}

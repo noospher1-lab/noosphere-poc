@@ -6,8 +6,9 @@
 <title>Noosphere — Дерево обсуждений</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Saira:wght@400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/tokens.css" />
+<link rel="stylesheet" href="/brand.css" />
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ivory);
@@ -25,14 +26,6 @@
     padding: 11px 18px; border-bottom: 1px solid var(--line); background: var(--panel);
     flex: none;
   }
-  .home { display: flex; align-items: center; gap: 10px; flex: none; }
-  .home:hover { text-decoration: none; }
-  .home:hover .header-word { opacity: .82; }
-  #logoCanvas { width: 30px; height: 30px; display: block; flex: none; }
-  .header-word { font-family: var(--mono); font-weight: 500; letter-spacing: .24em;
-    font-size: 14px; text-transform: uppercase; white-space: nowrap; }
-  .header-word .noo { color: var(--blue); }
-  .header-word .sphere { color: var(--bronze); }
   header .tagline { color: var(--dim2); font-size: 13px; }
   header .spacer { flex: 1; }
   header label { color: var(--dim); }
@@ -445,7 +438,6 @@
     header .tagline { display: none; }   /* «дерево обсуждений» и так видно */
     header .spacer { display: none; }    /* распорка только мешает переносу */
     .header-word { font-size: 13px; letter-spacing: .18em; }
-    #logoCanvas { width: 26px; height: 26px; }
     header a { font-size: 12.5px; }
     button.mini { padding: 3px 8px; font-size: 12px; }
 
@@ -486,8 +478,7 @@
        имени в углу — вернулся в начало. Раньше здесь был тупик: с открытой
        темы (?topic=…) выйти к общему виду было нечем. -->
   <a class="home" href="/" title="На главную">
-    <canvas id="logoCanvas" width="88" height="88" aria-hidden="true"></canvas>
-    <span class="header-word"><span class="noo">NOO</span><span class="sphere">SPHERE</span></span>
+    <canvas class="brand-mark" width="96" height="96" aria-hidden="true"></canvas><span class="header-word">Noosphere</span>
   </a>
   <span class="tagline" id="tagline">дерево обсуждений</span>
   <span class="seg" id="viewSeg">
