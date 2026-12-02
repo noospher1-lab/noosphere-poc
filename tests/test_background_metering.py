@@ -74,12 +74,15 @@ def _usage_rows(client, timeout=10.0):
     Ответ на публикацию приходит РАНЬШЕ, чем заканчивается оценка, — в этом вся
     суть починки. Поэтому опрос с таймаутом, а не разовая проверка.
     """
-    head = {"X-Admin-Token": os.environ.get("ADMIN_TOKEN") or ""}
+    head = {"X-Admin-Token": "t"}
     deadline = time.monotonic() + timeout
     rows = []
     while time.monotonic() < deadline:
         r = client.get("/api/dev/usage", headers=head)
-        if r.status_code == 200 and r.json()["recent"]:
+        # отказ маршрута — не «трат нет»: без этой строки 403 выглядел как
+        # поломка учёта (так и было в копии репозитория без .env)
+        assert r.status_code == 200, r.text
+        if r.json()["recent"]:
             rows = r.json()["recent"]
             break
         time.sleep(0.2)
@@ -101,6 +104,7 @@ def test_background_scoring_is_billed(client, monkeypatch):
     monkeypatch.setattr(poi, "score_argument", fake_score)
     # раскладка по позициям в этом тесте не нужна и звала бы модель отдельно
     from app import main as main_mod
+    monkeypatch.setattr(main_mod, "ADMIN_TOKEN", "t")   # не зависеть от .env
     monkeypatch.setattr(main_mod, "_assign_position_later",
                         lambda *a, **kw: asyncio.sleep(0))
 
