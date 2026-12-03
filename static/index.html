@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#03050a" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Saira:wght@400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Saira:wght@400&family=Exo+2:wght@400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/tokens.css" />
 <link rel="stylesheet" href="/brand.css" />
 <style>
@@ -76,6 +76,29 @@
   button.fp-item:hover { border-color: var(--dim2); }
   :focus-visible { outline: 2px solid var(--bronze); outline-offset: 1px; }
 
+  /* ---- шапка: справа «Создать», язык, вход, регистрация, меню ---- */
+  header #lang-switch select { border: 0 !important; margin: 0 !important; font-size: 14px !important; color: var(--dim); }
+  #presence, #poiBadge { font-size: 12px; }
+  .hdr-link { background: none; border: 0; padding: 8px 4px; font-size: 14px; }
+  .hdr-link:hover { color: #f6deaa; }
+  .pill { min-height: 36px; padding: 0 18px; border-radius: 999px; border: 1.5px solid transparent;
+    background: linear-gradient(#0a1020, #0a1020) padding-box,
+      linear-gradient(90deg, #78acff 0%, #b7c5d4 24%, #f6deaa 50%, #b7c5d4 76%, #78acff 100%) border-box;
+    font-family: 'Saira', 'Exo 2', var(--sans); font-size: 14px; letter-spacing: .04em; color: #f6ead0; white-space: nowrap; }
+  .pill:hover { border-color: transparent; color: #fff; box-shadow: 0 0 20px rgba(246,214,160,.34); }
+  header #newTopic { border-radius: 999px; min-height: 36px; padding: 0 16px; }
+  #hdrMenu { position: relative; }
+  #hdrMenu summary { list-style: none; cursor: pointer; width: 40px; height: 40px; padding: 0 10px;
+    display: flex; flex-direction: column; justify-content: center; gap: 5px; }
+  #hdrMenu summary::-webkit-details-marker { display: none; }
+  #hdrMenu summary span { height: 1.5px; background: var(--ivory); }
+  .hdr-pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 220px; padding: 8px 0;
+    background: var(--panel); border: 1px solid var(--line2); border-radius: 12px; box-shadow: 0 14px 34px rgba(0,0,0,.55); }
+  .hdr-pop a, .hdr-pop button, .hdr-pop .antispam-btn { display: block; width: 100%; text-align: left; background: none;
+    border: 0; border-radius: 0; padding: 10px 18px; font-size: 14px; color: var(--ivory); }
+  .hdr-pop a:hover, .hdr-pop button:hover { background: var(--panel2); color: #f6deaa; text-decoration: none; }
+  .hdr-pop hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
+  #registerMenuBtn { display: none; }
   /* Высота считается раскладкой, а не вычитанием константы: шапка теперь
      переносится и её высота непостоянна, а `calc(100% - 49px)` при двух
      строках шапки уводил низ страницы под экран. */
@@ -441,7 +464,7 @@
     html, body { font-size: 14px; }
     header { padding: 9px 12px; gap: 7px 10px; }
     header .tagline { display: none; }   /* «дерево обсуждений» и так видно */
-    header .spacer { display: none; }    /* распорка только мешает переносу */
+    #presence, #poiBadge { display: none; }
     .header-word { font-size: 13px; letter-spacing: .18em; }
     header a { font-size: 12.5px; }
     button.mini { padding: 3px 8px; font-size: 12px; }
@@ -464,12 +487,17 @@
     .modal-card { width: 94vw; max-width: none; max-height: 88vh; overflow: auto; }
   }
 
+  /* телефон: в шапке вход и меню, регистрация — первым пунктом меню */
+  @media (max-width: 700px) {
+    #registerBtn { display: none; }
+    body:not(.authed) #registerMenuBtn { display: block; }
+  }
+
   /* Совсем узкие экраны: убираем то, без чего можно жить, чтобы шапка
      укладывалась в две строки, а не в четыре. */
   @media (max-width: 480px) {
     header { gap: 6px 8px; }
-    #hintsBtn, #poiBadge { display: none; }
-    #presence { font-size: 12px; }
+    .header-word, #user { display: none; }
   }
 </style>
 <script src="/safe.js"></script>
@@ -485,28 +513,39 @@
   <a class="home" href="/" title="На главную">
     <canvas class="brand-mark" width="96" height="96" aria-hidden="true"></canvas><span class="header-word">Noosphere</span>
   </a>
-  <span class="tagline" id="tagline">дерево обсуждений</span>
   <span class="seg" id="viewSeg">
     <b class="seg-i on" data-view="tree">дерево</b>
     <a class="seg-i" data-view="map" data-section="catalog">каталог</a>
   </span>
+  <span class="tagline" id="tagline">дерево обсуждений</span>
   <span class="spacer"></span>
+  <!-- Привычный порядок (закон Джейкоба): слева логотип и виды, справа
+       «Создать», язык, вход и регистрация. Всё редкое — в меню. -->
   <!-- Присутствие: сколько людей завело аккаунт и сколько здесь сейчас.
        Открыто всем, включая наблюдателя, — площадка не должна казаться
        пустой комнатой тому, кто зашёл впервые. -->
   <span id="presence" class="muted"></span>
   <span id="poiBadge" class="muted"></span>
   <span id="pointsBadge" class="muted" data-section="points" style="display:none"></span>
+  <button id="newTopic" class="primary">+ Создать</button>
+  <span id="lang-switch"></span>
   <span id="user" class="muted"></span>
-  <button id="loginBtn" class="mini">Войти</button>
-  <button id="logoutBtn" class="mini" style="display:none">Выйти</button>
-  <button id="hintsBtn" class="mini">💡 Подсказки: вкл</button>
-  <button id="refresh" class="mini">↻ Обновить</button>
-  <button id="newTopic" class="primary mini">+ Создать</button>
-  <a href="/dialogue.html" data-section="trainer" title="Разговор с ИИ по одному вопросу — покажет сильные и слабые стороны твоего рассуждения">Тренажёр ▸</a>
-  <a href="/vote.html" data-section="votes" title="Голосования — совещательная карта мнений (по головам и по весу); можно проголосовать или создать своё">Голосования ▸</a>
-  <a href="/profile.html" data-section="profile" title="Мой кабинет — вклад, баллы и остаток на счёте для работы с ИИ">Кабинет ▸</a>
-  <a href="/graph.html" title="Карта проблем и ветки обсуждений слоями — где нет ответа, где открытый вопрос, что держится">Граф ▸</a>
+  <button id="loginBtn" class="hdr-link">Войти</button>
+  <button id="registerBtn" class="pill">Регистрация</button>
+  <details id="hdrMenu">
+    <summary aria-label="Меню" title="Меню"><span></span><span></span><span></span></summary>
+    <div class="hdr-pop">
+      <button id="registerMenuBtn">Регистрация</button>
+      <a href="/profile.html" data-section="profile" title="Мой кабинет — вклад, баллы и остаток на счёте для работы с ИИ">Кабинет</a>
+      <a href="/graph.html" title="Карта проблем и ветки обсуждений слоями — где нет ответа, где открытый вопрос, что держится">Граф</a>
+      <a href="/dialogue.html" data-section="trainer" title="Разговор с ИИ по одному вопросу — покажет сильные и слабые стороны твоего рассуждения">Тренажёр</a>
+      <a href="/vote.html" data-section="votes" title="Голосования — совещательная карта мнений (по головам и по весу); можно проголосовать или создать своё">Голосования</a>
+      <hr>
+      <button id="hintsBtn">💡 Подсказки: вкл</button>
+      <button id="refresh">↻ Обновить</button>
+      <button id="logoutBtn" style="display:none">Выйти</button>
+    </div>
+  </details>
 </header>
 
 <!-- Карта — ВИД внутри той же страницы, а не отдельный экран: иначе переход

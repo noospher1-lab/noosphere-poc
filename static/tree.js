@@ -172,8 +172,11 @@ function renderAuthUI() {
   const u = $("#user");
   const badge = $("#poiBadge");
   badge.innerHTML = "";
+  document.body.classList.toggle("authed", !!ME);
+  $("#registerBtn").style.display = ME ? "none" : "";
   if (ME) {
-    u.textContent = ME.name + " (@" + ME.username + ")";
+    u.textContent = ME.name;
+    u.title = "@" + ME.username;
     if (ME.color) u.style.color = ME.color;
     $("#loginBtn").style.display = "none";
     $("#logoutBtn").style.display = "";
@@ -184,7 +187,7 @@ function renderAuthUI() {
       ? "PoI 10"
       : __("PoI диалога: {0}", Math.round(ME.dialogue_poi));
   } else {
-    u.textContent = __("наблюдатель");
+    u.textContent = "";
     u.style.color = "";
     $("#loginBtn").style.display = "";
     $("#logoutBtn").style.display = "none";
@@ -4107,6 +4110,13 @@ async function openTopic(id, topic) {
 }
 $("#loginBtn").onclick = () => openAuth();
 $("#logoutBtn").onclick = () => doLogout();
+$("#registerBtn").onclick = $("#registerMenuBtn").onclick = () => openAuth(null, "register");
+// меню шапки: закрывается выбором пункта, щелчком мимо и Esc
+document.addEventListener("click", (e) => {
+  const m = $("#hdrMenu");
+  if (m.open && (!m.contains(e.target) || e.target.closest(".hdr-pop a, .hdr-pop button"))) m.open = false;
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("#hdrMenu").open = false; });
 
 // Приход с лендинга: ?login открывает вход, ?register — регистрацию. Без этого
 // человек, уже нажавший «Войти» на noosphere.live, попадал на дерево и должен
