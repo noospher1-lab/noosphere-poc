@@ -12,3 +12,9 @@
   background: linear-gradient(90deg, #78acff 0%, #b7c5d4 28%, #f6deaa 50%, #b7c5d4 72%, #78acff 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
+
+/* Ссылка внутри текста: золото знака и тонкое подчёркивание. Синий занят меткой
+   «уточнение», поэтому ссылкой он не бывает. */
+p a, li a, .note a, .lead a, .hint a, .muted > a { text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 3px; text-decoration-color: rgba(224,184,120,.45); }
+p a:hover, li a:hover, .note a:hover, .lead a:hover, .hint a:hover, .muted > a:hover { text-decoration-color: currentColor; }

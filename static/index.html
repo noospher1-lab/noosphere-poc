@@ -19,23 +19,16 @@
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ivory);
     font-family: var(--sans); font-size: 15px; line-height: 1.5;
     -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-  a { color: var(--blue); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+  a { color: var(--bronze); text-decoration: none; }
+  a:hover { color: #f6deaa; }
 
   /* Шапка ПЕРЕНОСИТСЯ, а не сжимается: на телефоне десяток кнопок в одну
      строку не влезает никогда, и без переноса они уезжали за край экрана
      вместе со всей страницей (горизонтальная прокрутка на 959px при 390
      доступных). Лучше две-три строки, чем половина интерфейса за кадром. */
-  header {
-    display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px;
-    padding: 11px 18px; border-bottom: 1px solid var(--line); background: var(--panel);
-    flex: none;
-  }
   header .tagline { color: var(--dim2); font-size: 13px; }
   header .spacer { flex: 1; }
   header label { color: var(--dim); }
-  header a { font-size: 13px; color: var(--dim); }
-  header a:hover { color: var(--blue); }
 
   select, button, input, textarea {
     font-family: var(--sans); font-size: 13px; color: var(--ivory);
@@ -76,31 +69,6 @@
   button.fp-item:hover { border-color: var(--dim2); }
   :focus-visible { outline: 2px solid var(--bronze); outline-offset: 1px; }
 
-  /* ---- шапка: справа «Создать», язык, вход, регистрация, меню ---- */
-  header #lang-switch select { border: 0 !important; margin: 0 !important; font-size: 14px !important; color: var(--dim); }
-  #presence, #poiBadge { font-size: 12px; }
-  .hdr-link { background: none; border: 0; padding: 8px 4px; font-size: 14px; }
-  .hdr-link:hover { color: #f6deaa; }
-  header #registerBtn { min-height: 36px; padding: 0 18px; border-radius: 999px; border: 1.5px solid transparent;
-    background: linear-gradient(#0a1020, #0a1020) padding-box,
-      linear-gradient(90deg, #78acff 0%, #b7c5d4 24%, #f6deaa 50%, #b7c5d4 76%, #78acff 100%) border-box;
-    font-family: 'Saira', 'Exo 2', var(--sans); font-size: 14px; letter-spacing: .04em; color: #f6ead0; white-space: nowrap; }
-  header #registerBtn:hover { border-color: transparent; color: #fff; box-shadow: 0 0 20px rgba(246,214,160,.34); }
-  header #newTopic { border-radius: 999px; min-height: 36px; padding: 0 16px; }
-  #hdrMenu { position: relative; }
-  #hdrMenu summary { list-style: none; cursor: pointer; width: 40px; height: 40px; padding: 0 10px;
-    display: flex; flex-direction: column; justify-content: center; gap: 5px; }
-  #hdrMenu summary::-webkit-details-marker { display: none; }
-  #hdrMenu summary span { height: 1.5px; background: var(--ivory); }
-  .hdr-pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 220px; padding: 8px 0;
-    background: var(--panel); border: 1px solid var(--line2); border-radius: 12px; box-shadow: 0 14px 34px rgba(0,0,0,.55); }
-  .hdr-pop a, .hdr-pop button, .hdr-pop .antispam-btn { display: block; width: 100%; text-align: left; background: none;
-    border: 0; border-radius: 0; padding: 10px 18px; font-size: 14px; color: var(--ivory); }
-  .hdr-pop a:hover, .hdr-pop button:hover { background: var(--panel2); color: #f6deaa; text-decoration: none; }
-  .hdr-pop hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
-  #registerMenuBtn { display: none; }
-  body:not(.authed) .hdr-pop a[href="/profile.html"] { display: none; }
-  header #tagline { display: none; }   /* вид уже назван переключателем рядом */
   /* Высота считается раскладкой, а не вычитанием константы: шапка теперь
      переносится и её высота непостоянна, а `calc(100% - 49px)` при двух
      строках шапки уводил низ страницы под экран. */
@@ -197,6 +165,7 @@
     border: 1px solid var(--bronze); color: var(--bronze); font-family: var(--mono);
     font-size: 12px; display: flex; align-items: center; justify-content: center; }
   .guide .step .b { color: var(--ivory); font-weight: 600; }
+  .guide .step > div:last-child { min-width: 0; overflow-wrap: anywhere; }
   .guide .step p { margin: 3px 0 0; color: var(--dim); line-height: 1.55; }
 
   /* полоса «условия изменились» — между шапкой и рабочей областью */
@@ -328,12 +297,12 @@
   .plink:last-of-type { border-bottom: none; }
   .pl-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .pl-title { flex: 1 1 auto; min-width: 0; color: var(--ivory); cursor: pointer; }
-  .pl-title:hover { color: var(--blue); }
+  .pl-title:hover { color: #f6deaa; }
   .pl-meta { color: var(--dim2); font-size: 12px; margin-top: 3px; }
   .pl-meta .q { color: var(--dim); }
   .chain { margin-top: 8px; font-size: 12.5px; color: var(--dim); }
   .chain .t { color: var(--ivory); cursor: pointer; margin-right: 10px; }
-  .chain .t:hover { color: var(--blue); }
+  .chain .t:hover { color: #f6deaa; }
   .chain .t.cyc { color: var(--orange); }
   /* выбор в разборе: сойтись к существующей причине или завести новую */
   .causebox { margin-top: 8px; }
@@ -348,7 +317,7 @@
   .plinks { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 2px; }
   .plinks .pl { font-size: 12px; color: var(--dim2); cursor: pointer; }
   .plinks .pl.up { color: var(--bronze); }
-  .plinks .pl:hover { color: var(--blue); text-decoration: underline; }
+  .plinks .pl:hover { color: #f6deaa; }
 
   /* принадлежность узла нескольким проблемам */
   .belong { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
@@ -464,11 +433,9 @@
      остальное. */
   @media (max-width: 860px) {
     html, body { font-size: 14px; }
-    header { padding: 9px 12px; gap: 7px 10px; }
     header .tagline { display: none; }   /* «дерево обсуждений» и так видно */
     #presence, #poiBadge { display: none; }
     .header-word { font-size: 13px; letter-spacing: .18em; }
-    header a { font-size: 12.5px; }
     button.mini { padding: 3px 8px; font-size: 12px; }
 
     /* Одна прокрутка страницы вместо двух маленьких окон (А7, 25.09): дерево
@@ -489,28 +456,13 @@
     .modal-card { width: 94vw; max-width: none; max-height: 88vh; overflow: auto; }
   }
 
-  /* телефон: в шапке вход и меню, регистрация — первым пунктом меню */
-  @media (max-width: 700px) {
-    header #registerBtn { display: none; }
-    body:not(.authed) #registerMenuBtn { display: block; }
-    /* первый ряд: логотип … язык, вход, меню; второй: виды … «Создать» */
-    header .home { order: 1; margin-right: auto; }
-    header #lang-switch { order: 2; }
-    header #loginBtn { order: 3; }
-    header #hdrMenu { order: 4; }
-    header .spacer { order: 5; flex: 0 0 100%; height: 0; }
-    header #viewSeg { order: 6; margin-right: auto; }
-    header #pointsBadge { order: 7; }
-    header #newTopic { order: 8; }
-  }
-
   /* Совсем узкие экраны: убираем то, без чего можно жить, чтобы шапка
      укладывалась в две строки, а не в четыре. */
   @media (max-width: 480px) {
-    header { gap: 6px 8px; }
     .header-word, #user { display: none; }
   }
 </style>
+<link rel="stylesheet" href="/header.css" />
 <script src="/safe.js"></script>
 <script src="/antispam.js"></script>
 <script src="/i18n/catalog.js"></script>
@@ -540,7 +492,7 @@
   <span id="pointsBadge" class="muted" data-section="points" style="display:none"></span>
   <button id="newTopic" class="primary">+ Создать</button>
   <span id="lang-switch"></span>
-  <span id="user" class="muted"></span>
+  <a id="user" href="/profile.html"></a>
   <button id="loginBtn" class="hdr-link">Войти</button>
   <button id="registerBtn">Регистрация</button>
   <details id="hdrMenu">
@@ -549,6 +501,7 @@
       <button id="registerMenuBtn">Регистрация</button>
       <a href="/profile.html" data-section="profile" title="Мой кабинет — вклад, баллы и остаток на счёте для работы с ИИ">Кабинет</a>
       <a href="/graph.html" title="Карта проблем и ветки обсуждений слоями — где нет ответа, где открытый вопрос, что держится">Граф</a>
+      <a href="/values.html" data-section="values" title="Живой список ценностей и кандидаты в новые">Ценности</a>
       <a href="/dialogue.html" data-section="trainer" title="Разговор с ИИ по одному вопросу — покажет сильные и слабые стороны твоего рассуждения">Тренажёр</a>
       <a href="/vote.html" data-section="votes" title="Голосования — совещательная карта мнений (по головам и по весу); можно проголосовать или создать своё">Голосования</a>
       <hr>
@@ -662,6 +615,7 @@
 <script src="/map-ui.js"></script>
 <script src="/map-view.js"></script>
 <script src="/tree.js"></script>
+<script src="/header.js"></script>
 <script src="/points.js"></script>
 </body>
 </html>

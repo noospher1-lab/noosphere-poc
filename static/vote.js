@@ -293,7 +293,6 @@ async function finalize() {
 // ---------- boot ----------
 async function boot() {
   try { ME = await api("/api/auth/me"); } catch (_) {}
-  if (ME && ME.name) $("#user").textContent = ME.name;
   const id = qs.get("id");
   if (id) { try { await loadDetail(Number(id)); } catch (e) { err(__("Голосование не найдено: {0}", e.message)); renderList(); } }
   else renderList();

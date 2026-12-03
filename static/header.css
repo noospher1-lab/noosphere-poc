@@ -1,0 +1,63 @@
+/* Шапка — одна на все экраны графа. Привычный порядок (закон Джейкоба): слева
+   логотип, виды и название страницы; справа язык, вход, регистрация, меню.
+   На главной разметка своя (index.html + tree.js), на остальных её достраивает
+   header.js. Подключается после стилей страницы. */
+header { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; min-height: 62px;
+  padding: 10px 18px; border-bottom: 1px solid var(--line); background: var(--panel); flex: none; }
+header .spacer { flex: 1; }
+header .here { font-size: 14px; color: var(--ivory); white-space: nowrap; }
+header #user { font-size: 14px; color: var(--bronze); max-width: 240px; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; }
+header #user:empty { display: none; }
+header button { font-family: var(--sans); cursor: pointer; color: var(--ivory); }
+header .seg { display: inline-flex; border: 1px solid var(--line2); border-radius: 999px; overflow: hidden; }
+header .seg .seg-i { padding: 5px 13px; font-size: 13px; color: var(--dim); text-decoration: none; }
+header .seg a.seg-i:hover { color: #f6deaa; }
+/* ---- шапка: справа «Создать», язык, вход, регистрация, меню ---- */
+header #lang-switch select { border: 0 !important; margin: 0 !important; font-size: 14px !important; color: var(--dim); }
+#presence, #poiBadge, #pointsBadge { font-size: 12px; color: var(--dim); }
+.hdr-link { background: none; border: 0; padding: 8px 4px; font-size: 14px; }
+.hdr-link:hover { color: #f6deaa; }
+header #registerBtn { display: inline-flex; align-items: center; min-height: 36px; text-decoration: none; padding: 0 18px; border-radius: 999px; border: 1.5px solid transparent;
+  background: linear-gradient(#0a1020, #0a1020) padding-box,
+    linear-gradient(90deg, #78acff 0%, #b7c5d4 24%, #f6deaa 50%, #b7c5d4 76%, #78acff 100%) border-box;
+  font-family: 'Saira', 'Exo 2', var(--sans); font-size: 14px; letter-spacing: .04em; color: #f6ead0; white-space: nowrap; }
+header #registerBtn:hover { border-color: transparent; color: #fff; box-shadow: 0 0 20px rgba(246,214,160,.34); }
+header #newTopic { border-radius: 999px; min-height: 36px; padding: 0 16px; }
+#hdrMenu { position: relative; }
+header .hdr-link { color: var(--ivory); text-decoration: none; }
+#hdrMenu summary { list-style: none; cursor: pointer; width: 40px; height: 40px; padding: 0 10px;
+  display: flex; flex-direction: column; justify-content: center; gap: 5px; }
+#hdrMenu summary::-webkit-details-marker { display: none; }
+#hdrMenu summary span { height: 1.5px; background: var(--ivory); }
+.hdr-pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 220px; padding: 8px 0;
+  background: var(--panel); border: 1px solid var(--line2); border-radius: 12px; box-shadow: 0 14px 34px rgba(0,0,0,.55); }
+.hdr-pop a, .hdr-pop button, .hdr-pop .antispam-btn { display: block; width: 100%; text-align: left; background: none;
+  border: 0; border-radius: 0; padding: 10px 18px; font-size: 14px; color: var(--ivory); }
+.hdr-pop a:hover, .hdr-pop button:hover { background: var(--panel2); color: #f6deaa; text-decoration: none; }
+.hdr-pop hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
+#registerMenuBtn { display: none; }
+body:not(.authed) .hdr-pop a[href="/profile.html"] { display: none; }
+header #tagline { display: none; }   /* вид уже назван переключателем рядом */
+/* телефон: в шапке вход и меню, регистрация — первым пунктом меню */
+@media (max-width: 700px) {
+  header #registerBtn { display: none; }
+  body:not(.authed) #registerMenuBtn { display: block; }
+  /* первый ряд: логотип … язык, вход, меню; второй: виды … «Создать» */
+  header .home { order: 1; margin-right: auto; }
+  header #lang-switch { order: 2; }
+  header #loginBtn { order: 3; }
+  header #hdrMenu { order: 4; }
+  header .spacer { order: 5; flex: 0 0 100%; height: 0; }
+  header .here { order: 7; overflow: hidden; text-overflow: ellipsis; max-width: 45vw; }
+  header #viewSeg { order: 6; margin-right: auto; }
+  header #pointsBadge { order: 7; }
+  header #newTopic { order: 8; }
+}
+
+@media (max-width: 860px) { header { padding: 9px 12px; gap: 7px 10px; } .header-word { font-size: 13px; letter-spacing: .18em; } #poiBadge { display: none; } }
+/* планшет: рядом с названием страницы слову уже тесно — остаётся знак */
+@media (max-width: 900px) { .home .header-word { display: none; } }
+@media (max-width: 480px) { header #user { display: none; } }
+/* телефон: во втором ряду рядом с названием страницы вкладу нет места, он есть в кабинете */
+@media (max-width: 700px) { header .here ~ #pointsBadge, header .here ~ #poiBadge { display: none; } }

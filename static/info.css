@@ -9,14 +9,9 @@ body { margin: 0; background: var(--bg); color: var(--ivory); font-family: var(-
   font-size: 15px; line-height: 1.55; }
 /* длинная строка без пробелов раздвигала страницу до 3000+ px на телефоне (QA 28.09) */
 main, .fact, .frow, .answer, blockquote { overflow-wrap: anywhere; }
-a { color: var(--blue); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a { color: var(--bronze); text-decoration: none; }
+a:hover { color: #f6deaa; }
 button, input, select, textarea { font: inherit; }
-header { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px;
-  padding: 11px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
-header .tagline { color: var(--dim2); font-size: 13px; }
-header .spacer { flex: 1; }
-header nav a { font-size: 13px; color: var(--dim); margin-left: 14px; display: inline-block; padding: 12px 0; }
 main { max-width: 1080px; margin: 0 auto; padding: 22px 16px 80px; }
 h1 { font-size: 28px; line-height: 1.2; margin: 4px 0 10px; font-weight: 650; }
 h2 { font-size: 20px; margin: 36px 0 6px; font-weight: 650; scroll-margin-top: 12px; }

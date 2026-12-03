@@ -122,7 +122,7 @@ function renderEmptyDetail() {
 function shortEmpty() {
   const e = el("div", "empty");
   e.innerHTML =
-    __("<h3>Выбери обсуждение слева</h3><p>Верхняя ветка — проблема, вопрос, предложение, тезис или разбор. Разворачивай её, чтобы читать доводы за и против, задавать вопросы и добавлять свои.</p><p class='muted'>Или начни своё — кнопка «Создать» сверху. Подсказки можно выключить кнопкой «💡 Подсказки» вверху.</p>");
+    __("<h3>Выбери обсуждение слева</h3><p>Верхняя ветка — проблема, вопрос, предложение, тезис или разбор. Разворачивай её, чтобы читать доводы за и против, задавать вопросы и добавлять свои.</p><p class='muted'>Или начни своё — кнопка «Создать» сверху. Подсказки можно выключить в меню ☰ вверху.</p>");
   return e;
 }
 function guidePanel() {
@@ -162,7 +162,7 @@ function guidePanel() {
   }
   const foot = el("p", "muted");
   foot.style.marginTop = "16px";
-  foot.innerHTML = __("Выбери обсуждение слева, чтобы начать. Эти подсказки можно выключить кнопкой «💡 Подсказки» вверху.");
+  foot.innerHTML = __("Выбери обсуждение слева, чтобы начать. Эти подсказки можно выключить в меню ☰ вверху.");
   g.appendChild(foot);
   return g;
 }
@@ -4111,12 +4111,6 @@ async function openTopic(id, topic) {
 $("#loginBtn").onclick = () => openAuth();
 $("#logoutBtn").onclick = () => doLogout();
 $("#registerBtn").onclick = $("#registerMenuBtn").onclick = () => openAuth(null, "register");
-// меню шапки: закрывается выбором пункта, щелчком мимо и Esc
-document.addEventListener("click", (e) => {
-  const m = $("#hdrMenu");
-  if (m.open && (!m.contains(e.target) || e.target.closest(".hdr-pop a, .hdr-pop button"))) m.open = false;
-});
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("#hdrMenu").open = false; });
 
 // Приход с лендинга: ?login открывает вход, ?register — регистрацию. Без этого
 // человек, уже нажавший «Войти» на noosphere.live, попадал на дерево и должен

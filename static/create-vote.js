@@ -51,9 +51,7 @@ async function boot() {
 
   let me = null;
   try { me = await api("/api/auth/me"); } catch (_) {}
-  if (me && me.name) {
-    $("#user").textContent = me.name;
-  } else {
+  if (!me || !me.name) {
     $("#auth-msg").classList.remove("hidden");
     $("#submit").disabled = true;
   }

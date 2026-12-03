@@ -17,12 +17,12 @@
   },
   "(кто насколько разобрался). Оно совещательное: это карта размежевания, а не команда системе.": {
    "where": [
-    "create-vote.html:98"
+    "create-vote.html:91"
    ]
   },
   "(минимум два)": {
    "where": [
-    "create-vote.html:113"
+    "create-vote.html:106"
    ]
   },
   "(опция)": {
@@ -37,7 +37,7 @@
   },
   "+ Создать": {
    "where": [
-    "index.html:530"
+    "index.html:493"
    ]
   },
   "+ атрибуция": {
@@ -57,7 +57,7 @@
   },
   "+ добавить вариант": {
    "where": [
-    "create-vote.html:115"
+    "create-vote.html:108"
    ]
   },
   "+ задать вопрос": {
@@ -72,7 +72,7 @@
   },
   "+ создать": {
    "where": [
-    "vote.html:124"
+    "vote.html:116"
    ]
   },
   "+ строка масштаба": {
@@ -82,27 +82,27 @@
   },
   ". Прерваться и вернуться позже можно, но пройденные ходы не возвращаются.": {
    "where": [
-    "dialogue.html:124"
+    "dialogue.html:113"
    ]
   },
   "30 дней": {
    "where": [
-    "opinion.js:83"
+    "opinion.js:77"
    ]
   },
   "50 центов": {
    "where": [
-    "dialogue.html:123"
+    "dialogue.html:112"
    ]
   },
   "7 дней": {
    "where": [
-    "opinion.js:83"
+    "opinion.js:77"
    ]
   },
   ": опубликованный текст неизменен и остаётся в общем корпусе.": {
    "where": [
-    "index.html:584"
+    "index.html:548"
    ]
   },
   "<a class=\"card vote-card\" href=\"/vote.html?id={0}\"> <div class=\"vc-q\">{1}</div> <div class=\"vc-topic\">Обсуждение: {2}</div> <div class=\"vc-meta\">{3} &nbsp;· голосов: {4} · вариантов: {5} </div> </a>": {
@@ -137,7 +137,7 @@
   },
   "<article class=\"card pcard {0}\"> <div><a class=\"title\" href=\"position.html?id={1}\">{2}</a>{3} {4} <div class=\"counts\"><span>сейчас <b>{5}</b></span> <span class=\"{6}\">{7}{8} {9}</span> <span><span class=\"dot stood\"></span> устояли <b>{10}</b></span> <span><span class=\"dot unchecked\"></span> не проверены <b>{11}</b></span> <span><span class=\"dot converted\"></span> переубеждены <b>{12}</b></span></div> {13}</div> <div class=\"flows\">{14}{15} {16}</div> </article>": {
    "where": [
-    "opinion.js:703"
+    "opinion.js:697"
    ]
   },
   "<article class=\"fact\" id=\"f{0}\" data-id=\"{1}\"> <div class=\"head\"> <span class=\"kind {2}\" title=\"{3}\">{4}</span> <div class=\"title\">{5}{6}</div> </div> {7} {8} {9} {10} <div class=\"src\">источник: {11} {12}</div> <div class=\"foot\"> {13} <span class=\"spacer\"></span> <span>внёс {14}, {15}</span> <a class=\"idlink\" href=\"#f{16}\" title=\"Чтобы сослаться на это сведение в доводе, напишите в тексте #с{17}\">#с{18}</a> {19} {20} </div> <div class=\"repform\" hidden></div> {21} </article>": {
@@ -157,7 +157,7 @@
   },
   "<b>Прежде чем опубликовать</b> <p class=\"msg\">Опубликованный текст нельзя отредактировать — ни сейчас, ни потом. На нём строят ответы, и он остаётся в общем корпусе. Снять свой текст целиком можно в течение часа и только пока никто не ответил; позже — отзыв и примечание сбоку.</p> <div class=\"btns\"><button type=\"button\" class=\"btn primary\">Понятно, публикую</button><button type=\"button\" class=\"btn\">Вернуться к тексту</button></div>": {
    "where": [
-    "opinion.js:198"
+    "opinion.js:192"
    ]
   },
   "<button class=\"linkbtn rm\">снять</button>": {
@@ -172,32 +172,32 @@
   },
   "<button type=\"button\" class=\"act\" data-same=\"{0}\">у меня тот же вопрос</button>": {
    "where": [
-    "opinion.js:553"
+    "opinion.js:547"
    ]
   },
   "<button type=\"button\" class=\"btn link\" id=\"undo\">Отменить</button>": {
    "where": [
-    "opinion.js:414"
+    "opinion.js:408"
    ]
   },
   "<button type=\"button\" class=\"btn\" id=\"why\">Написать уточнение</button>{0}": {
    "where": [
-    "opinion.js:421"
+    "opinion.js:415"
    ]
   },
   "<button type=\"button\" class=\"btn\" id=\"why\">Объяснить почему</button>{0}": {
    "where": [
-    "opinion.js:417"
+    "opinion.js:411"
    ]
   },
   "<button type=\"button\" class=\"btn\">Ответить на выделенное</button>": {
    "where": [
-    "opinion.js:233"
+    "opinion.js:227"
    ]
   },
   "<div class=\"bar3 {0}\" role=\"img\" aria-label=\"устояли {1}, не проверены {2}, переубеждены {3}\"> <span class=\"stood\" style=\"width:{4}\"></span> <span class=\"unchecked\" style=\"width:{5}\"></span> <span class=\"converted\" style=\"width:{6}\"></span></div>": {
    "where": [
-    "opinion.js:72"
+    "opinion.js:66"
    ]
   },
   "<div class=\"byline\">по данным: {0}</div>": {
@@ -207,37 +207,37 @@
   },
   "<div class=\"card personal\"> <div class=\"lbl\">Вы в этой позиции · главное возражение, которое вы ещё не видели</div> <div class=\"objection\">{0}<div class=\"text\" id=\"obj-text\">{1}</div></div> <div class=\"msg\">Этот довод увёл отсюда {2} {3}. {4} прочитали его и остались. <a href=\"/n/{5}\">открыть в дереве</a></div> <div class=\"btns\" id=\"obj-btns\"> <button type=\"button\" class=\"btn\" data-r=\"not_convinced\">Не убедило</button> <button type=\"button\" class=\"btn\" data-r=\"partial\">Частично — уточню</button> <button type=\"button\" class=\"btn warn\" data-r=\"convinced\">Убедило</button> </div> <div class=\"msg\" id=\"pmsg\" role=\"status\"></div></div>": {
    "where": [
-    "opinion.js:391"
+    "opinion.js:385"
    ]
   },
   "<div class=\"card personal\"><div class=\"lbl\">Вы в этой позиции · все главные возражения вы уже видели и ответили на них.</div></div>": {
    "where": [
-    "opinion.js:388"
+    "opinion.js:382"
    ]
   },
   "<div class=\"card personal\"><div class=\"lbl\">Вы не в этой позиции.</div> <div class=\"btns\"><button type=\"button\" class=\"btn primary\" id=\"join-pos\">Это моя позиция</button></div> <div class=\"msg\" id=\"pmsg\" role=\"status\"></div></div>": {
    "where": [
-    "opinion.js:363"
+    "opinion.js:357"
    ]
   },
   "<div class=\"card personal\"><div class=\"lbl\">Позиция раскололась — уточните, какая часть ваша:</div> <div class=\"btns\">{0}</div> <div class=\"msg\" id=\"pmsg\" role=\"status\"></div></div>": {
    "where": [
-    "opinion.js:375"
+    "opinion.js:369"
    ]
   },
   "<div class=\"card personal\"><span class=\"lbl\"><a href=\"{0}\">Войдите</a>, чтобы встать в эту позицию или ответить на её возражения.</span></div>": {
    "where": [
-    "opinion.js:358"
+    "opinion.js:352"
    ]
   },
   "<div class=\"card\">Нужен аккаунт: <a href=\"/\">войди на главной</a> и возвращайся.</div>": {
    "where": [
-    "dialogue.js:225"
+    "dialogue.js:224"
    ]
   },
   "<div class=\"choices\" role=\"radiogroup\" aria-label=\"Что вы делаете\"> {0} </div>": {
    "where": [
-    "opinion.js:126"
+    "opinion.js:120"
    ]
   },
   "<div class=\"compose\"> <textarea id=\"msg\" placeholder=\"Твой ответ…\"></textarea> <button class=\"btn\" id=\"send\">Отправить</button></div>": {
@@ -252,17 +252,17 @@
   },
   "<div class=\"crumbs\"><a href=\"/n/{0}\">Дерево обсуждения</a><span class=\"sep\">›</span><span>карта позиций</span></div> <h1>{1}</h1>": {
    "where": [
-    "opinion.js:619"
+    "opinion.js:613"
    ]
   },
   "<div class=\"crumbs\"><a href=\"opinion.html?root={0}\">{1}</a><span class=\"sep\">›</span><span>позиция</span></div> <h1>{2}</h1> <div class=\"meta\">Позиция собрана из {3} {4} · существует с {5} · держится, пока в ней есть хотя бы один человек</div> {6}": {
    "where": [
-    "opinion.js:271"
+    "opinion.js:265"
    ]
   },
   "<div class=\"flow-h\"><span>Пришли</span><span>{0}</span></div>{1} <div class=\"sep-line\"></div> <div class=\"flow-h\"><span>Ушли</span><span>{2}</span></div>{3}": {
    "where": [
-    "opinion.js:462"
+    "opinion.js:456"
    ]
   },
   "<div class=\"fx-head\"> <input type=\"search\" class=\"fx-find\" placeholder=\"Найти фильтр…\" /> <span class=\"fx-clear\">сбросить</span> </div> <div class=\"fx-body\"></div>": {
@@ -272,27 +272,27 @@
   },
   "<div class=\"grid2\"> <section class=\"card\" aria-labelledby=\"mv-h\"><div class=\"row-head\"><h2 id=\"mv-h\">Движение</h2><span id=\"tabs\"></span></div> <div id=\"movement\"></div></section> <section class=\"card\" aria-labelledby=\"ch-h\"><div class=\"row-head\"><h2 id=\"ch-h\">Состав во времени</h2></div> <div id=\"chart\" class=\"chart\"></div></section> </div> <div class=\"grid2\"> <section class=\"card\" aria-labelledby=\"cx-h\"><h2 id=\"cx-h\">Точки расхождения</h2> <p class=\"sub\" style=\"margin-top:4px\">Вопросы и возражения «не доказывает», на которых сторонники делятся или уходят</p><div id=\"cruxes\"></div></section> <section class=\"card\" aria-labelledby=\"mo-h\"><h2 id=\"mo-h\">Что сдвигало людей</h2> <p class=\"sub\" style=\"margin-top:4px\">Доводы по числу вызванных переходов, а не по реакциям</p><div id=\"movers\"></div></section> </div> <section class=\"card\" style=\"margin-top:18px\" aria-labelledby=\"er-h\" id=\"errors-card\"><h2 id=\"er-h\">Признанные ошибки</h2><div id=\"errors\" style=\"margin-top:10px\"></div></section> <p class=\"caption\">{0}</p>": {
    "where": [
-    "opinion.js:316"
+    "opinion.js:310"
    ]
   },
   "<div class=\"item err\"> <div><div class=\"text\">{0}</div> <div class=\"stat\"><b>Примечание автора:</b> {1} Довод остаётся в графе, но больше не держит позицию.</div></div> <div><div class=\"big\" style=\"font-size:22px;font-weight:650\">{2}</div> <div class=\"stat\">изменили мнение после примечания</div></div></div>": {
    "where": [
-    "opinion.js:588"
+    "opinion.js:582"
    ]
   },
   "<div class=\"item\"><div class=\"head\"><a class=\"title\" href=\"position.html?id={0}\">{1}</a> {2}</div> <div class=\"stat\">в позиции {3} из {4} нужных для карты</div></div>": {
    "where": [
-    "opinion.js:691"
+    "opinion.js:685"
    ]
   },
   "<div class=\"item\"{0}> <div class=\"head\">{1}{2}</div> <div class=\"text\">{3}</div> {4} <div class=\"stat\">{5}</div> <div class=\"btns\" style=\"margin-top:6px\"> {6} <button type=\"button\" class=\"act\" data-reply=\"{7}\">ответить</button></div> </div>": {
    "where": [
-    "opinion.js:545"
+    "opinion.js:539"
    ]
   },
   "<div class=\"legend\"><span><span class=\"dot stood\"></span>устояли</span><span><span class=\"dot unchecked\"></span>не проверены</span><span><span class=\"dot converted\"></span>ушли, накопительно</span></div> <svg viewBox=\"0 0 {0} {1}\" role=\"img\" aria-label=\"Состав позиции по дням: устояли, не проверены, ушли\"> {2} <polygon points=\"{3}\" fill=\"var(--converted)\" opacity=\".85\"/> <polygon points=\"{4}\" fill=\"var(--unchecked)\"/> <polygon points=\"{5}\" fill=\"var(--stood)\"/> <line id=\"cursor\" x1=\"{6}\" x2=\"{7}\" y1=\"6\" y2=\"{8}\" stroke=\"#edeef2\" stroke-dasharray=\"3 3\"/> <text x=\"{9}\" y=\"{10}\" fill=\"#828a9c\" font-size=\"11\">{11}</text> <text x=\"{12}\" y=\"{13}\" fill=\"#828a9c\" font-size=\"11\" text-anchor=\"end\">{14}</text> </svg> <div class=\"scrub\"><label for=\"scrub\">Прокрутить назад по неделям</label> <input id=\"scrub\" type=\"range\" min=\"0\" max=\"{15}\" value=\"{16}\"> <div class=\"scrub-out\" id=\"scrub-out\" aria-live=\"polite\"></div></div>": {
    "where": [
-    "opinion.js:486"
+    "opinion.js:480"
    ]
   },
   "<div class=\"muted\" style=\"font-size:12.5px;margin-bottom:8px\"> участников: {0} · средний вес: {1}</div> {2}": {
@@ -307,12 +307,12 @@
   },
   "<div class=\"muted\" style=\"padding:10px\">не удалось загрузить: {0}<br>Обнови страницу через минуту.</div>": {
    "where": [
-    "tree.js:4177"
+    "tree.js:4171"
    ]
   },
   "<div class=\"muted\">никого {0}</div>": {
    "where": [
-    "opinion.js:448"
+    "opinion.js:442"
    ]
   },
   "<div class=\"mv-bar\"> <span class=\"btn mv-fx\">☰ фильтры<span class=\"badge mv-fxn\" style=\"display:none\"></span></span> <input type=\"search\" class=\"mv-q\" placeholder=\"Поиск по обсуждениям, тегам и странам…\" /> <select class=\"mv-sort\"> <option value=\"nodes\">сначала активные</option> <option value=\"people\">больше участников</option> <option value=\"poi\">выше PoI текста</option> <option value=\"title\">по алфавиту</option> </select> <span class=\"mv-hits\"></span> </div> <div class=\"mv-stage\"> <aside class=\"drawer mv-drawer\"> <div class=\"drawer-head\"><b>Фильтры</b><span class=\"drawer-close\">×</span></div> <div class=\"mv-facets\"></div> </aside> <div class=\"mv-rows\"></div> </div>": {
@@ -377,12 +377,12 @@
   },
   "<div class=\"nums\"> <div class=\"num\"><div class=\"k\">Сейчас в позиции</div><div class=\"v\">{0}</div> <div class=\"d {1}\">{2}</div></div> <div class=\"num\"><div class=\"k\"><span class=\"dot stood\"></span>Устояли</div><div class=\"v\">{3}</div> <div class=\"d\">видели главные возражения и ответили «не убедило» или «частично»</div></div> <div class=\"num\"><div class=\"k\"><span class=\"dot unchecked\"></span>Не проверены</div><div class=\"v\">{4}</div> <div class=\"d\">на главные возражения ещё не ответили</div></div> <div class=\"num\"><div class=\"k\"><span class=\"dot converted\"></span>Переубеждены</div><div class=\"v\">{5}</div> <div class=\"d\">были здесь и ушли в другие позиции</div></div> </div> {6} <div class=\"msg\">Все, кто когда-либо держался этой позиции: {7}</div>": {
    "where": [
-    "opinion.js:290"
+    "opinion.js:284"
    ]
   },
   "<div class=\"ok-title\">✓ Голосование открыто</div> <div><b>{0}</b></div> <div class=\"tally\">id <code>{1}</code> · статус {2} · вариантов: {3}</div> <div class=\"note\" style=\"margin-top:14px\"> Голосование открыто. Участники разбирают вопрос с ИИ и голосуют на <a href=\"/vote.html?id={4}\">странице голосования</a>; результат виден по головам и по весу. </div> <a class=\"btn-ghost\" href=\"/vote.html?id={5}\" style=\"text-decoration:none\">Перейти к голосованию →</a> <button class=\"btn-ghost\" id=\"again\">Создать ещё одно</button>": {
    "where": [
-    "create-vote.js:114"
+    "create-vote.js:112"
    ]
   },
   "<div class=\"opt\"> <div class=\"opt-top\"><span class=\"opt-label\">{0}</span></div> <div class=\"bar-track\"><div class=\"bar-fill bar-heads\" style=\"width:{1}%\"></div></div> <div class=\"bars\">по головам: {2} &nbsp;·&nbsp; по весу: {3}</div> <div class=\"bar-track\"><div class=\"bar-fill bar-weight\" style=\"width:{4}%\"></div></div> </div>": {
@@ -397,7 +397,7 @@
   },
   "<div class=\"rest\">ещё {0} — небольшими группами</div>": {
    "where": [
-    "opinion.js:456"
+    "opinion.js:450"
    ]
   },
   "<div class=\"row\" style=\"margin-top:8px\"> <span class=\"muted\" style=\"font-size:13px\">ИИ предлагает пояснение:</span> <button class=\"btn\" id=\"inf-yes\">Показать</button> <button class=\"btn ghost\" id=\"inf-no\">Не нужно</button></div>": {
@@ -417,12 +417,12 @@
   },
   "<div class=\"sugg\"><div class=\"why\">Это уже сказано (сходство {0}%):</div> <div>{1} {2}</div> <div class=\"btns\"><button type=\"button\" class=\"btn\" data-join=\"{3}\">Присоединиться — вместо нового текста</button></div></div>": {
    "where": [
-    "opinion.js:157"
+    "opinion.js:151"
    ]
   },
   "<div class=\"via\">главный довод: «{0}»</div>": {
    "where": [
-    "opinion.js:454"
+    "opinion.js:448"
    ]
   },
   "<div class=\"vote\"> <div class=\"q\">{0}</div> <div class=\"opts\">{1}</div> <div class=\"meta\">вес <span class=\"w\">×{2}</span> · <span class=\"st\">{3}</span> {4} · {5}</div> {6} </div>": {
@@ -437,7 +437,7 @@
   },
   "<div class=\"why\">Относится к позиции «{0}»</div>": {
    "where": [
-    "opinion.js:159"
+    "opinion.js:153"
    ]
   },
   "<div id=\"step1\"> <p class=\"muted\" id=\"add-country-hint\">{0}</p> <label class=\"f\">Расскажите своими словами<textarea name=\"text\" placeholder=\"Что произошло, где и когда. Если это из статьи или закона — ссылка ниже.\"></textarea></label> <label class=\"f\">Ссылка на источник, если есть<input name=\"url\" inputmode=\"url\" placeholder=\"https://…\" /></label> <div class=\"btns\"> <button class=\"btn primary\" id=\"intake\"{1}>Разложить по полям</button> <button class=\"btn{2}\" id=\"manual\">Заполнить вручную</button> </div> <p class=\"msg\" id=\"add-msg\"></p> </div> <div id=\"step2\" hidden></div> <p class=\"msg\" id=\"pub-msg\"></p>": {
@@ -447,7 +447,7 @@
   },
   "<form class=\"dlg\" method=\"dialog\"> <h3>{0}</h3> {1} {2} {3} <label for=\"cmp-text\" class=\"muted\">Текст</label> <textarea id=\"cmp-text\" required maxlength=\"4000\"></textarea> <div id=\"cmp-sugg\"></div> <div class=\"btns\"> <button type=\"button\" class=\"btn primary\" id=\"cmp-next\">Дальше</button> <button type=\"button\" class=\"btn\" id=\"cmp-cancel\">Отмена</button> </div> <p class=\"msg\" id=\"cmp-msg\" role=\"status\"></p> </form>": {
    "where": [
-    "opinion.js:113"
+    "opinion.js:107"
    ]
   },
   "<h2 id=\"ask\">Спросить по сведениям</h2> <p class=\"muted\">ИИ отвечает только по собранным здесь сведениям и ставит их номера. Если сведений нет — так и скажет.</p> <div class=\"card\" id=\"ask-box\"></div>": {
@@ -470,7 +470,7 @@
     "info.js:252"
    ]
   },
-  "<h3>Выбери обсуждение слева</h3><p>Верхняя ветка — проблема, вопрос, предложение, тезис или разбор. Разворачивай её, чтобы читать доводы за и против, задавать вопросы и добавлять свои.</p><p class='muted'>Или начни своё — кнопка «Создать» сверху. Подсказки можно выключить кнопкой «💡 Подсказки» вверху.</p>": {
+  "<h3>Выбери обсуждение слева</h3><p>Верхняя ветка — проблема, вопрос, предложение, тезис или разбор. Разворачивай её, чтобы читать доводы за и против, задавать вопросы и добавлять свои.</p><p class='muted'>Или начни своё — кнопка «Создать» сверху. Подсказки можно выключить в меню ☰ вверху.</p>": {
    "where": [
     "tree.js:125"
    ]
@@ -507,7 +507,7 @@
   },
   "<label class=\"why\" for=\"cmp-where\">Другое место:</label> <select class=\"select\" id=\"cmp-where\"><option value=\"\">{0}</option> {1}</select>": {
    "where": [
-    "opinion.js:159"
+    "opinion.js:153"
    ]
   },
   "<li class=\"none\"><span>Ничего не нашлось</span></li>": {
@@ -522,12 +522,12 @@
   },
   "<option value=\"\">— выбери обсуждение —</option>": {
    "where": [
-    "create-vote.js:64"
+    "create-vote.js:62"
    ]
   },
   "<option value=\"\">— не удалось загрузить список —</option>": {
    "where": [
-    "create-vote.js:73"
+    "create-vote.js:71"
    ]
   },
   "<p class=\"crumbs\"><a href=\"/n/{0}\">{1}</a></p> <h1><span class=\"muted small-h\">Сведения ·</span> {2}</h1> <nav class=\"toc toc-top\"> {3} {4} {5} <a href=\"#add\">+ Добавить сведение</a> </nav> {6} {7} {8} {9} {10} {11} <h2 id=\"add\">Добавить сведение</h2> <p class=\"muted\">{12} Имена, адреса и номера документов не пишите. Если дадите ссылку, сервер откроет страницу и проверит, есть ли там ваша выдержка дословно.</p> <div class=\"card\" id=\"add-box\"></div>": {
@@ -557,7 +557,7 @@
   },
   "<p class=\"msg\">Напишите свою позицию своими словами. Она появится в дереве обсуждения; позицией на карте она станет, когда вокруг неё соберутся люди.</p>": {
    "where": [
-    "opinion.js:128"
+    "opinion.js:122"
    ]
   },
   "<p class=\"msg\">Таких сведений не нашлось. Если знаете ответ — <a href=\"#add\">добавьте сведение</a>.</p>": {
@@ -607,17 +607,17 @@
   },
   "<p class=\"muted\">История появится через день.</p>": {
    "where": [
-    "opinion.js:471"
+    "opinion.js:465"
    ]
   },
   "<p class=\"muted\">Пока нет вопросов и возражений «не доказывает».</p>": {
    "where": [
-    "opinion.js:542"
+    "opinion.js:536"
    ]
   },
   "<p class=\"muted\">Пока никто не переходил, назвав причину.</p>": {
    "where": [
-    "opinion.js:579"
+    "opinion.js:573"
    ]
   },
   "<p class=\"muted\">Сведения, по которым искали:</p>{0}": {
@@ -637,62 +637,62 @@
   },
   "<p class=\"note\">{0}. <a href=\"{1}\">Войди</a>, чтобы разложить.</p>": {
    "where": [
-    "opinion.js:673"
+    "opinion.js:667"
    ]
   },
   "<p class=\"note\">{0}. <button type=\"button\" class=\"btn\" id=\"assign-now\">Разложить сейчас</button> <span class=\"muted\">(вызов ИИ)</span></p>": {
    "where": [
-    "opinion.js:674"
+    "opinion.js:668"
    ]
   },
   "<p class=\"note\">{0}: их раскладывает ИИ, а он сейчас недоступен. Когда вернётся, их можно будет разложить одной кнопкой.</p>": {
    "where": [
-    "opinion.js:672"
+    "opinion.js:666"
    ]
   },
   "<p class=\"note\">Не указана позиция.</p>": {
    "where": [
-    "opinion.js:249"
+    "opinion.js:243"
    ]
   },
   "<p class=\"note\">Не указано обсуждение.</p>": {
    "where": [
-    "opinion.js:601"
+    "opinion.js:595"
    ]
   },
   "<p class=\"note\">Позиция раскололась на: {0}. Кто ещё не выбрал часть, считается здесь с пометкой «не уточнил».</p>": {
    "where": [
-    "opinion.js:270"
+    "opinion.js:264"
    ]
   },
   "<p class=\"note\">Позиция складывается: на карту она выйдет, когда в ней встанут трое.</p>": {
    "where": [
-    "opinion.js:267"
+    "opinion.js:261"
    ]
   },
   "<p class=\"note\">Позиция слита с «<a href=\"position.html?id={0}\">{1}</a>».</p>": {
    "where": [
-    "opinion.js:269"
+    "opinion.js:263"
    ]
   },
   "<p class=\"note\">Сейчас в этой позиции никого нет. Она остаётся — любой может в неё вернуться.</p>": {
    "where": [
-    "opinion.js:268"
+    "opinion.js:262"
    ]
   },
   "<section class=\"card\" style=\"margin-top:16px\" aria-labelledby=\"fm-h\"><h2 id=\"fm-h\">Складываются</h2> <p class=\"sub\" style=\"margin-top:4px\">Откройте позицию, прочитайте её доводы и возражения — и встаньте в неё, если она ваша.</p> {0} </section>": {
    "where": [
-    "opinion.js:688"
+    "opinion.js:682"
    ]
   },
   "<section class=\"card\" style=\"margin-top:18px\" aria-labelledby=\"ar-h\"><h2 id=\"ar-h\">Доводы позиции</h2> {0} </section>": {
    "where": [
-    "opinion.js:347"
+    "opinion.js:341"
    ]
   },
   "<section class=\"card\" style=\"margin-top:18px\"><h2>Открытые вопросы и возражения</h2><div id=\"tcruxes\" style=\"margin-top:10px\"></div></section>": {
    "where": [
-    "opinion.js:629"
+    "opinion.js:623"
    ]
   },
   "<span class=\"badge made\">создал {0}</span>": {
@@ -732,7 +732,7 @@
   },
   "<span class=\"muted\">без заметного движения {0}</span>": {
    "where": [
-    "opinion.js:714"
+    "opinion.js:708"
    ]
   },
   "<span class=\"muted\">ваше сведение отмечают другие люди</span>": {
@@ -787,18 +787,18 @@
   },
   "<span class=\"tag ok\">вы здесь</span>": {
    "where": [
-    "opinion.js:693",
-    "opinion.js:714"
+    "opinion.js:687",
+    "opinion.js:708"
    ]
   },
   "<span class=\"tag ok\">ответ найден</span>": {
    "where": [
-    "opinion.js:527"
+    "opinion.js:521"
    ]
   },
   "<span class=\"tag\">раскалывается · не уточнили {0}</span>": {
    "where": [
-    "opinion.js:714"
+    "opinion.js:708"
    ]
   },
   "<span>без ссылки</span>": {
@@ -873,7 +873,7 @@
   },
   "Noosphere — сведения: {0}": {
    "where": [
-    "info.js:641"
+    "info.js:638"
    ]
   },
   "Noosphere — участник": {
@@ -888,7 +888,12 @@
   },
   "PoI диалога": {
    "where": [
-    "profile.html:206"
+    "profile.html:198"
+   ]
+  },
+  "PoI диалога {0}": {
+   "where": [
+    "dialogue.js:227"
    ]
   },
   "PoI диалога: {0}": {
@@ -903,7 +908,7 @@
   },
   "PoI — оценка текста, не человека: она про то, как довод сделан, а не про то, кто прав.": {
    "where": [
-    "u.html:108"
+    "u.html:106"
    ]
   },
   "PoI — это качество довода": {
@@ -918,17 +923,17 @@
   },
   "{0} <div class=\"sugg\"><div class=\"why\">{1}Место в обсуждении:</div> <div>{2} → {3}</div> {4} {5} <div class=\"btns\"><button type=\"button\" class=\"btn primary\" id=\"cmp-publish\">Опубликовать</button></div> <div class=\"why\">опубликованное не редактируется</div></div>": {
    "where": [
-    "opinion.js:150"
+    "opinion.js:144"
    ]
   },
   "{0} <div class=\"toolbar\"><span id=\"tabs\"></span> <label class=\"meta\">Порядок <select class=\"select\" id=\"sort\"> <option value=\"size\">по размеру</option><option value=\"movement\">по движению</option><option value=\"random\">случайный</option> </select></label></div> <div class=\"plist\" id=\"plist\"></div> <div class=\"btns\"><button type=\"button\" class=\"btn\" id=\"no-pos\">Моей позиции здесь нет</button></div> <section class=\"card\" style=\"margin-top:18px\"><h2>Точки расхождения</h2> <p class=\"sub\" style=\"margin-top:4px\">Вопросы и возражения «не доказывает», на которых люди чаще всего уходят или стоят на своём</p> <div id=\"tcruxes\"></div></section> <p class=\"caption\">{1}</p>": {
    "where": [
-    "opinion.js:645"
+    "opinion.js:639"
    ]
   },
   "{0} <section class=\"card\" style=\"margin-top:18px\" aria-label=\"Числа позиции\" id=\"numbers\">{1}</section> <section id=\"personal\"></section>{2}": {
    "where": [
-    "opinion.js:282"
+    "opinion.js:276"
    ]
   },
   "{0} Признано: «{1}»": {
@@ -953,7 +958,7 @@
   },
   "{0} довод ещё не разложен по позициям|{0} довода ещё не разложены по позициям|{0} доводов ещё не разложены по позициям": {
    "where": [
-    "opinion.js:670"
+    "opinion.js:664"
    ],
    "plural": true
   },
@@ -1011,7 +1016,7 @@
   },
   "{0} — карта позиций": {
    "where": [
-    "opinion.js:617"
+    "opinion.js:611"
    ]
   },
   "{0} — кому принадлежит решение?": {
@@ -1051,7 +1056,7 @@
   },
   "{0}: в позиции {1} · устояли {2} · не проверены {3} · ушли {4}": {
    "where": [
-    "opinion.js:506"
+    "opinion.js:500"
    ]
   },
   "{0}: где проходит граница допустимого?": {
@@ -1086,17 +1091,17 @@
   },
   "{0}<p class=\"note\">В этом обсуждении сначала пишут свой ответ, а потом видят, кто где стоит, — чтобы ответ не подстраивался под большинство.</p> <div class=\"btns\"><button type=\"button\" class=\"btn primary\" id=\"first\">Написать свой ответ</button></div> <div class=\"plist\" id=\"plist\"></div><p class=\"caption\">{1}</p>": {
    "where": [
-    "opinion.js:637"
+    "opinion.js:631"
    ]
   },
   "{0}<p class=\"note\">Позиции ещё складываются: на карте {1} из {2} нужных. Позиция выходит на карту, когда в ней встанут {3} человека. Пока главное здесь — <a href=\"/n/{4}\">дерево обсуждения</a>.</p> {5} {6} {7} <div class=\"btns\"><button type=\"button\" class=\"btn\" id=\"no-pos\">Моей позиции здесь нет</button></div> {8} <p class=\"caption\">{9}</p>": {
    "where": [
-    "opinion.js:622"
+    "opinion.js:616"
    ]
   },
   "{0}<p class=\"note\">Сначала напишите свой ответ в обсуждении — после этого откроются числа. Так ваш ответ не подстраивается под большинство. <a href=\"/n/{1}\">К обсуждению</a></p> <p class=\"caption\">{2}</p>": {
    "where": [
-    "opinion.js:277"
+    "opinion.js:271"
    ]
   },
   "{0}» {1} Всё равно отправить?": {
@@ -1117,11 +1122,6 @@
   "«не доказывает» целится в участок — выдели фрагмент текста": {
    "where": [
     "tree.js:3328"
-   ]
-  },
-  "· PoI диалога {0}": {
-   "where": [
-    "dialogue.js:228"
    ]
   },
   "· {0} узлов": {
@@ -1193,7 +1193,7 @@
   },
   "· отсюда ушло {0} в «{1}»": {
    "where": [
-    "opinion.js:518"
+    "opinion.js:512"
    ]
   },
   "· переформулировка": {
@@ -1308,12 +1308,12 @@
   },
   "Аккаунт и всё, что ты написал, остаются за тобой. Тексты, их оценки и история участия привязаны к этому логину и переносятся вместе с ним, когда прототип станет рабочей системой.": {
    "where": [
-    "profile.html:214"
+    "profile.html:206"
    ]
   },
   "Аккаунт и данные": {
    "where": [
-    "profile.html:213"
+    "profile.html:205"
    ]
   },
   "Аккаунт не найден.": {
@@ -1323,7 +1323,7 @@
   },
   "Активность по текстам": {
    "where": [
-    "profile.html:193"
+    "profile.html:185"
    ]
   },
   "Аландские острова": {
@@ -1423,7 +1423,7 @@
   },
   "Баллы — журнал участия первых. Он ведётся с первого дня: что сделано в графе, остаётся записанным за тобой. Баллы нельзя купить и нельзя передать.": {
    "where": [
-    "profile.html:158"
+    "profile.html:150"
    ]
   },
   "Бангладеш": {
@@ -1538,7 +1538,7 @@
   },
   "В каких обсуждениях участвовал, что писал, какие проблемы заводил.": {
    "where": [
-    "profile.html:194"
+    "profile.html:186"
    ]
   },
   "Вакцинация": {
@@ -1553,7 +1553,7 @@
   },
   "Варианты": {
    "where": [
-    "create-vote.html:113"
+    "create-vote.html:106"
    ]
   },
   "Ватикан": {
@@ -1588,7 +1588,7 @@
   },
   "Верхняя ветка — проблема, вопрос, предложение, тезис или разбор. Разворачивай её, чтобы читать доводы за и против, задавать вопросы и добавлять свои.": {
    "where": [
-    "index.html:639"
+    "index.html:603"
    ]
   },
   "Вес в голосовании — отдельное: его даёт разбор проблемы с ИИ при голосовании, не PoI доводов.": {
@@ -1608,17 +1608,17 @@
   },
   "Вехи": {
    "where": [
-    "profile.html:162"
+    "profile.html:154"
    ]
   },
   "Вклад": {
    "where": [
-    "profile.html:146"
+    "profile.html:138"
    ]
   },
   "Вклад в граф": {
    "where": [
-    "u.html:101"
+    "u.html:99"
    ]
   },
   "Внести вмешательство": {
@@ -1628,7 +1628,7 @@
   },
   "Внимание: диалог платный.": {
    "where": [
-    "dialogue.html:122"
+    "dialogue.html:111"
    ]
   },
   "Вода и океаны": {
@@ -1658,16 +1658,14 @@
   },
   "Войти": {
    "where": [
-    "opinion.js:40",
-    "index.html:533",
-    "index.html:591",
-    "info.html:33",
-    "opinion.html:32"
+    "header.js:21",
+    "index.html:496",
+    "index.html:555"
    ]
   },
   "Вопрос голосования": {
    "where": [
-    "create-vote.html:110"
+    "create-vote.html:103"
    ]
   },
   "Вопрос — коротко, одним предложением": {
@@ -1712,33 +1710,33 @@
   },
   "Впиши вопрос голосования.": {
    "where": [
-    "create-vote.js:85"
+    "create-vote.js:83"
    ]
   },
   "Вход": {
    "where": [
     "tree.js:329",
-    "index.html:557"
+    "index.html:521"
    ]
   },
   "Вы присоединились. Теперь это сказали {0} {1}.": {
    "where": [
-    "opinion.js:166"
+    "opinion.js:160"
    ]
   },
   "Выбери обсуждение слева": {
    "where": [
-    "index.html:638"
+    "index.html:602"
    ]
   },
-  "Выбери обсуждение слева, чтобы начать. Эти подсказки можно выключить кнопкой «💡 Подсказки» вверху.": {
+  "Выбери обсуждение слева, чтобы начать. Эти подсказки можно выключить в меню ☰ вверху.": {
    "where": [
     "tree.js:165"
    ]
   },
   "Выбери обсуждение.": {
    "where": [
-    "create-vote.js:84"
+    "create-vote.js:82"
    ]
   },
   "Выбери тип ответа (за/против/уточнение/вопрос/предложение/разбор) и напиши. Своё сверху заводится кнопкой «Создать», там же выбирается вид. Перед отправкой ИИ-компаньон разберёт черновик и с ним можно поспорить — а опубликованный текст уже неизменен, поэтому думать стоит здесь. Решаешь всё равно ты.": {
@@ -1763,7 +1761,7 @@
   },
   "Выберите позицию, в которую переходите. Переход запишется с этим доводом как причиной. <div class=\"poslist\">{0} <button type=\"button\" class=\"btn\" data-to=\"\">Моей позиции здесь нет — выйти без позиции</button></div>": {
    "where": [
-    "opinion.js:428"
+    "opinion.js:422"
    ]
   },
   "Выборы и представительство": {
@@ -1778,7 +1776,7 @@
   },
   "Выделите фрагмент возражения, с которым согласны не полностью, или ответьте на него целиком.": {
    "where": [
-    "opinion.js:422"
+    "opinion.js:416"
    ]
   },
   "Выдержка из источника (текст)": {
@@ -1789,7 +1787,8 @@
   },
   "Выйти": {
    "where": [
-    "index.html:546"
+    "header.js:33",
+    "index.html:510"
    ]
   },
   "Вынести твой довод в отдельную позицию? Пул будет перекомпонован без него.": {
@@ -1884,7 +1883,7 @@
   },
   "Говорите свободно. Мы не просим настоящее имя.": {
    "where": [
-    "index.html:565"
+    "index.html:529"
    ]
   },
   "Голосование": {
@@ -1904,7 +1903,7 @@
   },
   "Голосование не найдено: {0}": {
    "where": [
-    "vote.js:298"
+    "vote.js:297"
    ]
   },
   "Голосование по этой проблеме": {
@@ -1919,18 +1918,19 @@
   },
   "Голосование привязано к обсуждению и показывает распределение мнений —": {
    "where": [
-    "create-vote.html:97"
+    "create-vote.html:90"
    ]
   },
   "Голосование — совещательная карта мнений: результат виден и по головам, и по весу (кто насколько разобрался). Вес даёт разбор вопроса с ИИ перед голосом.": {
    "where": [
-    "vote.html:126"
+    "vote.html:118"
    ]
   },
   "Голосования": {
    "where": [
-    "index.html:542",
-    "vote.html:122"
+    "header.js:31",
+    "index.html:506",
+    "vote.html:114"
    ]
   },
   "Голосования по этой проблеме": {
@@ -1945,7 +1945,7 @@
   },
   "Голосования — совещательная карта мнений (по головам и по весу); можно проголосовать или создать своё": {
    "where": [
-    "index.html:542"
+    "index.html:506"
    ]
   },
   "Гондурас": {
@@ -1975,15 +1975,8 @@
   },
   "Граф": {
    "where": [
-    "index.html:540"
-   ]
-  },
-  "Граф ▸": {
-   "where": [
-    "info.html:32",
-    "opinion.html:31",
-    "position.html:31",
-    "values.html:62"
+    "header.js:28",
+    "index.html:503"
    ]
   },
   "Гренада": {
@@ -2013,8 +2006,8 @@
   },
   "ДА — поддерживаю": {
    "where": [
-    "dialogue.html:149",
-    "dialogue.html:192"
+    "dialogue.html:138",
+    "dialogue.html:181"
    ]
   },
   "ДР Конго": {
@@ -2040,11 +2033,6 @@
   "Демография и старение": {
    "where": [
     "vocab"
-   ]
-  },
-  "Дерево обсуждений — читать и отвечать": {
-   "where": [
-    "graph.html:170"
    ]
   },
   "Детский спорт": {
@@ -2144,7 +2132,7 @@
   },
   "Другие сессии закроются — останется только эта.": {
    "where": [
-    "profile.html:274"
+    "profile.html:266"
    ]
   },
   "Европа": {
@@ -2164,12 +2152,12 @@
   },
   "Если опасаетесь последствий за сказанное здесь, заведите отдельную почту, не связанную с вашим именем, и выберите ник, по которому вас не узнают. И не пишите в текстах того, что вас выдаёт: имя, место работы, город.": {
    "where": [
-    "index.html:566"
+    "index.html:530"
    ]
   },
   "Если риск для вас серьёзный — заходите через VPN или Tor.": {
    "where": [
-    "index.html:567"
+    "index.html:531"
    ]
   },
   "Если так — отметь: ответ выйдет с меткой «признаёт» и этой цитатой. Если нет — ничего не делай.": {
@@ -2195,7 +2183,7 @@
   },
   "Живой список ценностей и кандидаты в новые": {
    "where": [
-    "graph.html:171"
+    "index.html:504"
    ]
   },
   "Жильё и недвижимость": {
@@ -2210,7 +2198,7 @@
   },
   "Забыли пароль?": {
    "where": [
-    "index.html:599"
+    "index.html:563"
    ]
   },
   "Зависимости": {
@@ -2220,7 +2208,7 @@
   },
   "Загрузка…": {
    "where": [
-    "index.html:635"
+    "index.html:599"
    ]
   },
   "Загрязнение и отходы": {
@@ -2275,12 +2263,12 @@
   },
   "Зафиксировать →": {
    "where": [
-    "dialogue.html:162"
+    "dialogue.html:151"
    ]
   },
   "Зачем это.": {
    "where": [
-    "dialogue.html:113"
+    "dialogue.html:102"
    ]
   },
   "Здравоохранение": {
@@ -2350,7 +2338,7 @@
   },
   "ИИ раскладывает…": {
    "where": [
-    "opinion.js:680"
+    "opinion.js:674"
    ]
   },
   "ИИ сводит близкие доводы в <b>позиции</b> — общую карту мнений по обсуждению. В позицию можно встать (на её экране), оспорить её, развить или выйти из неё в свою, если тебя свели не туда.": {
@@ -2426,27 +2414,27 @@
   },
   "Или начни своё — кнопка «Создать» сверху: проблема, вопрос, предложение, тезис или разбор.": {
    "where": [
-    "index.html:642"
+    "index.html:606"
    ]
   },
   "Или опубликовать своё —": {
    "where": [
-    "opinion.js:159"
+    "opinion.js:153"
    ]
   },
   "Имя": {
    "where": [
-    "profile.html:224"
+    "profile.html:216"
    ]
   },
   "Имя видно рядом с каждым доводом. Логин не меняется — на него ссылаются адреса профилей.": {
    "where": [
-    "profile.html:250"
+    "profile.html:242"
    ]
   },
   "Имя для отображения": {
    "where": [
-    "index.html:573"
+    "index.html:537"
    ]
   },
   "Индия": {
@@ -2516,12 +2504,12 @@
   },
   "История голосований": {
    "where": [
-    "profile.html:185"
+    "profile.html:177"
    ]
   },
   "История голосований открыта намеренно: репутацию строят люди, читая след, а не система, выставляя балл.": {
    "where": [
-    "u.html:122"
+    "u.html:120"
    ]
   },
   "Италия": {
@@ -2539,11 +2527,6 @@
     "profile.js:147"
    ]
   },
-  "К обсуждениям": {
-   "where": [
-    "u.html:82"
-   ]
-  },
   "КНДР": {
    "where": [
     "vocab"
@@ -2551,12 +2534,8 @@
   },
   "Кабинет": {
    "where": [
-    "index.html:539"
-   ]
-  },
-  "Кабинет ▸": {
-   "where": [
-    "graph.html:173"
+    "header.js:27",
+    "index.html:502"
    ]
   },
   "Кабо-Верде": {
@@ -2566,7 +2545,7 @@
   },
   "Каждое твоё сообщение обрабатывает ИИ-модель через API, а её вызов стоит денег — поэтому платно любое действие, в котором ты что-то пишешь: добавить аргумент, возразить, разветвить позицию. Диалог просто дороже остальных, потому что ходов много. Читать граф можно сколько угодно и бесплатно.": {
    "where": [
-    "dialogue.html:127"
+    "dialogue.html:116"
    ]
   },
   "Казахстан": {
@@ -2581,7 +2560,7 @@
   },
   "Как голосовал": {
    "where": [
-    "u.html:120"
+    "u.html:118"
    ]
   },
   "Как здесь всё устроено": {
@@ -2591,7 +2570,7 @@
   },
   "Как и за что голосует аккаунт — из этого складывается доверие к нему. Система репутацию не считает и не хранит: она лишь показывает след, а судят люди сами.": {
    "where": [
-    "profile.html:186"
+    "profile.html:178"
    ]
   },
   "Камбоджа": {
@@ -2616,7 +2595,7 @@
   },
   "Кандидаты в новые ценности": {
    "where": [
-    "values.html:79"
+    "values.html:71"
    ]
   },
   "Карибы": {
@@ -2636,7 +2615,7 @@
   },
   "Карта проблем и ветки обсуждений слоями — где нет ответа, где открытый вопрос, что держится": {
    "where": [
-    "index.html:540"
+    "index.html:503"
    ]
   },
   "Катар": {
@@ -2706,7 +2685,7 @@
   },
   "Код приглашения": {
    "where": [
-    "index.html:575"
+    "index.html:539"
    ]
   },
   "Колумбия": {
@@ -2786,7 +2765,7 @@
   },
   "Кто что видит": {
    "where": [
-    "index.html:567"
+    "index.html:531"
    ]
   },
   "Куба": {
@@ -2861,12 +2840,12 @@
   },
   "Логин": {
    "where": [
-    "profile.html:228"
+    "profile.html:220"
    ]
   },
   "Логин — латиница, 3–32 символа": {
    "where": [
-    "index.html:569"
+    "index.html:533"
    ]
   },
   "Локальные медиа": {
@@ -2876,7 +2855,7 @@
   },
   "Люди часто расходятся не в фактах, а в том, что для них важнее. Поэтому у каждого довода ИИ отмечает, на какую ценность он опирается: пункт из общего списка и формулировку своими словами. Автор видит метку и может её сменить или снять. Ничего не начисляется.": {
    "where": [
-    "values.html:67"
+    "values.html:59"
    ]
   },
   "Люксембург": {
@@ -2981,7 +2960,8 @@
   },
   "Меню": {
    "where": [
-    "index.html:536"
+    "header.js:24",
+    "index.html:499"
    ]
   },
   "Меняешь сторону на «{0}»": {
@@ -3006,12 +2986,12 @@
   },
   "Модель проходит по всему накопленному диалогу — стартовой позиции, каждому обмену, финальной позиции и рефлексии. 20–40 секунд.": {
    "where": [
-    "dialogue.html:217"
+    "dialogue.html:206"
    ]
   },
   "Моей позиции здесь нет": {
    "where": [
-    "opinion.js:126"
+    "opinion.js:120"
    ]
   },
   "Мозамбик": {
@@ -3021,17 +3001,12 @@
   },
   "Мой вклад": {
    "where": [
-    "profile.html:200"
-   ]
-  },
-  "Мой кабинет — вклад, баллы и остаток на счёте": {
-   "where": [
-    "graph.html:173"
+    "profile.html:192"
    ]
   },
   "Мой кабинет — вклад, баллы и остаток на счёте для работы с ИИ": {
    "where": [
-    "index.html:539"
+    "index.html:502"
    ]
   },
   "Молдова": {
@@ -3081,17 +3056,17 @@
   },
   "НЕТ — против": {
    "where": [
-    "dialogue.html:150",
-    "dialogue.html:193"
+    "dialogue.html:139",
+    "dialogue.html:182"
    ]
   },
   "На главную": {
    "where": [
-    "create-vote.html:86",
-    "dialogue.html:93",
-    "graph.html:163",
-    "index.html:513",
-    "info.html:27"
+    "create-vote.html:83",
+    "dialogue.html:87",
+    "graph.html:157",
+    "index.html:476",
+    "info.html:28"
    ]
   },
   "На чём основаны действия: законы и решения. Страны применяют их с разных дат — смотрите свою страну.": {
@@ -3106,7 +3081,7 @@
   },
   "Назад ко входу": {
    "where": [
-    "index.html:618"
+    "index.html:582"
    ]
   },
   "Найти проблему в каталоге →": {
@@ -3136,7 +3111,7 @@
   },
   "Напишите текст.": {
    "where": [
-    "opinion.js:137"
+    "opinion.js:131"
    ]
   },
   "Напишите утверждение — одной фразой, что известно.": {
@@ -3146,7 +3121,7 @@
   },
   "Например: Принять ли предложение X?": {
    "where": [
-    "create-vote.html:111"
+    "create-vote.html:104"
    ]
   },
   "Науру": {
@@ -3161,7 +3136,7 @@
   },
   "Начать →": {
    "where": [
-    "dialogue.html:137"
+    "dialogue.html:126"
    ]
   },
   "Не загрузилась проверка «я не робот» (Cloudflare). Отключите блокировщик для этого сайта или попробуйте другую сеть.": {
@@ -3178,7 +3153,7 @@
   "Не получилось: {0}": {
    "where": [
     "antispam.js:46",
-    "create-vote.js:103",
+    "create-vote.js:101",
     "info.js:102"
    ]
   },
@@ -3239,7 +3214,7 @@
   },
   "Нет аккаунта? Создать →": {
    "where": [
-    "index.html:608"
+    "index.html:572"
    ]
   },
   "Нет связи с сервером — проверьте интернет и попробуйте ещё раз": {
@@ -3269,7 +3244,7 @@
   },
   "Ниже — сильные и слабые стороны того, как ты вёл диалог. Число слева (PoI) — оценка качества рассуждения, а не «правоты».": {
    "where": [
-    "dialogue.html:225"
+    "dialogue.html:214"
    ]
   },
   "Никарагуа": {
@@ -3284,12 +3259,12 @@
   },
   "Новые участники без прежней позиции": {
    "where": [
-    "opinion.js:451"
+    "opinion.js:445"
    ]
   },
   "Новый адрес почты": {
    "where": [
-    "profile.html:255"
+    "profile.html:247"
    ]
   },
   "Новый пароль": {
@@ -3300,12 +3275,12 @@
   },
   "Новый пароль ещё раз": {
    "where": [
-    "profile.html:269"
+    "profile.html:261"
    ]
   },
   "Новый пароль — минимум 8 символов": {
    "where": [
-    "profile.html:268"
+    "profile.html:260"
    ]
   },
   "Норвегия": {
@@ -3318,14 +3293,14 @@
     "info.js:71"
    ]
   },
-  "Нужно войти — открой обсуждения и нажми «Войти».": {
+  "Нужно войти — кнопка «Войти» вверху.": {
    "where": [
     "profile.js:115"
    ]
   },
   "Нужно минимум два непустых варианта.": {
    "where": [
-    "create-vote.js:86"
+    "create-vote.js:84"
    ]
   },
   "ОАЭ": {
@@ -3355,12 +3330,12 @@
   },
   "Обсуждение": {
    "where": [
-    "create-vote.html:107"
+    "create-vote.html:100"
    ]
   },
   "Обсуждения не загрузились: {0}": {
    "where": [
-    "create-vote.js:74"
+    "create-vote.js:72"
    ]
   },
   "Общественное вещание": {
@@ -3390,12 +3365,12 @@
   },
   "Она будет зафиксирована — так система увидит, как твоё мышление развивается в диалоге.": {
    "where": [
-    "dialogue.html:143"
+    "dialogue.html:132"
    ]
   },
   "Она может совпадать со стартовой, быть уточнённой или другой — важно, что она опирается на прожитый диалог.": {
    "where": [
-    "dialogue.html:187"
+    "dialogue.html:176"
    ]
   },
   "Опирается на сведения": {
@@ -3420,7 +3395,7 @@
   },
   "Опубликовано: <a href=\"/n/{0}\">открыть в дереве</a>. В течение часа, пока нет ответов, его можно снять.": {
    "where": [
-    "opinion.js:183"
+    "opinion.js:177"
    ]
   },
   "Опыт людей всегда в какой-то стране — выберите страну.": {
@@ -3440,7 +3415,7 @@
   },
   "Ответ": {
    "where": [
-    "opinion.js:126"
+    "opinion.js:120"
    ]
   },
   "Ответ признаёт часть того, на что отвечает. Признанное между ними уже не спорно — спор идёт об остальном.": {
@@ -3490,10 +3465,10 @@
   },
   "Отмена": {
    "where": [
-    "index.html:593",
-    "profile.html:248",
-    "profile.html:259",
-    "profile.html:272"
+    "index.html:557",
+    "profile.html:240",
+    "profile.html:251",
+    "profile.html:264"
    ]
   },
   "Отметок пока мало — картины размежевания нет.": {
@@ -3503,7 +3478,7 @@
   },
   "Отображаемое имя": {
    "where": [
-    "profile.html:245"
+    "profile.html:237"
    ]
   },
   "Отправили новое письмо. Ссылка живёт 48 часов.": {
@@ -3513,17 +3488,17 @@
   },
   "Отправить →": {
    "where": [
-    "dialogue.html:177"
+    "dialogue.html:166"
    ]
   },
   "Оцениваю сессию…": {
    "where": [
-    "dialogue.html:216"
+    "dialogue.html:205"
    ]
   },
   "Оценить сессию →": {
    "where": [
-    "dialogue.html:209"
+    "dialogue.html:198"
    ]
   },
   "Оценка не прошла: {0}": {
@@ -3573,7 +3548,7 @@
   },
   "Пароль — минимум 8 символов": {
    "where": [
-    "index.html:570"
+    "index.html:534"
    ]
   },
   "Партии и финансирование": {
@@ -3598,7 +3573,7 @@
   },
   "Период": {
    "where": [
-    "opinion.js:82"
+    "opinion.js:76"
    ]
   },
   "Перу": {
@@ -3623,12 +3598,12 @@
   },
   "Подвести итог →": {
    "where": [
-    "dialogue.html:178"
+    "dialogue.html:167"
    ]
   },
   "Подготовка с ИИ": {
    "where": [
-    "vote.html:142"
+    "vote.html:134"
    ]
   },
   "Поддержать": {
@@ -3668,7 +3643,7 @@
   },
   "Поиск похожего сейчас недоступен — можно публиковать.": {
    "where": [
-    "opinion.js:147"
+    "opinion.js:141"
    ]
   },
   "Пока кандидатов нет — список покрывает то, на что опираются доводы.": {
@@ -3678,7 +3653,7 @@
   },
   "Пока не перейдёшь по ссылке из письма, аккаунт остаётся на прежнем адресе. На старый адрес уйдёт предупреждение — так угон заметен вовремя.": {
    "where": [
-    "profile.html:261"
+    "profile.html:253"
    ]
   },
   "Пока нет реакций — будь первым.": {
@@ -3708,13 +3683,13 @@
   },
   "Полное прохождение расходует примерно": {
    "where": [
-    "dialogue.html:122"
+    "dialogue.html:111"
    ]
   },
   "Полностью уверен": {
    "where": [
-    "dialogue.html:159",
-    "dialogue.html:202"
+    "dialogue.html:148",
+    "dialogue.html:191"
    ]
   },
   "Полупроводники": {
@@ -3759,7 +3734,7 @@
   },
   "Последние начисления": {
    "where": [
-    "profile.html:165"
+    "profile.html:157"
    ]
   },
   "Посмотри шире: может, этому месту в графе есть лучшая альтернатива?": {
@@ -3795,7 +3770,7 @@
   },
   "Почему ты так считаешь? Главные аргументы твоей позиции.": {
    "where": [
-    "dialogue.html:153"
+    "dialogue.html:142"
    ]
   },
   "Почему — необязательно, можно оставить пустым. Строка попадёт в историю мнений у этого довода; на довод можно сослаться номером, например #43. Ничего не начисляется.": {
@@ -3805,8 +3780,8 @@
   },
   "Почта": {
    "where": [
-    "index.html:615",
-    "profile.html:232"
+    "index.html:579",
+    "profile.html:224"
    ]
   },
   "Почта подтверждена": {
@@ -3816,7 +3791,7 @@
   },
   "Почта — для восстановления доступа": {
    "where": [
-    "index.html:574"
+    "index.html:538"
    ]
   },
   "Права животных": {
@@ -3891,7 +3866,7 @@
   },
   "Принимаю": {
    "where": [
-    "index.html:583"
+    "index.html:547"
    ]
   },
   "Прислать письмо заново": {
@@ -3901,13 +3876,13 @@
   },
   "Прислать письмо на новый адрес": {
    "where": [
-    "profile.html:258"
+    "profile.html:250"
    ]
   },
   "Прислать ссылку": {
    "where": [
     "tree.js:407",
-    "index.html:617",
+    "index.html:581",
     "reset.html:63"
    ]
   },
@@ -3976,7 +3951,7 @@
   },
   "Продолжить тренировку →": {
    "where": [
-    "dialogue.html:237"
+    "dialogue.html:226"
    ]
   },
   "Промышленная политика": {
@@ -4001,7 +3976,7 @@
   },
   "Разбор твоего рассуждения": {
    "where": [
-    "dialogue.html:224"
+    "dialogue.html:213"
    ]
   },
   "Разбор — о чём он, коротко": {
@@ -4014,19 +3989,14 @@
     "tree.js:3713"
    ]
   },
-  "Разговор с ИИ по одному вопросу": {
-   "where": [
-    "graph.html:172"
-   ]
-  },
   "Разговор с ИИ по одному вопросу — покажет сильные и слабые стороны твоего рассуждения": {
    "where": [
-    "index.html:541"
+    "index.html:505"
    ]
   },
   "Разложить сейчас": {
    "where": [
-    "opinion.js:682"
+    "opinion.js:676"
    ]
   },
   "Размежевание в обсуждении": {
@@ -4041,7 +4011,7 @@
   },
   "Расклад сейчас": {
    "where": [
-    "vote.html:139"
+    "vote.html:131"
    ]
   },
   "Раскладывается по разным пунктам — ни один не держит её уверенно: {0}.": {
@@ -4061,9 +4031,11 @@
   },
   "Регистрация": {
    "where": [
+    "header.js:22",
+    "header.js:26",
     "tree.js:329",
-    "index.html:534",
-    "index.html:538"
+    "index.html:497",
+    "index.html:501"
    ]
   },
   "Регулировать ли {0} жёстче?": {
@@ -4288,8 +4260,8 @@
   },
   "Склоняюсь": {
    "where": [
-    "dialogue.html:157",
-    "dialogue.html:200"
+    "dialogue.html:146",
+    "dialogue.html:189"
    ]
   },
   "Сколько — цифра словами": {
@@ -4319,18 +4291,18 @@
   },
   "Сменить имя": {
    "where": [
-    "profile.html:239"
+    "profile.html:231"
    ]
   },
   "Сменить пароль": {
    "where": [
-    "profile.html:241",
-    "profile.html:271"
+    "profile.html:233",
+    "profile.html:263"
    ]
   },
   "Сменить почту": {
    "where": [
-    "profile.html:240"
+    "profile.html:232"
    ]
   },
   "Смысл и ценности": {
@@ -4395,22 +4367,22 @@
   },
   "Создать аккаунт": {
    "where": [
-    "index.html:592"
+    "index.html:556"
    ]
   },
   "Создать голосование": {
    "where": [
-    "create-vote.html:96"
+    "create-vote.html:89"
    ]
   },
   "Создать и открыть голосование": {
    "where": [
-    "create-vote.html:117"
+    "create-vote.html:110"
    ]
   },
   "Создаю…": {
    "where": [
-    "create-vote.js:91"
+    "create-vote.js:89"
    ]
   },
   "Сознание и разум": {
@@ -4445,7 +4417,7 @@
   },
   "Сохранить имя": {
    "where": [
-    "profile.html:247"
+    "profile.html:239"
    ]
   },
   "Социальная поддержка": {
@@ -4465,12 +4437,12 @@
   },
   "Список": {
    "where": [
-    "values.html:76"
+    "values.html:68"
    ]
   },
   "Список живой: общество меняется, и появляются ценности, которых в нём нет. Они проявляются в формулировках раньше, чем в списке, — ниже видны кандидаты. Пункты не удаляются и не меняют смысл, новые добавляются; пока решает основатель, позже — голосование участников.": {
    "where": [
-    "values.html:71"
+    "values.html:63"
    ]
   },
   "Список не загрузился: {0}": {
@@ -4566,7 +4538,7 @@
   },
   "Счёт для работы с ИИ": {
    "where": [
-    "profile.html:173"
+    "profile.html:165"
    ]
   },
   "Счёт израсходован. Читать можно по-прежнему; для публикации и действий с ИИ нужно пополнение.": {
@@ -4606,7 +4578,7 @@
   },
   "Так устроено всё активное.": {
    "where": [
-    "dialogue.html:127"
+    "dialogue.html:116"
    ]
   },
   "Такого участника нет.": {
@@ -4631,7 +4603,7 @@
   },
   "Твой голос": {
    "where": [
-    "vote.html:145"
+    "vote.html:137"
    ]
   },
   "Твой довод…": {
@@ -4641,7 +4613,7 @@
   },
   "Твой ответ. Можно уточнять, спорить, спрашивать. (Ctrl+Enter — отправить)": {
    "where": [
-    "dialogue.html:175"
+    "dialogue.html:164"
    ]
   },
   "Твой ответ…": {
@@ -4651,7 +4623,7 @@
   },
   "Твоя стартовая позиция": {
    "where": [
-    "dialogue.html:142"
+    "dialogue.html:131"
    ]
   },
   "Театр и перформанс": {
@@ -4686,8 +4658,8 @@
   },
   "Текущий пароль": {
    "where": [
-    "profile.html:256",
-    "profile.html:267"
+    "profile.html:248",
+    "profile.html:259"
    ]
   },
   "Термоядерный синтез": {
@@ -4717,23 +4689,19 @@
   },
   "Тренажёр": {
    "where": [
-    "index.html:541"
+    "header.js:30",
+    "index.html:505"
    ]
   },
   "Тренажёр для новичков: ты разбираешь один вопрос вместе с ИИ-собеседником, а в конце видишь": {
    "where": [
-    "dialogue.html:109"
+    "dialogue.html:98"
    ]
   },
   "Тренажёр рассуждения": {
    "where": [
     "tree.js:144",
-    "dialogue.html:108"
-   ]
-  },
-  "Тренажёр ▸": {
-   "where": [
-    "graph.html:172"
+    "dialogue.html:97"
    ]
   },
   "Тринидад и Тобаго": {
@@ -4793,8 +4761,8 @@
   },
   "Уверен": {
    "where": [
-    "dialogue.html:158",
-    "dialogue.html:201"
+    "dialogue.html:147",
+    "dialogue.html:190"
    ]
   },
   "Уганда": {
@@ -4834,7 +4802,7 @@
   },
   "Укажи почту, с которой регистрировался — пришлём ссылку для смены пароля.": {
    "where": [
-    "index.html:612"
+    "index.html:576"
    ]
   },
   "Украина": {
@@ -4874,17 +4842,17 @@
   },
   "Участники": {
    "where": [
-    "profile.html:168"
+    "profile.html:160"
    ]
   },
   "Учтено: вы среди устоявших. Объяснение станет доводом в обсуждении.": {
    "where": [
-    "opinion.js:418"
+    "opinion.js:412"
    ]
   },
   "Ушли без позиции": {
    "where": [
-    "opinion.js:451"
+    "opinion.js:445"
    ]
   },
   "Фарерские острова": {
@@ -4919,7 +4887,7 @@
   },
   "Финальная позиция": {
    "where": [
-    "dialogue.html:186"
+    "dialogue.html:175"
    ]
   },
   "Финансирование науки": {
@@ -4954,12 +4922,9 @@
   },
   "Ценности": {
    "where": [
-    "values.html:66"
-   ]
-  },
-  "Ценности ▸": {
-   "where": [
-    "graph.html:171"
+    "header.js:29",
+    "index.html:504",
+    "values.html:58"
    ]
   },
   "Ценность, на которую опирается довод. Предлагает ИИ-разбор, решаешь ты; поменять можно и после публикации — это метка, а не текст.": {
@@ -5039,7 +5004,7 @@
   },
   "Четыре шага: стартовая позиция → диалог (10–30 ходов, можно прерываться и возвращаться) → финальная позиция → разбор по шести критериям. Пересдач нет — это процесс, а не экзамен.": {
    "where": [
-    "dialogue.html:118"
+    "dialogue.html:107"
    ]
   },
   "Чехия": {
@@ -5074,7 +5039,7 @@
   },
   "Что писал": {
    "where": [
-    "u.html:115"
+    "u.html:113"
    ]
   },
   "Что предлагается, зачем и что должно измениться…": {
@@ -5089,7 +5054,7 @@
   },
   "Чтобы создать голосование, нужно": {
    "where": [
-    "create-vote.html:102"
+    "create-vote.html:95"
    ]
   },
   "Швейцария": {
@@ -5184,7 +5149,7 @@
   },
   "Это не проверка на «правоту» и не способ «заработать» вес голоса. Цель — помочь тебе увидеть, как ты рассуждаешь: где мысль сильна, а где проседает. Проходить можно с любым мнением — важно не «угадать верный ответ», а показать ход рассуждения.": {
    "where": [
-    "dialogue.html:113"
+    "dialogue.html:102"
    ]
   },
   "Это про проблему, которая уже стоит? Ответ внутри неё прочитают скорее.": {
@@ -5269,7 +5234,7 @@
   },
   "аргументация (мин. 100 символов)": {
    "where": [
-    "dialogue.html:152"
+    "dialogue.html:141"
    ]
   },
   "атом": {
@@ -5309,12 +5274,12 @@
   },
   "баллов": {
    "where": [
-    "profile.html:148"
+    "profile.html:140"
    ]
   },
   "без изменений {0}": {
    "where": [
-    "opinion.js:302"
+    "opinion.js:296"
    ]
   },
   "без объяснения": {
@@ -5325,7 +5290,7 @@
   "без ответа": {
    "where": [
     "graph.js:38",
-    "graph.html:201"
+    "graph.html:186"
    ]
   },
   "без ответа {0}": {
@@ -5346,7 +5311,7 @@
   },
   "без позиции": {
    "where": [
-    "opinion.js:702"
+    "opinion.js:696"
    ]
   },
   "без причины": {
@@ -5381,7 +5346,7 @@
   },
   "в": {
    "where": [
-    "opinion.js:701"
+    "opinion.js:695"
    ]
   },
   "в дереве →": {
@@ -5391,7 +5356,7 @@
   },
   "в карточке:": {
    "where": [
-    "graph.html:200"
+    "graph.html:185"
    ]
   },
   "в обсуждении «{0}»": {
@@ -5437,7 +5402,7 @@
   },
   "вех взято": {
    "where": [
-    "profile.html:151"
+    "profile.html:143"
    ]
   },
   "веха": {
@@ -5493,12 +5458,12 @@
   },
   "возражаю": {
    "where": [
-    "opinion.js:101"
+    "opinion.js:95"
    ]
   },
   "возражение без ответа": {
    "where": [
-    "graph.html:209"
+    "graph.html:194"
    ]
   },
   "возражение, на которое ещё никто не ответил": {
@@ -5514,7 +5479,7 @@
   },
   "войти": {
    "where": [
-    "create-vote.html:103"
+    "create-vote.html:96"
    ]
   },
   "вопрос": {
@@ -5528,18 +5493,18 @@
   },
   "вопросов": {
    "where": [
-    "profile.html:204",
-    "u.html:105"
+    "profile.html:196",
+    "u.html:103"
    ]
   },
   "вписать": {
    "where": [
-    "graph.html:182"
+    "graph.html:167"
    ]
   },
   "вписать в окно": {
    "where": [
-    "graph.html:182"
+    "graph.html:167"
    ]
   },
   "всего в ветке {0}": {
@@ -5549,12 +5514,12 @@
   },
   "всего записей": {
    "where": [
-    "u.html:103"
+    "u.html:101"
    ]
   },
   "всё время": {
    "where": [
-    "opinion.js:83"
+    "opinion.js:77"
    ]
   },
   "выбери проблему и ответь внутри неё — вопросом, тезисом или предложением": {
@@ -5564,7 +5529,7 @@
   },
   "выбери, о чём говорим": {
    "where": [
-    "dialogue.html:134"
+    "dialogue.html:123"
    ]
   },
   "вывод": {
@@ -5584,7 +5549,7 @@
   },
   "выдано": {
    "where": [
-    "profile.html:177"
+    "profile.html:169"
    ]
   },
   "вызов ИИ — оплачивается из твоего гранта": {
@@ -5649,17 +5614,17 @@
   },
   "голосования": {
    "where": [
-    "vote.html:109"
+    "vote.html:104"
    ]
   },
   "граф": {
    "where": [
-    "graph.html:166"
+    "graph.html:158"
    ]
   },
   "граф обсуждений": {
    "where": [
-    "graph.html:188"
+    "graph.html:173"
    ]
   },
   "группа {0}: {1}": {
@@ -5697,24 +5662,25 @@
   },
   "день|дня|дней": {
    "where": [
-    "opinion.js:528"
+    "opinion.js:522"
    ],
    "plural": true
   },
   "дерево": {
    "where": [
-    "index.html:517"
+    "header.js:12",
+    "index.html:480"
    ]
   },
   "дерево обсуждений": {
    "where": [
     "tree.js:4069",
-    "index.html:520"
+    "index.html:483"
    ]
   },
   "держатся": {
    "where": [
-    "graph.html:203"
+    "graph.html:188"
    ]
   },
   "держатся {0}": {
@@ -5743,7 +5709,7 @@
   },
   "дней подряд": {
    "where": [
-    "profile.html:150"
+    "profile.html:142"
    ]
   },
   "добавить примечание": {
@@ -5798,13 +5764,13 @@
   },
   "довода|доводов|доводов": {
    "where": [
-    "opinion.js:275"
+    "opinion.js:269"
    ],
    "plural": true
   },
   "доводов": {
    "where": [
-    "profile.html:203"
+    "profile.html:195"
    ]
   },
   "доводов {0} · людей {1}": {
@@ -5835,7 +5801,7 @@
   "думает…": {
    "where": [
     "tree.js:2215",
-    "dialogue.html:219"
+    "dialogue.html:208"
    ]
   },
   "если аккаунт с такой почтой есть, ссылка отправлена": {
@@ -5869,12 +5835,12 @@
   },
   "за 30 дней": {
    "where": [
-    "opinion.js:94"
+    "opinion.js:88"
    ]
   },
   "за 7 дней": {
    "where": [
-    "opinion.js:94"
+    "opinion.js:88"
    ]
   },
   "за {0} · против {1}": {
@@ -5884,7 +5850,7 @@
   },
   "за всё время": {
    "where": [
-    "opinion.js:94"
+    "opinion.js:88"
    ]
   },
   "за: {0}": {
@@ -5919,7 +5885,7 @@
   },
   "загрузить заново — сам граф не обновляется, чтобы ничего не двигалось": {
    "where": [
-    "graph.html:183"
+    "graph.html:168"
    ]
   },
   "загрузка…": {
@@ -5944,7 +5910,7 @@
   },
   "закрыть (Esc)": {
    "where": [
-    "graph.html:224"
+    "graph.html:209"
    ]
   },
   "запись": {
@@ -5954,7 +5920,7 @@
   },
   "запросов к ИИ": {
    "where": [
-    "profile.html:178"
+    "profile.html:170"
    ]
   },
   "заявить": {
@@ -5964,7 +5930,7 @@
   },
   "и подтвердить адрес.": {
    "where": [
-    "create-vote.html:103"
+    "create-vote.html:96"
    ]
   },
   "идентичность и традиция": {
@@ -5979,7 +5945,7 @@
   },
   "из": {
    "where": [
-    "opinion.js:701"
+    "opinion.js:695"
    ]
   },
   "иначе": {
@@ -6016,22 +5982,22 @@
   },
   "ищу, не сказано ли это уже…": {
    "where": [
-    "opinion.js:139"
+    "opinion.js:133"
    ]
   },
   "к обсуждениям": {
    "where": [
-    "dialogue.html:238"
+    "dialogue.html:227"
    ]
   },
   "кабинет": {
    "where": [
-    "u.html:96"
+    "u.html:94"
    ]
   },
   "кабинете": {
    "where": [
-    "dialogue.html:124"
+    "dialogue.html:113"
    ]
   },
   "каждая часть станет отдельным узлом и получит оценку по своей рубрике": {
@@ -6051,12 +6017,13 @@
   },
   "карта позиций": {
    "where": [
-    "opinion.html:27"
+    "opinion.html:28"
    ]
   },
   "каталог": {
    "where": [
-    "index.html:518"
+    "header.js:13",
+    "index.html:481"
    ]
   },
   "каталог обсуждений": {
@@ -6096,7 +6063,7 @@
   },
   "линия:": {
    "where": [
-    "graph.html:213"
+    "graph.html:198"
    ]
   },
   "любая страна": {
@@ -6116,12 +6083,12 @@
   },
   "место": {
    "where": [
-    "profile.html:149"
+    "profile.html:141"
    ]
   },
   "мета-паттерны диалога": {
    "where": [
-    "dialogue.html:233"
+    "dialogue.html:222"
    ]
   },
   "метка, а не текст — свою можно сменить или снять": {
@@ -6136,7 +6103,7 @@
   },
   "мой кабинет": {
    "where": [
-    "profile.html:129"
+    "profile.html:123"
    ]
   },
   "на что опирается:": {
@@ -6196,11 +6163,6 @@
     "tree.js:3566"
    ]
   },
-  "не авторизован": {
-   "where": [
-    "dialogue.js:224"
-   ]
-  },
   "не выбран ни один атом": {
    "where": [
     "tree.js:1726"
@@ -6222,7 +6184,7 @@
     "profile.js:52",
     "tree.js:754",
     "tree.js:782",
-    "graph.html:216"
+    "graph.html:201"
    ]
   },
   "не доказывает этот участок": {
@@ -6282,7 +6244,7 @@
   },
   "не убедило {0} · частично {1} · убедило {2}": {
    "where": [
-    "opinion.js:521"
+    "opinion.js:515"
    ]
   },
   "не указана": {
@@ -6321,7 +6283,7 @@
   },
   "новых": {
    "where": [
-    "opinion.js:702"
+    "opinion.js:696"
    ]
   },
   "норма": {
@@ -6352,12 +6314,12 @@
   },
   "о чём говорим": {
    "where": [
-    "dialogue.html:145"
+    "dialogue.html:134"
    ]
   },
   "о чём говорим · твоя стартовая позиция": {
    "where": [
-    "dialogue.html:168"
+    "dialogue.html:157"
    ]
   },
   "обе части должны быть непустыми": {
@@ -6367,14 +6329,14 @@
   },
   "обновить": {
    "where": [
-    "graph.html:183"
+    "graph.html:168"
    ]
   },
   "обозначения": {
    "where": [
     "tree.js:1001",
-    "graph.html:197",
-    "graph.html:207"
+    "graph.html:182",
+    "graph.html:192"
    ]
   },
   "обоснование": {
@@ -6398,12 +6360,12 @@
     "graph.js:318",
     "graph.js:388",
     "graph.js:501",
-    "opinion.js:161"
+    "opinion.js:155"
    ]
   },
   "обсуждение целиком": {
    "where": [
-    "opinion.js:159"
+    "opinion.js:153"
    ]
   },
   "опиши, что пробовали": {
@@ -6478,7 +6440,7 @@
   },
   "осталось": {
    "where": [
-    "profile.html:175"
+    "profile.html:167"
    ]
   },
   "осталось {0} ходов бюджета — продолжение накапливает транскрипт, итог пересчитается": {
@@ -6515,7 +6477,7 @@
   },
   "ответ принят {0} из {1} спросивших · {2} ответ не устроил": {
    "where": [
-    "opinion.js:516"
+    "opinion.js:510"
    ]
   },
   "ответа": {
@@ -6567,7 +6529,7 @@
   },
   "отдалить": {
    "where": [
-    "graph.html:180"
+    "graph.html:165"
    ]
   },
   "отдельная": {
@@ -6577,12 +6539,12 @@
   },
   "открыт {0} {1}": {
    "where": [
-    "opinion.js:528"
+    "opinion.js:522"
    ]
   },
   "открыт сегодня": {
    "where": [
-    "opinion.js:528"
+    "opinion.js:522"
    ]
   },
   "открыто": {
@@ -6593,12 +6555,12 @@
   "открытый вопрос": {
    "where": [
     "graph.js:38",
-    "graph.html:210"
+    "graph.html:195"
    ]
   },
   "открытых вопросов": {
    "where": [
-    "graph.html:202"
+    "graph.html:187"
    ]
   },
   "открытых вопросов {0}": {
@@ -6744,7 +6706,7 @@
   },
   "первая запись": {
    "where": [
-    "profile.html:207"
+    "profile.html:199"
    ]
   },
   "перед тем как связать, проверь: не совпадение ли это? нет ли третьей причины, которая порождает обе? не наоборот ли — не эта проблема порождает ту?": {
@@ -6783,7 +6745,7 @@
   },
   "по головам и по весу": {
    "where": [
-    "create-vote.html:98"
+    "create-vote.html:91"
    ]
   },
   "по делу": {
@@ -6804,7 +6766,7 @@
   },
   "подсветка:": {
    "where": [
-    "graph.html:208"
+    "graph.html:193"
    ]
   },
   "подтверждена": {
@@ -6820,7 +6782,7 @@
   "позиция": {
    "where": [
     "u.js:21",
-    "position.html:27"
+    "position.html:28"
    ]
   },
   "позиция #{0}": {
@@ -6871,7 +6833,7 @@
   },
   "показать ещё {0}": {
    "where": [
-    "opinion.js:557"
+    "opinion.js:551"
    ]
   },
   "показать отвечённые ({0})": {
@@ -6887,7 +6849,7 @@
   },
   "порождает (стрелка к следствию)": {
    "where": [
-    "graph.html:198"
+    "graph.html:183"
    ]
   },
   "порождает{0}": {
@@ -6907,12 +6869,12 @@
   },
   "последняя запись": {
    "where": [
-    "profile.html:208"
+    "profile.html:200"
    ]
   },
   "потрачено": {
    "where": [
-    "profile.html:176"
+    "profile.html:168"
    ]
   },
   "похожая позиция уже есть": {
@@ -6981,7 +6943,7 @@
   },
   "приблизить": {
    "where": [
-    "graph.html:181"
+    "graph.html:166"
    ]
   },
   "привет, {0}": {
@@ -6991,7 +6953,7 @@
   },
   "привёл сюда": {
    "where": [
-    "opinion.js:581"
+    "opinion.js:575"
    ]
   },
   "признали часть этого довода": {
@@ -7008,7 +6970,7 @@
    "where": [
     "graph.js:321",
     "tree.js:766",
-    "graph.html:212"
+    "graph.html:197"
    ]
   },
   "признаёт часть, не уточняя какую": {
@@ -7116,7 +7078,8 @@
   },
   "публичный профиль": {
    "where": [
-    "profile.js:97"
+    "profile.js:97",
+    "u.html:79"
    ]
   },
   "работа с возражением": {
@@ -7175,7 +7138,7 @@
   },
   "рефлексия (мин. 50): что сдвинуло или не сдвинуло позицию?": {
    "where": [
-    "dialogue.html:204"
+    "dialogue.html:193"
    ]
   },
   "решение": {
@@ -7185,7 +7148,7 @@
   },
   "с твоего счёта — это самое дорогое действие в системе. Остаток виден в": {
    "where": [
-    "dialogue.html:123"
+    "dialogue.html:112"
    ]
   },
   "самоуправление": {
@@ -7206,7 +7169,7 @@
   },
   "сведения": {
    "where": [
-    "info.html:28"
+    "info.html:29"
    ]
   },
   "сведения не загрузились": {
@@ -7236,7 +7199,7 @@
   },
   "связь ослаблена": {
    "where": [
-    "graph.html:199"
+    "graph.html:184"
    ]
   },
   "связь проблем": {
@@ -7274,7 +7237,7 @@
   },
   "сильные и слабые стороны своего мышления": {
    "where": [
-    "dialogue.html:110"
+    "dialogue.html:99"
    ]
   },
   "скрыть отвечённые": {
@@ -7314,7 +7277,7 @@
   },
   "собеседник думает…": {
    "where": [
-    "dialogue.html:173"
+    "dialogue.html:162"
    ]
   },
   "собрать позиции": {
@@ -7325,7 +7288,7 @@
   },
   "согласен": {
    "where": [
-    "opinion.js:101"
+    "opinion.js:95"
    ]
   },
   "создано атомов: {0}": {
@@ -7341,7 +7304,7 @@
   },
   "создать голосование": {
    "where": [
-    "create-vote.html:89"
+    "create-vote.html:84"
    ]
   },
   "создаю…": {
@@ -7402,12 +7365,12 @@
   },
   "спрашиваю": {
    "where": [
-    "opinion.js:101"
+    "opinion.js:95"
    ]
   },
   "спросили {0} · ни один ответ не принят большинством": {
    "where": [
-    "opinion.js:517"
+    "opinion.js:511"
    ]
   },
   "спутники: {0}": {
@@ -7417,12 +7380,12 @@
   },
   "средний PoI текста": {
    "where": [
-    "u.html:106"
+    "u.html:104"
    ]
   },
   "средний PoI текстов": {
    "where": [
-    "profile.html:205"
+    "profile.html:197"
    ]
   },
   "ссылка на этот узел — клик копирует её": {
@@ -7483,7 +7446,7 @@
   },
   "твой голос": {
    "where": [
-    "dialogue.html:147"
+    "dialogue.html:136"
    ]
   },
   "твой голос: {0} ({1})": {
@@ -7522,7 +7485,7 @@
   },
   "тезисов и ответов": {
    "where": [
-    "u.html:104"
+    "u.html:102"
    ]
   },
   "текст закона или официальное разъяснение ведомства": {
@@ -7547,7 +7510,7 @@
   },
   "тренажёр рассуждения": {
    "where": [
-    "dialogue.html:96"
+    "dialogue.html:88"
    ]
   },
   "ты": {
@@ -7608,13 +7571,13 @@
   },
   "уверенность": {
    "where": [
-    "dialogue.html:155",
-    "dialogue.html:198"
+    "dialogue.html:144",
+    "dialogue.html:187"
    ]
   },
   "увёл отсюда": {
    "where": [
-    "opinion.js:581"
+    "opinion.js:575"
    ]
   },
   "узел": {
@@ -7629,7 +7592,7 @@
   },
   "узлов в графе": {
    "where": [
-    "profile.html:202"
+    "profile.html:194"
    ]
   },
   "укажи название": {
@@ -7645,7 +7608,7 @@
   },
   "условия и политику данных": {
    "where": [
-    "index.html:584"
+    "index.html:548"
    ]
   },
   "условия: {0}": {
@@ -7679,7 +7642,7 @@
   },
   "уточняю": {
    "where": [
-    "opinion.js:101"
+    "opinion.js:95"
    ]
   },
   "участник|участника|участников": {
@@ -7695,12 +7658,12 @@
   },
   "финальная аргументация (мин. 100)": {
    "where": [
-    "dialogue.html:195"
+    "dialogue.html:184"
    ]
   },
   "финальный голос": {
    "where": [
-    "dialogue.html:190"
+    "dialogue.html:179"
    ]
   },
   "ход {0} · итог доступен с {1}": {
@@ -7720,7 +7683,7 @@
   },
   "ценности": {
    "where": [
-    "values.html:58"
+    "values.html:54"
    ]
   },
   "ценность обновлена": {
@@ -7755,7 +7718,7 @@
   },
   "человек|человека|человек": {
    "where": [
-    "opinion.js:50"
+    "opinion.js:44"
    ],
    "plural": true
   },
@@ -7802,7 +7765,7 @@
   },
   "это вы ·": {
    "where": [
-    "u.html:96"
+    "u.html:94"
    ]
   },
   "это моя позиция": {
@@ -7872,7 +7835,7 @@
   },
   "— даёт вес голоса": {
    "where": [
-    "vote.html:142"
+    "vote.html:134"
    ]
   },
   "— для всех, без страны": {
@@ -7882,7 +7845,7 @@
   },
   "— загрузка тем… —": {
    "where": [
-    "create-vote.html:108"
+    "create-vote.html:101"
    ]
   },
   "— направление —": {
@@ -7902,16 +7865,7 @@
   },
   "— что уже получается и что стоит подтянуть.": {
    "where": [
-    "dialogue.html:111"
-   ]
-  },
-  "← Дерево": {
-   "where": [
-    "graph.html:170",
-    "info.html:31",
-    "opinion.html:30",
-    "position.html:30",
-    "values.html:61"
+    "dialogue.html:100"
    ]
   },
   "← К доводу": {
@@ -7931,26 +7885,23 @@
   },
   "← Уже есть аккаунт? Войти": {
    "where": [
-    "index.html:609"
+    "index.html:573"
    ]
   },
   "← вернуться в диалог": {
    "where": [
-    "dialogue.html:210"
+    "dialogue.html:199"
    ]
   },
   "← к обсуждениям": {
    "where": [
-    "create-vote.html:92",
-    "dialogue.html:100",
-    "profile.html:132",
     "reset.html:66",
     "verify.html:53"
    ]
   },
   "← ко всем голосованиям": {
    "where": [
-    "vote.html:134"
+    "vote.html:126"
    ]
   },
   "↑ к дереву": {
@@ -7990,7 +7941,7 @@
   },
   "↻ Обновить": {
    "where": [
-    "index.html:545"
+    "index.html:509"
    ]
   },
   "▲ {0} согласны": {
@@ -8072,7 +8023,7 @@
   "💡 Подсказки: вкл": {
    "where": [
     "tree.js:104",
-    "index.html:544"
+    "index.html:508"
    ]
   },
   "💡 Подсказки: выкл": {

@@ -5,7 +5,7 @@
   border:1px solid var(--line2); background:var(--panel2); color:var(--ivory);
   font-family:var(--sans); font-size:13.5px; }
 .fx-find:focus { outline:none; border-color:var(--bronze); }
-.fx-clear { font-size:12.5px; color:var(--blue); cursor:pointer; white-space:nowrap; }
+.fx-clear { font-size:12.5px; color:var(--bronze); cursor:pointer; white-space:nowrap; }
 .fx-clear:hover { text-decoration:underline; }
 
 .fx-body { overflow-y:auto; flex:1 1 auto; padding-bottom:6px; }
@@ -107,7 +107,7 @@
 .seg-i:last-child { border-right:none; }
 .seg-i:hover { color:var(--ivory); background:#232838; }
 .seg-i.on { background:#2a2110; color:var(--bronze); font-weight:600; cursor:default; }
-.seg-out { margin-left:12px; font-size:13px; color:var(--blue);
+.seg-out { margin-left:12px; font-size:13px; color:var(--bronze);
   text-decoration:none; white-space:nowrap; }
 .seg-out:hover { text-decoration:underline; }
 

@@ -11,14 +11,9 @@
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--ivory); font-family: var(--sans);
   font-size: 14px; line-height: 1.5; }
-a { color: var(--blue); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a { color: var(--bronze); text-decoration: none; }
+a:hover { color: #f6deaa; }
 button { font: inherit; }
-header { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px;
-  padding: 11px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
-header .tagline { color: var(--dim2); font-size: 13px; }
-header .spacer { flex: 1; }
-header nav a { font-size: 13px; color: var(--dim); margin-left: 14px; }
 main { max-width: 1180px; margin: 0 auto; padding: 22px 16px 60px; }
 h1 { font-size: 26px; line-height: 1.25; margin: 6px 0 6px; font-weight: 650; }
 h2 { font-size: 16px; margin: 0; font-weight: 600; }
@@ -68,7 +63,7 @@ h2 { font-size: 16px; margin: 0; font-weight: 600; }
 .btn:hover { border-color: var(--dim2); }
 .btn.primary { background: #23446a; border-color: #3a6799; }
 .btn.warn { background: #4a2f1e; border-color: #7a4d2f; }
-.btn.link { background: none; border-color: transparent; color: var(--blue); padding-inline: 6px; }
+.btn.link { background: none; border-color: transparent; color: var(--bronze); padding-inline: 6px; }
 .btn[disabled] { opacity: .5; cursor: default; }
 .msg { margin-top: 10px; color: var(--dim); font-size: 13px; }
 
@@ -113,7 +108,7 @@ h2 { font-size: 16px; margin: 0; font-weight: 600; }
 @media (max-width: 600px) { .err, .mover { grid-template-columns: 1fr; } }
 .caption { color: var(--dim2); font-size: 12.5px; margin-top: 24px; text-align: center; }
 .note { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; color: var(--dim); }
-.act { background: none; border: 0; padding: 0; color: var(--blue); cursor: pointer; font-size: 12.5px; }
+.act { background: none; border: 0; padding: 0; color: var(--bronze); cursor: pointer; font-size: 12.5px; }
 .act:hover { text-decoration: underline; }
 
 /* экран обсуждения */
@@ -151,7 +146,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); }
 /* текст доводов — светлый, ссылка видна по подчёркиванию при наведении (Б10:
    целые абзацы синим читались как меню) */
 .item .text a, .objection a, .flow .via a { color: var(--ivory); }
-.item .text a:hover, .flow .via a:hover { color: var(--blue); }
+.item .text a:hover, .flow .via a:hover { color: #f6deaa; }
 
 /* цели касания на телефоне — не меньше 44 px (В4 студии 25.09) */
 @media (max-width: 860px) {

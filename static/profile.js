@@ -94,7 +94,7 @@ async function loadPublic(id) {
     $("#err").classList.remove("hidden");
     return;
   }
-  document.querySelector("header .tagline").textContent = __("публичный профиль");
+  document.querySelector("header .here").textContent = __("публичный профиль");
   $("#name").textContent = data.author.name || data.author.username || ("#" + id);
   if (data.author.color) $("#name").style.color = data.author.color;
   $("#handle").textContent = data.author.username ? "@" + data.author.username : "";
@@ -112,7 +112,7 @@ async function load() {
   try {
     const r = await fetch("/api/me/profile");
     if (r.status === 401) {
-      $("#err").textContent = __("Нужно войти — открой обсуждения и нажми «Войти».");
+      $("#err").textContent = __("Нужно войти — кнопка «Войти» вверху.");
       $("#err").classList.remove("hidden");
       return;
     }

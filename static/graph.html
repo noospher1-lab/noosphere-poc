@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#03050a" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Saira:wght@400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Saira:wght@400&family=Exo+2:wght@400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/tokens.css" />
 <link rel="stylesheet" href="/brand.css" />
 <style>
@@ -24,17 +24,10 @@
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ivory);
     font-family: var(--sans); overflow: hidden; }
   body { display: flex; flex-direction: column; }
-  a { color: var(--blue); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+  a { color: var(--bronze); text-decoration: none; }
+  a:hover { color: #f6deaa; }
   button { font: inherit; }
 
-  header { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px;
-    padding: 11px 18px; border-bottom: 1px solid var(--line); background: var(--panel); }
-  header .tagline { color: var(--dim2); font-size: 13px; }
-  header .spacer { flex: 1; }
-  header nav a { font-size: 13px; color: var(--dim); margin-left: 14px; }
-  header nav a:hover { color: var(--blue); }
-  @media (max-width: 760px) { header .tagline { display: none; } }
 
   .bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px;
     padding: 8px 18px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--dim); }
@@ -157,22 +150,14 @@
 <script src="/antispam.js"></script>
 <script src="/i18n/catalog.js"></script>
 <script src="/i18n.js"></script>
+<link rel="stylesheet" href="/header.css" />
 </head>
 <body>
   <header>
-    <a class="home" href="/" title="На главную">
-      <canvas class="brand-mark" data-still width="96" height="96" aria-hidden="true"></canvas><span class="header-word">Noosphere</span>
-    </a>
-    <span class="tagline">граф</span>
-    <span class="spacer"></span>
-  <span id="pointsBadge" class="muted" data-section="points" style="display:none"></span>
-    <nav>
-      <a href="/" title="Дерево обсуждений — читать и отвечать">← Дерево</a>
-      <a href="/values.html" data-section="values" title="Живой список ценностей и кандидаты в новые">Ценности ▸</a>
-      <a href="/dialogue.html" data-section="trainer" title="Разговор с ИИ по одному вопросу">Тренажёр ▸</a>
-      <a href="/profile.html" data-section="profile" title="Мой кабинет — вклад, баллы и остаток на счёте">Кабинет ▸</a>
-    </nav>
-  </header>
+  <a class="home" href="/" title="На главную"><canvas class="brand-mark" data-still width="96" height="96" aria-hidden="true"></canvas><span class="header-word">Noosphere</span></a>
+  <span class="here">граф</span>
+</header>
+<script src="/header.js"></script>
 
   <div class="bar">
     <div id="crumbs"></div>

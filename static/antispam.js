@@ -63,6 +63,7 @@
     b.onclick = () => set(!off);
     const anchor = document.getElementById("hintsBtn") || header.querySelector("nav");
     if (anchor && anchor.id === "hintsBtn") anchor.after(b);
+    else if (header.querySelector(".hdr-pop hr")) header.querySelector(".hdr-pop hr").after(b);
     else if (anchor) anchor.before(b);
     else header.appendChild(b);
   }

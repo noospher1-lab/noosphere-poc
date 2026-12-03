@@ -33,12 +33,6 @@ async function loadConfig() {
 }
 async function whoami() {
   try { ME = await api("/api/auth/me"); } catch { ME = null; }
-  // в шапке видно, кто вошёл, а гостю — «Войти» с возвратом сюда (А6)
-  const who = $("#who");
-  if (who) {
-    if (ME) { who.textContent = ME.name || ME.username; who.href = "/profile.html"; }
-    else { who.textContent = __("Войти"); who.href = loginUrl(); }
-  }
   return ME;
 }
 

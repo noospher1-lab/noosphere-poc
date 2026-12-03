@@ -632,9 +632,6 @@ async function publishFact(body, b, msg) {
 (async () => {
   try { CFG = await api("/api/config"); } catch { CFG = {}; }
   try { ME = await api("/api/auth/me"); } catch { ME = null; }
-  const who = $("#who");
-  if (ME) { who.textContent = ME.name || ME.username; who.href = "/profile.html"; }
-  else { who.href = loginUrl(); }
   try { COUNTRIES = (await api("/api/taxonomy")).countries; } catch { COUNTRIES = []; }
   try { VIEW = await api(`/api/info/${ROOT}`); }
   catch (e) { $("main").innerHTML = `<p class="msg err">${esc(e.message)}</p>`; return; }

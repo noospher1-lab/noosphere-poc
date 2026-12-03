@@ -221,11 +221,10 @@ $("#continueBtn").onclick = async () => {
   let me = null;
   try { me = await api("/api/auth/me"); } catch (_) {}
   if (!me) {
-    $("#user").textContent = __("не авторизован");
     $("#wrap").innerHTML = __("<div class=\"card\">Нужен аккаунт: <a href=\"/\">войди на главной</a> и возвращайся.</div>");
     return;
   }
-  $("#user").textContent = me.name + (me.dialogue_poi ? __(` · PoI диалога {0}`, me.dialogue_poi) : "");
+  if (me.dialogue_poi) $("#poiBadge").textContent = __("PoI диалога {0}", me.dialogue_poi);
   try { D = await api("/api/dialogue"); } catch (_) { D = null; }
   route();
 })();
