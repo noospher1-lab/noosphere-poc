@@ -81,11 +81,11 @@
   #presence, #poiBadge { font-size: 12px; }
   .hdr-link { background: none; border: 0; padding: 8px 4px; font-size: 14px; }
   .hdr-link:hover { color: #f6deaa; }
-  .pill { min-height: 36px; padding: 0 18px; border-radius: 999px; border: 1.5px solid transparent;
+  header #registerBtn { min-height: 36px; padding: 0 18px; border-radius: 999px; border: 1.5px solid transparent;
     background: linear-gradient(#0a1020, #0a1020) padding-box,
       linear-gradient(90deg, #78acff 0%, #b7c5d4 24%, #f6deaa 50%, #b7c5d4 76%, #78acff 100%) border-box;
     font-family: 'Saira', 'Exo 2', var(--sans); font-size: 14px; letter-spacing: .04em; color: #f6ead0; white-space: nowrap; }
-  .pill:hover { border-color: transparent; color: #fff; box-shadow: 0 0 20px rgba(246,214,160,.34); }
+  header #registerBtn:hover { border-color: transparent; color: #fff; box-shadow: 0 0 20px rgba(246,214,160,.34); }
   header #newTopic { border-radius: 999px; min-height: 36px; padding: 0 16px; }
   #hdrMenu { position: relative; }
   #hdrMenu summary { list-style: none; cursor: pointer; width: 40px; height: 40px; padding: 0 10px;
@@ -99,6 +99,8 @@
   .hdr-pop a:hover, .hdr-pop button:hover { background: var(--panel2); color: #f6deaa; text-decoration: none; }
   .hdr-pop hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
   #registerMenuBtn { display: none; }
+  body:not(.authed) .hdr-pop a[href="/profile.html"] { display: none; }
+  header #tagline { display: none; }   /* вид уже назван переключателем рядом */
   /* Высота считается раскладкой, а не вычитанием константы: шапка теперь
      переносится и её высота непостоянна, а `calc(100% - 49px)` при двух
      строках шапки уводил низ страницы под экран. */
@@ -489,8 +491,17 @@
 
   /* телефон: в шапке вход и меню, регистрация — первым пунктом меню */
   @media (max-width: 700px) {
-    #registerBtn { display: none; }
+    header #registerBtn { display: none; }
     body:not(.authed) #registerMenuBtn { display: block; }
+    /* первый ряд: логотип … язык, вход, меню; второй: виды … «Создать» */
+    header .home { order: 1; margin-right: auto; }
+    header #lang-switch { order: 2; }
+    header #loginBtn { order: 3; }
+    header #hdrMenu { order: 4; }
+    header .spacer { order: 5; flex: 0 0 100%; height: 0; }
+    header #viewSeg { order: 6; margin-right: auto; }
+    header #pointsBadge { order: 7; }
+    header #newTopic { order: 8; }
   }
 
   /* Совсем узкие экраны: убираем то, без чего можно жить, чтобы шапка
@@ -531,7 +542,7 @@
   <span id="lang-switch"></span>
   <span id="user" class="muted"></span>
   <button id="loginBtn" class="hdr-link">Войти</button>
-  <button id="registerBtn" class="pill">Регистрация</button>
+  <button id="registerBtn">Регистрация</button>
   <details id="hdrMenu">
     <summary aria-label="Меню" title="Меню"><span></span><span></span><span></span></summary>
     <div class="hdr-pop">
