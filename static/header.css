@@ -61,3 +61,5 @@ header #tagline { display: none; }   /* вид уже назван перекл�
 @media (max-width: 480px) { header #user { display: none; } }
 /* телефон: во втором ряду рядом с названием страницы вкладу нет места, он есть в кабинете */
 @media (max-width: 700px) { header .here ~ #pointsBadge, header .here ~ #poiBadge { display: none; } }
+/* ноутбук: счётчики уходят раньше, чем меню переносится на второй ряд */
+@media (max-width: 1180px) { #presence, #poiBadge { display: none; } }
