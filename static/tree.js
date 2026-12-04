@@ -302,6 +302,7 @@ async function termsNotice() {
 // Граф открыт только вошедшим: гостю сервер отдаёт эту же страницу с меткой
 // locked, и на ней есть только окно входа (app/main.py, members_only).
 const LOCKED = document.body.classList.contains("locked");
+let LEGEND_OPEN = null;   // «обозначения» над деревом: null — ещё не читали выбор
 
 // Вход и регистрация — два режима одной формы, а не одна форма с полями
 // «при регистрации». Пришедший войти видит два поля и кнопку «Войти»;
@@ -998,15 +999,26 @@ function renderTree() {
     // чем само дерево (Б5 студии 25.09). Раскрыты только при первом визите;
     // дальше человек открывает их сам, и выбор запоминается.
     const box = el("details", "legend-box");
-    let open = null;
-    try { open = localStorage.getItem("noo_legend_open"); } catch (_) {}
-    box.open = open === null ? true : open === "1";
+    if (LEGEND_OPEN === null) {
+      // ключ новый: прежний "noo_legend_open" браузер портил сам — событие toggle
+      // приходит и от раскрытия из кода, и «первый раз» записывался как выбор
+      let saved = null;
+      try {
+        saved = localStorage.getItem("noo_legend");
+        if (saved === null) localStorage.setItem("noo_legend", "0");
+        // кто уже бывал здесь, первый визит прошёл
+        if (saved === null && localStorage.getItem("noo_legend_open") !== null) saved = "0";
+      } catch (_) {}
+      LEGEND_OPEN = saved === null || saved === "1";
+    }
+    box.open = LEGEND_OPEN;
     const sum = el("summary", "legend-key", __("обозначения"));
     box.append(sum, kinds, rels);
     box.addEventListener("toggle", () => {
-      try { localStorage.setItem("noo_legend_open", box.open ? "1" : "0"); } catch (_) {}
+      if (box.open === LEGEND_OPEN) return;        // раскрыли мы сами, а не человек
+      LEGEND_OPEN = box.open;
+      try { localStorage.setItem("noo_legend", box.open ? "1" : "0"); } catch (_) {}
     });
-    if (open === null) { try { localStorage.setItem("noo_legend_open", "0"); } catch (_) {} }
     tree.append(box);
   }
   if (!TOPICS.length) {

@@ -1,0 +1,6 @@
+# graph.noosphere.live — обсуждения для участников закрытого теста.
+# Обход открыт намеренно: запрет обхода скрыл бы от поисковика пометку noindex.
+# Публичный сайт: https://noosphere.live
+User-agent: *
+Allow: /
+Disallow: /api/

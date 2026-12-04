@@ -1320,7 +1320,7 @@ MEMBERS_ONLY = os.environ.get("NOOSPHERE_MEMBERS_ONLY", "1") != "0"
 # под своим ключом (X-Admin-Token) — сессии у админского скрипта нет.
 _OPEN_PREFIXES = ("/api/auth/", "/api/dev/", "/i18n/")
 _OPEN_PATHS = {"/healthz", "/api/config", "/verify.html", "/reset.html",
-               "/tos.html", "/tos.en.html"}
+               "/tos.html", "/tos.en.html", "/robots.txt"}
 _OPEN_ASSETS = (".js", ".css", ".png", ".ico", ".svg", ".webmanifest", ".woff2")
 
 
@@ -1347,7 +1347,8 @@ async def members_only(request: Request, call_next):
         # та же страница, но закрытая: на ней только окно входа. Метка ставится
         # здесь, а не скриптом, чтобы пустое дерево не мелькало.
         page = _index_html().replace("<body>", '<body class="locked">', 1)
-        return HTMLResponse(page, headers={"cache-control": "no-store"})
+        return HTMLResponse(page, headers={"cache-control": "no-store",
+                                           "x-robots-tag": "noindex"})
     # ссылка на узел или раздел: сначала вход, потом ровно то место, куда шли
     back = path + ("?" + request.url.query if request.url.query else "")
     return RedirectResponse("/?login&next=" + quote(back, safe="/"), status_code=303,

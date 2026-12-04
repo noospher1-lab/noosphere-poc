@@ -81,6 +81,7 @@ def test_home_shows_only_the_login_window(client):
     r = client.get("/")
     assert r.status_code == 200 and '<body class="locked">' in r.text
     assert r.headers["cache-control"] == "no-store"
+    assert r.headers["x-robots-tag"] == "noindex"
 
 
 @pytest.mark.parametrize("path", ["/n/5", "/info.html?root=1", "/graph.html", "/u/reader",
@@ -110,7 +111,7 @@ def test_link_preview_does_not_leak_text(client):
 
 
 def test_what_login_itself_needs_is_open(client):
-    for path in ("/healthz", "/api/config", "/verify.html", "/reset.html", "/tos.html",
+    for path in ("/healthz", "/api/config", "/verify.html", "/reset.html", "/tos.html", "/robots.txt",
                  "/tree.js", "/auth.css", "/favicon.ico", "/i18n/catalog.js"):
         assert client.get(path).status_code == 200, path
 
