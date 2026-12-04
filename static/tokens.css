@@ -1,15 +1,18 @@
 /* Общая палитра (Б1 студии 25.09): одна на все экраны, подключается первой.
    Страница переопределяет цвет только если он у неё осознанно другой. */
 :root {
-  --bg: #0e1016;
-  --panel: #161922;
-  --panel2: #1d212c;
-  --line: #272c39;
-  --line2: #333a49;
-  --ivory: #edeef2;
-  --dim: #9aa0b0;
-  --dim2: #828a9c;
-  --bronze: #e0b878;
+  --bg: #03050a;
+  --panel: #0a0f1b;
+  --panel2: #111829;
+  --line: #182136;
+  --line2: #2a3650;
+  --ivory: #eef2f8;
+  --dim: #b0bccd;
+  --dim2: #8592a5;
+  --gold: #f6deaa;      /* метка «проблема», «ослаблено» — не для кнопок и ссылок */
+  --accent: #b4ccf5;    /* ссылка, выбранное, фокус */
+  --eclipse: linear-gradient(90deg, #78acff 0%, #b7c5d4 24%, #f6deaa 50%, #b7c5d4 76%, #78acff 100%);
+  --display: 'Exo 2', 'Inter', system-ui, sans-serif;
   --green: #5fd18f;
   --red: #ec6b66;
   --orange: #e8a04e;

@@ -11,8 +11,8 @@
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--ivory); font-family: var(--sans);
   font-size: 14px; line-height: 1.5; }
-a { color: var(--bronze); text-decoration: none; }
-a:hover { color: #f6deaa; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: #fff; }
 button { font: inherit; }
 main { max-width: 1180px; margin: 0 auto; padding: 22px 16px 60px; }
 h1 { font-size: 26px; line-height: 1.25; margin: 6px 0 6px; font-weight: 650; }
@@ -21,7 +21,7 @@ h2 { font-size: 16px; margin: 0; font-weight: 600; }
 .crumbs .sep { color: var(--dim2); }
 .meta { color: var(--dim); font-size: 13px; }
 .muted { color: var(--dim2); }
-.tag { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+.tag { font-size: 12px; 
   padding: 1px 7px; border-radius: 4px; border: 1px solid var(--line2); color: var(--dim); white-space: nowrap; }
 .tag.refute, .tag.against { color: var(--red); border-color: #6b3634; }
 .tag.undercut { color: var(--orange); border-color: #6a4f2c; }
@@ -61,9 +61,8 @@ h2 { font-size: 16px; margin: 0; font-weight: 600; }
 .btn { min-height: 40px; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line2);
   background: var(--panel2); color: var(--ivory); cursor: pointer; }
 .btn:hover { border-color: var(--dim2); }
-.btn.primary { background: #23446a; border-color: #3a6799; }
 .btn.warn { background: #4a2f1e; border-color: #7a4d2f; }
-.btn.link { background: none; border-color: transparent; color: var(--bronze); padding-inline: 6px; }
+.btn.link { background: none; border-color: transparent; color: var(--accent); padding-inline: 6px; }
 .btn[disabled] { opacity: .5; cursor: default; }
 .msg { margin-top: 10px; color: var(--dim); font-size: 13px; }
 
@@ -108,14 +107,14 @@ h2 { font-size: 16px; margin: 0; font-weight: 600; }
 @media (max-width: 600px) { .err, .mover { grid-template-columns: 1fr; } }
 .caption { color: var(--dim2); font-size: 12.5px; margin-top: 24px; text-align: center; }
 .note { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; color: var(--dim); }
-.act { background: none; border: 0; padding: 0; color: var(--bronze); cursor: pointer; font-size: 12.5px; }
+.act { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font-size: 12.5px; }
 .act:hover { text-decoration: underline; }
 
 /* экран обсуждения */
 .plist { display: grid; gap: 12px; margin-top: 16px; }
 .pcard { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; }
 @media (max-width: 760px) { .pcard { grid-template-columns: 1fr; } }
-.pcard.mine { border-color: #3a6799; }
+.pcard.mine { border-color: var(--accent); }
 .pcard .title { font-size: 16px; font-weight: 600; }
 .pcard .counts { display: flex; gap: 14px; flex-wrap: wrap; color: var(--dim); font-size: 12.5px; margin-top: 6px; }
 .pcard .counts b { color: var(--ivory); font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -146,7 +145,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); }
 /* текст доводов — светлый, ссылка видна по подчёркиванию при наведении (Б10:
    целые абзацы синим читались как меню) */
 .item .text a, .objection a, .flow .via a { color: var(--ivory); }
-.item .text a:hover, .flow .via a:hover { color: #f6deaa; }
+.item .text a:hover, .flow .via a:hover { color: #fff; }
 
 /* цели касания на телефоне — не меньше 44 px (В4 студии 25.09) */
 @media (max-width: 860px) {

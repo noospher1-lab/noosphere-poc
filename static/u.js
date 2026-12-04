@@ -74,7 +74,7 @@ function renderVotes(votes) {
   const a = d.author || {};
   document.title = `${a.name || a.username} — Noosphere`;
 
-  $("#ava").style.background = a.color || "#e0b878";
+  $("#ava").style.background = a.color || "#b4ccf5";
   $("#ava").textContent = (a.name || a.username || "?").trim()[0].toUpperCase();
   $("#name").textContent = a.name || a.username;
   $("#login").textContent = "@" + (a.username || "");

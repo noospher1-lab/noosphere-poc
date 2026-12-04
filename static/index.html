@@ -19,8 +19,8 @@
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ivory);
     font-family: var(--sans); font-size: 15px; line-height: 1.5;
     -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-  a { color: var(--bronze); text-decoration: none; }
-  a:hover { color: #f6deaa; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: #fff; }
 
   /* Шапка ПЕРЕНОСИТСЯ, а не сжимается: на телефоне десяток кнопок в одну
      строку не влезает никогда, и без переноса они уезжали за край экрана
@@ -37,23 +37,23 @@
   }
   input::placeholder, textarea::placeholder { color: var(--dim2); }
   button { cursor: pointer; transition: border-color .12s, background .12s; }
-  button:hover { border-color: var(--bronze); }
-  button.primary { background: #2a2110; border-color: var(--bronze); color: var(--bronze);
+  button:hover { border-color: var(--accent); }
+  button.primary { background: rgba(120,172,255,.12); border-color: var(--accent); color: var(--accent);
     font-weight: 600; }
-  button.primary:hover { background: #342815; }
+  button.primary:hover { background: rgba(120,172,255,.2); }
   button.mini { padding: 3px 9px; font-size: 12px; }
   a.map-btn { display: inline-flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
-    margin-top: 12px; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--bronze);
-    background: #2a2110; color: var(--bronze); font-weight: 600; font-size: 14px;
+    margin-top: 12px; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--accent);
+    background: rgba(120,172,255,.12); color: var(--accent); font-weight: 600; font-size: 14px;
     text-decoration: none; min-height: 40px; }
-  a.map-btn:hover { background: #342815; text-decoration: none; }
+  a.map-btn:hover { background: rgba(120,172,255,.2); text-decoration: none; }
   /* сведения, на которые опирается довод (#с123) */
   .fact-refs { margin: 6px 0 10px; }
   a.fact-ref { display: grid; gap: 3px; padding: 9px 12px; margin-top: 6px; border-radius: 8px;
     border: 1px solid var(--line2); background: rgba(255,255,255,.02); color: var(--ivory);
     text-decoration: none; }
   a.fact-ref:hover { border-color: var(--dim2); text-decoration: none; }
-  .fr-kind { justify-self: start; font-family: var(--mono); font-size: 12px; text-transform: uppercase;
+  .fr-kind { justify-self: start; font-size: 12px;
     letter-spacing: .05em; padding: 0 6px; border-radius: 4px; border: 1px solid var(--line2); color: var(--dim); }
   .fr-kind.norm { color: var(--blue); border-color: #2c4a66; }
   .fr-kind.experience { color: var(--teal); border-color: #2c5a55; }
@@ -67,7 +67,7 @@
   button.fp-item { text-align: left; background: none; border: 1px solid var(--line); border-radius: 6px;
     padding: 6px 8px; color: var(--ivory); cursor: pointer; min-height: 40px; }
   button.fp-item:hover { border-color: var(--dim2); }
-  :focus-visible { outline: 2px solid var(--bronze); outline-offset: 1px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
   /* Высота считается раскладкой, а не вычитанием константы: шапка теперь
      переносится и её высота непостоянна, а `calc(100% - 49px)` при двух
@@ -86,13 +86,13 @@
         border: 1px solid var(--line); border-radius: 99px; padding: 0 7px;
         line-height: 17px; flex: 0 0 auto; }
   .ws:hover { border-color: var(--red); color: var(--red); }
-  .ws.keep { color: var(--bronze); border-color: var(--bronze); padding: 0 9px; }
-  .ws.keep:hover { background: #2a2110; }
-  .row.preview { border-left: 2px solid var(--bronze); background: rgba(224,184,120,.05); }
+  .ws.keep { color: var(--accent); border-color: var(--accent); padding: 0 9px; }
+  .ws.keep:hover { background: rgba(120,172,255,.12); }
+  .row.preview { border-left: 2px solid var(--accent); background: rgba(120,172,255,.05); }
   .row { display: flex; align-items: flex-start; gap: 7px; padding: 4px 7px;
     border-radius: 6px; cursor: pointer; line-height: 1.45; }
   .row:hover { background: var(--panel2); }
-  .row.sel { background: #241d0f; outline: 1px solid var(--bronze); }
+  .row.sel { background: rgba(120,172,255,.1); outline: 1px solid var(--accent); }
   .tw { width: 13px; flex: none; color: var(--dim2); text-align: center; user-select: none; }
   /* метка посевного довода: тише имени автора, но читаемая */
   .seedtag { flex: none; font-size: 12px; letter-spacing: .04em; padding: 0 5px;
@@ -108,11 +108,11 @@
   /* пересказ: тезис родителя своими словами — ни за, ни против, поэтому тихий цвет */
   .rel.restate { color: var(--dim); border: 1px solid var(--line2); }
   .rel.question{ color: var(--violet);border: 1px solid var(--violet); }
-  .rel.root    { color: var(--bronze);border: 1px solid var(--bronze); }
+  .rel.root    { color: var(--gold);border: 1px solid var(--gold); }
   /* виды корня, кроме проблемы: у каждого свой цвет, иначе предложение и
      вопрос сверху выглядят одинаково — ровно та беда, из-за которой выбор
      вида когда-то и убрали */
-  .rel.problem { color: var(--bronze);border: 1px solid var(--bronze); }
+  .rel.problem { color: var(--gold);border: 1px solid var(--gold); }
   .rel.proposal    { color: var(--green); border: 1px solid var(--green); }
   .rel.exploration { color: var(--dim);   border: 1px solid var(--line2); }
   .rel.argument    { color: var(--dim2); border: 1px solid var(--line2); }
@@ -165,10 +165,10 @@
     flex: 0 0 auto; }
 
   /* contextual hints (toggle in header) */
-  .hint { background: rgba(224,184,120,.08); border: 1px solid rgba(224,184,120,.32);
-    color: #ecd8b0; border-radius: 8px; padding: 9px 12px; font-size: 12.5px;
+  .hint { background: rgba(120,172,255,.08); border: 1px solid rgba(120,172,255,.32);
+    color: var(--ivory); border-radius: 8px; padding: 9px 12px; font-size: 12.5px;
     line-height: 1.55; margin: 10px 0; }
-  .hint b { color: var(--bronze); }
+  .hint b { color: var(--accent); }
   .hint code { font-family: var(--mono); font-size: 12px; color: var(--ivory); }
 
   /* "how it works" guide shown in the empty detail panel */
@@ -177,7 +177,7 @@
   .guide .lead { color: var(--dim); margin: 0 0 18px; }
   .guide .step { display: flex; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
   .guide .step .n { flex: none; width: 26px; height: 26px; border-radius: 50%;
-    border: 1px solid var(--bronze); color: var(--bronze); font-family: var(--mono);
+    border: 1px solid var(--accent); color: var(--accent); font-family: var(--mono);
     font-size: 12px; display: flex; align-items: center; justify-content: center; }
   .guide .step .b { color: var(--ivory); font-weight: 600; }
   .guide .step > div:last-child { min-width: 0; overflow-wrap: anywhere; }
@@ -192,10 +192,10 @@
      полоска с рамкой и отступами. */
   #termsBar[hidden] { display: none; }
   #termsBar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
-    padding: 9px 18px; background: rgba(224,184,120,.10);
-    border-bottom: 1px solid rgba(224,184,120,.34); font-size: 13px; }
-  #termsBar b { color: var(--bronze); }
-  #termsBar a { color: var(--bronze); }
+    padding: 9px 18px; background: rgba(120,172,255,.10);
+    border-bottom: 1px solid rgba(120,172,255,.34); font-size: 13px; }
+  #termsBar b { color: var(--accent); }
+  #termsBar a { color: var(--accent); }
   #termsBar .spacer { flex: 1 1 auto; }
 
   /* empty-state / invitation blocks */
@@ -217,8 +217,8 @@
   .crit { display: grid; grid-template-columns: 150px 1fr 34px; gap: 7px 12px;
     align-items: center; margin-top: 10px; }
   .bar { height: 7px; background: var(--panel2); border-radius: 4px; overflow: hidden; }
-  .bar > span { display: block; height: 100%; background: var(--bronze); }
-  .section-title { color: var(--dim2); letter-spacing: .06em; text-transform: uppercase;
+  .bar > span { display: block; height: 100%; background: var(--accent); }
+  .section-title { color: var(--dim2); letter-spacing: .06em;
     font-size: 12px; font-weight: 600; margin: 2px 0 10px; }
   .meta-poi { font-size: 12px; margin-top: 3px; }
   /* ИИ-компаньон: разговор о черновике до публикации. Реплики различаются
@@ -227,9 +227,9 @@
   .companion-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
   .companion-log { max-height: 320px; overflow-y: auto; margin-bottom: 8px; }
   .cmsg { margin-bottom: 10px; line-height: 1.55; font-size: 13.5px; }
-  .cmsg .who { font-family: var(--mono); font-size: 12px; letter-spacing: .08em;
-    text-transform: uppercase; margin-bottom: 2px; }
-  .cmsg.companion .who { color: var(--bronze); }
+  .cmsg .who { font-size: 12px; 
+ margin-bottom: 2px; }
+  .cmsg.companion .who { color: var(--accent); }
   .cmsg.author { padding-left: 14px; border-left: 2px solid var(--line2); }
   .cmsg.author .who { color: var(--dim2); }
   .csuggest { border: 1px dashed var(--line2); border-radius: 8px; padding: 9px 11px;
@@ -245,7 +245,7 @@
   .rtag { color: var(--dim2); font-size: 12px; margin-left: 6px; }
   /* Примечания автора — единственное, что прирастает к зафиксированному тексту */
   .addenda { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
-  .addendum { border-left: 2px solid var(--bronze); padding: 2px 0 2px 10px;
+  .addendum { border-left: 2px solid var(--accent); padding: 2px 0 2px 10px;
     margin-bottom: 9px; font-size: 13.5px; line-height: 1.55; }
   .addendum .muted { font-size: 12px; margin-top: 2px; }
   .buckets { display: flex; gap: 2px; align-items: flex-end; height: 26px; margin-top: 4px; }
@@ -268,7 +268,7 @@
   .modal-card { width: 340px; display: flex; flex-direction: column; gap: 9px; }
   .modal-card input { width: 100%; }
   .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
-    background: var(--panel); border: 1px solid var(--bronze); color: var(--bronze);
+    background: var(--panel); border: 1px solid var(--accent); color: var(--accent);
     padding: 9px 16px; border-radius: 8px; opacity: 0; transition: opacity .3s;
     pointer-events: none; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
   .toast.show { opacity: 1; }
@@ -302,7 +302,7 @@
     font-weight: 600; letter-spacing: .02em; }
   .oc.success  { color: var(--green);  border: 1px solid var(--green); }
   .oc.partial  { color: var(--orange); border: 1px solid var(--orange); }
-  .oc.mixed    { color: var(--bronze); border: 1px solid var(--bronze); }
+  .oc.mixed    { color: var(--gold); border: 1px solid var(--gold); }
   .oc.failure  { color: var(--red);    border: 1px solid var(--red); }
   .oc.unclear  { color: var(--dim);    border: 1px solid var(--line2); }
   .attr { border-left: 2px solid var(--violet); padding: 6px 0 6px 10px; margin: 8px 0; }
@@ -313,33 +313,33 @@
   .plink:last-of-type { border-bottom: none; }
   .pl-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .pl-title { flex: 1 1 auto; min-width: 0; color: var(--ivory); cursor: pointer; }
-  .pl-title:hover { color: #f6deaa; }
+  .pl-title:hover { color: #fff; }
   .pl-meta { color: var(--dim2); font-size: 12px; margin-top: 3px; }
   .pl-meta .q { color: var(--dim); }
   .chain { margin-top: 8px; font-size: 12.5px; color: var(--dim); }
   .chain .t { color: var(--ivory); cursor: pointer; margin-right: 10px; }
-  .chain .t:hover { color: #f6deaa; }
+  .chain .t:hover { color: #fff; }
   .chain .t.cyc { color: var(--orange); }
   /* выбор в разборе: сойтись к существующей причине или завести новую */
   .causebox { margin-top: 8px; }
   .causebox .d { display: flex; align-items: center; gap: 6px; padding: 5px 9px;
     margin-top: 5px; border-radius: 7px; border: 1px solid var(--line2);
     background: var(--panel2); cursor: pointer; }
-  .causebox .d.on { border-color: var(--bronze); }
+  .causebox .d.on { border-color: var(--gold); }
   .causebox .d .t { color: var(--ivory); font-weight: 500; white-space: nowrap; }
   .causebox .d .m { color: var(--dim2); font-size: 12px; }
   .causebox .d input { flex: 1 1 auto; min-width: 0; }
   /* связи проблем в списке дерева: «↑ причина» / «↓ порождает» */
   .plinks { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 2px; }
   .plinks .pl { font-size: 12px; color: var(--dim2); cursor: pointer; }
-  .plinks .pl.up { color: var(--bronze); }
-  .plinks .pl:hover { color: #f6deaa; }
+  .plinks .pl.up { color: var(--gold); }
+  .plinks .pl:hover { color: #fff; }
 
   /* принадлежность узла нескольким проблемам */
   .belong { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
   .belong .b { font-size: 12px; padding: 1px 9px; border-radius: 99px;
     border: 1px solid var(--line2); color: var(--dim); cursor: pointer; }
-  .belong .b.home { color: var(--bronze); border-color: var(--bronze); cursor: default; }
+  .belong .b.home { color: var(--accent); border-color: var(--accent); cursor: default; }
   .belong .b:hover:not(.home) { border-color: var(--blue); color: var(--blue); }
 
   /* ответ на фрагмент: всплывающее меню действий + чип «в ответ на …» */
@@ -347,7 +347,7 @@
   /* уступка — второе действие ответа, поэтому пунктир: рядом с видом связи, не вместо */
   .rel.concede { color: var(--dim2); border: 1px dashed var(--dim2); margin-left: 4px; }
   /* история мнений: своя отметка на кнопке и смены стороны под счётчиками */
-  button.mini.on { border-color: var(--bronze); color: var(--ivory); }
+  button.mini.on { border-color: var(--accent); color: var(--ivory); }
   .ophist { margin-top: 10px; font-size: 13px; color: var(--ivory); }
   .ophist .oph-line + .oph-line { margin-top: 6px; }
   .ophist .oph-why { color: var(--dim); margin: 2px 0 0 12px; }
@@ -364,7 +364,7 @@
   .dstat { padding: 0 6px; border-radius: 4px; border: 1px solid currentColor; font-size: 12px; margin-left: 4px; }
   .dstat.untested { color: var(--dim2); }
   .dstat.holds    { color: var(--green); }
-  .dstat.weakened { color: var(--bronze); }
+  .dstat.weakened { color: var(--gold); }
   .dstat.shaken   { color: var(--red); }
   .conceded { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; }
   .conceded > div + div { margin-top: 4px; }

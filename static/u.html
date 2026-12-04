@@ -19,18 +19,18 @@
   html,body { margin:0; background:var(--bg); color:var(--ivory);
     font-family:var(--sans); font-size:15px; line-height:1.5;
     -webkit-font-smoothing:antialiased; }
-  a { color: var(--bronze); text-decoration: none; }
-  a:hover { color: #f6deaa; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: #fff; }
   #wrap { max-width:720px; margin:0 auto; padding:22px 16px 60px; }
   .muted { color:var(--dim); }
   .card { background:var(--panel); border:1px solid var(--line); border-radius:10px;
     padding:16px 18px; margin:13px 0; }
-  .section-title { color:var(--dim2); letter-spacing:.06em; text-transform:uppercase;
+  .section-title { color:var(--dim2); letter-spacing:.06em;
     font-size:10.5px; font-weight:600; margin-bottom:11px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px; }
   .stat .v { font-family:var(--mono); font-size:21px; font-weight:600; }
   .stat .k { color:var(--dim2); font-size:12px; margin-top:2px; }
-  .stat .v.bronze { color:var(--bronze); }
+  .stat .v.bronze { color:var(--accent); }
   .note { color:var(--dim2); font-size:13px; line-height:1.6; }
   .err { background:rgba(236,107,102,.1); border:1px solid rgba(236,107,102,.35);
     color:#ffb3b0; padding:11px 14px; border-radius:8px; margin:14px 0; }
@@ -43,7 +43,7 @@
     font-family:var(--mono); font-weight:600; font-size:19px; color:#0e1016; }
   .who h1 { font-size:22px; font-weight:600; margin:0; }
   .who .login { font-family:var(--mono); color:var(--dim2); font-size:13px; }
-  .me-badge { font-size:12px; color:var(--bronze); border:1px solid var(--line2);
+  .me-badge { font-size:12px; color:var(--accent); border:1px solid var(--line2);
     border-radius:20px; padding:3px 10px; }
 
   /* вклады */
@@ -55,7 +55,7 @@
     display:flex; gap:9px; flex-wrap:wrap; margin-bottom:3px; }
   .contrib .txt { color:var(--ivory); font-size:14px; line-height:1.55;
     white-space:pre-wrap; overflow-wrap:anywhere; }
-  .poi { color:var(--bronze); }
+  .poi { color:var(--accent); }
 
   /* голоса */
   .vote { border-top:1px solid var(--line); padding:11px 0; }

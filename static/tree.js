@@ -2281,7 +2281,7 @@ function renderReview(hint, rev, { root, onSend, onSwitch, onSupport, onSplit,
   hint.innerHTML = "";
   hint.style.display = "";
   hint.className = "card";
-  hint.style.borderColor = "var(--bronze)";
+  hint.style.borderColor = "var(--accent)";
   hint.appendChild(el("div", "section-title", __("ИИ-компаньон — разбор перед публикацией")));
   appendHint(hint, __("Опубликованный текст правится <b>только здесь</b>: после отправки он неизменен. Возражай компаньону, спрашивай его — он для этого."));
 

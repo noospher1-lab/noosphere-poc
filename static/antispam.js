@@ -74,7 +74,7 @@
       border: 1px solid var(--line2, #333a49); background: transparent;
       color: var(--muted, #9aa3b5); cursor: pointer; white-space: nowrap; }
     .antispam-btn:hover { color: var(--text, #e8ebf2); }
-    .antispam-btn.is-off { border-color: #b8893c; color: #d8af6e; }
+    .antispam-btn.is-off { border-color: var(--accent); color: var(--accent); }
     .spam-tag { display: inline-block; font-size: 11px; line-height: 1.4; padding: 0 6px;
       margin-left: 6px; border-radius: 4px; background: rgba(226, 91, 86, .15);
       color: #e8837f; border: 1px solid rgba(226, 91, 86, .4); vertical-align: middle; }
