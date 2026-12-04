@@ -1,0 +1,84 @@
+/* Окно входа и всё, что с ним связано: вход, регистрация, восстановление,
+   «проверьте почту», страницы из писем (verify.html, reset.html). Тот же вид у
+   окна на noosphere.live (auth.js и site.css в репозитории сайта).
+   Цвет — из знака: голубой → серебро → светлое золото, без бронзы. */
+#authModal, body.auth-page {
+  --eclipse: linear-gradient(90deg, #78acff 0%, #b7c5d4 24%, #f6deaa 50%, #b7c5d4 76%, #78acff 100%);
+  --a-text: #eef2f8; --a-body: #b9c4d3; --a-muted: #8592a5; --a-blue: #78acff;
+  --a-display: 'Exo 2', var(--sans);
+}
+#authModal { background: rgba(3,5,10,.74); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); padding: 16px; z-index: 200; }
+#authModal .modal-card {
+  width: 100%; max-width: 420px; max-height: calc(100dvh - 32px); overflow: auto; margin: 0;
+  padding: 32px; gap: 12px; border: 1px solid rgba(150,185,240,.18); border-radius: 20px;
+  background: #080d18; box-shadow: 0 24px 80px rgba(0,0,0,.6); color: var(--a-body); font-size: 15px; line-height: 1.55;
+}
+#authModal .section-title, .auth-page h1 {
+  margin: 0 0 4px; font-family: var(--a-display); font-weight: 400; font-size: 28px; line-height: 1.2;
+  letter-spacing: 0; text-transform: none; color: var(--a-text);
+}
+#authGate { display: none; margin: 0 0 6px; }
+body.locked #authGate { display: block; }
+
+#authModal input:not([type=checkbox]), .auth-page input {
+  width: 100%; min-height: 50px; margin: 0; padding: 0 16px; border-radius: 12px;
+  border: 1px solid rgba(150,185,240,.18); background: rgba(120,172,255,.06);
+  color: var(--a-text); font-family: var(--sans); font-size: 16px; transition: border-color .2s, background .2s;
+}
+#authModal input::placeholder, .auth-page input::placeholder { color: var(--a-muted); }
+#authModal input:not([type=checkbox]):focus, .auth-page input:focus { outline: none; border-color: var(--a-blue); background: rgba(120,172,255,.1); }
+#authModal input[type=checkbox] { flex: none; width: 18px !important; height: 18px; margin: 2px 0 0; accent-color: var(--a-blue); }
+
+#authAnonNote { padding: 14px 16px; border-radius: 12px; background: rgba(120,172,255,.07); font-size: 14px; line-height: 1.5; }
+#authAnonNote strong { display: block; margin-bottom: 4px; font-weight: 500; color: var(--a-text); }
+#authAnonNote span { display: block; }
+#authAnonNote span + span { margin-top: 6px; }
+#authTermsLine { gap: 10px; align-items: flex-start; font-size: 14px; color: var(--a-body); }
+#authCaptcha:empty { display: none; }
+
+#authModal .actions { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 0; }
+#authModal .actions button, .auth-page button {
+  width: 100%; min-height: 50px; margin: 0; padding: 0 24px; border-radius: 999px; border: 1.5px solid transparent;
+  background: none; font-family: var(--a-display); font-size: 17px; font-weight: 400; letter-spacing: .03em;
+  color: var(--a-muted); cursor: pointer; transition: color .25s, box-shadow .3s;
+}
+#authModal .actions button:hover { color: var(--a-text); }
+#authModal .actions button.primary, .auth-page button {
+  background: linear-gradient(#0a1020, #0a1020) padding-box, var(--eclipse) border-box;
+  color: var(--a-text); box-shadow: 0 0 26px rgba(150,185,240,.16);
+}
+#authModal .actions button.primary:hover, .auth-page button:hover { color: #fff; box-shadow: 0 0 40px rgba(150,185,240,.36); }
+#authModal button:disabled, .auth-page button:disabled { opacity: .5; cursor: default; }
+#authModal button:focus-visible, #authModal a:focus-visible, .auth-page button:focus-visible { outline: 2px solid var(--a-blue); outline-offset: 3px; }
+
+#authModal a, .auth-page a { color: var(--a-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgba(120,172,255,.55); }
+#authModal a:hover, .auth-page a:hover { color: #fff; text-decoration-color: currentColor; }
+#forgotLine, #authSwitchLine, #resendLine { text-align: center; }
+#forgotLine a, #authSwitchLine a, #resendLine a { font-size: 15px !important; }
+#authModal .muted { color: var(--a-body); font-size: 15px !important; }
+#authErr { text-align: center; color: #ffc2bd !important; }
+#authErr:empty { display: none; }
+
+/* граф закрыт для невошедших: на странице только знак, язык и это окно */
+html:has(body.locked), html:has(body.auth-page) { background: #03050a; }
+body.locked { height: auto; min-height: 100dvh; background: radial-gradient(ellipse 90% 60% at 50% 0%, rgba(20,32,58,.55), transparent 70%), #03050a; }
+body.locked #wrap, body.locked #mapView, body.locked #termsBar { display: none !important; }
+body.locked header { background: none; border: 0; }
+body.locked header > :not(.home):not(.spacer):not(#lang-switch) { display: none !important; }
+body.locked #authModal { position: static; flex: 1; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.locked #authModal .modal-card { max-height: none; }
+body.locked #authCancel { display: none; }
+
+/* страницы из писем */
+body.auth-page { min-height: 100vh; background: radial-gradient(ellipse 90% 60% at 50% 0%, rgba(20,32,58,.55), transparent 70%), #03050a; color: var(--a-body); font-family: var(--sans); font-size: 16px; line-height: 1.6; margin: 0; }
+.auth-page * { box-sizing: border-box; }
+.auth-page #wrap { max-width: 420px; margin: 0 auto; padding: 14svh 20px 40px; }
+.auth-page .lead { margin: 0 0 22px; }
+.auth-page input { margin-bottom: 12px; }
+.auth-page button { margin-top: 8px; }
+.auth-page .msg { margin: 16px 0; padding: 14px 16px; border-radius: 12px; font-size: 15px; background: rgba(120,172,255,.08); color: var(--a-text); }
+.auth-page .msg.err { background: rgba(236,107,102,.1); color: #ffc2bd; }
+.auth-page .hidden { display: none; }
+.auth-page .foot { margin-top: 28px; font-size: 15px; }
+
+@media (max-width: 480px) { #authModal .modal-card { padding: 26px 20px; } }

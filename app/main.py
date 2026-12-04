@@ -28,10 +28,12 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
-from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
+from fastapi.responses import (FileResponse, HTMLResponse, JSONResponse,
+                               RedirectResponse, StreamingResponse)
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from pathlib import Path
+from urllib.parse import quote
 
 from . import i18n
 from . import (alignment, antiabuse, auth, db, spam, dialectic, graphview, schemes,
@@ -545,8 +547,8 @@ async def current_author(request: Request):
 async def optional_author(request: Request):
     """Автор, если вошёл, иначе None — без 401.
 
-    Чтение остаётся публичным (режим наблюдателя), но вошедшему стоит показать
-    то, что касается лично его: например, сколько осталось времени, чтобы снять
+    Нужен маршрутам, которые открыты и без входа (при NOOSPHERE_MEMBERS_ONLY=0 —
+    всё чтение): вошедшему стоит показать то, что касается лично его: например, сколько осталось времени, чтобы снять
     собственное высказывание.
     """
     token = request.cookies.get(SESSION_COOKIE)
@@ -1306,6 +1308,81 @@ async def spam_mode(request: Request, call_next):
                 pass
         spam.mode.set((hide, viewer))
     return await call_next(request)
+
+
+# ГРАФ ТОЛЬКО ДЛЯ ВОШЕДШИХ (Alex, 04.12.2026: «граф закрой от посетителей,
+# которые не залогинились»). Закрыто всё, кроме перечисленного ниже: новый
+# маршрут закрыт сам собой, и забыть про него нельзя. NOOSPHERE_MEMBERS_ONLY=0
+# возвращает открытое чтение (так идут тесты, написанные до этого решения).
+MEMBERS_ONLY = os.environ.get("NOOSPHERE_MEMBERS_ONLY", "1") != "0"
+
+# без входа: проба хостинга, флаги стенда, сам вход, переводы. /api/dev/ стоит
+# под своим ключом (X-Admin-Token) — сессии у админского скрипта нет.
+_OPEN_PREFIXES = ("/api/auth/", "/api/dev/", "/i18n/")
+_OPEN_PATHS = {"/healthz", "/api/config", "/verify.html", "/reset.html",
+               "/tos.html", "/tos.en.html", "/tos.uk.html"}
+_OPEN_ASSETS = (".js", ".css", ".png", ".ico", ".svg", ".webmanifest", ".woff2")
+
+
+def _open_without_login(path: str) -> bool:
+    if path in _OPEN_PATHS or path.startswith(_OPEN_PREFIXES):
+        return True
+    # оформление и скрипты: текстов участников в них нет. Только файлы из корня
+    # static/ — «/api/что-то.js» под это правило не попадает
+    return path.count("/") == 1 and path.endswith(_OPEN_ASSETS)
+
+
+@app.middleware("http")
+async def members_only(request: Request, call_next):
+    path = request.scope["path"]
+    if not MEMBERS_ONLY or _open_without_login(path):
+        return await call_next(request)
+    if await optional_author(request) is not None:
+        return await call_next(request)
+    if path.startswith("/api/"):
+        src = "требуется вход"
+        return JSONResponse({"detail": i18n.tr(i18n.request_lang(request), src),
+                             "source": src}, status_code=401)
+    if path in ("/", "/index.html"):
+        # та же страница, но закрытая: на ней только окно входа. Метка ставится
+        # здесь, а не скриптом, чтобы пустое дерево не мелькало.
+        page = _index_html().replace("<body>", '<body class="locked">', 1)
+        return HTMLResponse(page, headers={"cache-control": "no-store"})
+    # ссылка на узел или раздел: сначала вход, потом ровно то место, куда шли
+    back = path + ("?" + request.url.query if request.url.query else "")
+    return RedirectResponse("/?login&next=" + quote(back, safe="/"), status_code=303,
+                            headers={"cache-control": "no-store"})
+
+
+# ВХОД С САЙТА noosphere.live: окно открывается там, где человек нажал кнопку,
+# и в граф он попадает уже вошедшим. Чужим адресам и остальным маршрутам
+# междоменный доступ не даётся.
+SITE_ORIGINS = {o.strip() for o in os.environ.get(
+    "NOOSPHERE_SITE_ORIGINS",
+    "https://noosphere.live,https://www.noosphere.live").split(",") if o.strip()}
+_SITE_PATHS = {"/api/config", "/api/auth/me", "/api/auth/login", "/api/auth/register",
+               "/api/auth/forgot", "/api/auth/verify/resend"}
+
+
+@app.middleware("http")
+async def site_login(request: Request, call_next):
+    if request.scope["path"] not in _SITE_PATHS:
+        return await call_next(request)
+    origin = request.headers.get("origin")
+    ours = origin in SITE_ORIGINS
+    if request.method == "OPTIONS" and ours:
+        response = Response(status_code=204, headers={
+            "Access-Control-Allow-Methods": "GET, POST",
+            "Access-Control-Allow-Headers": "content-type, accept-language",
+            "Access-Control-Max-Age": "600"})
+    else:
+        response = await call_next(request)
+    if ours:
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Access-Control-Allow-Credentials"] = "true"
+    response.headers["Vary"] = ", ".join(
+        v for v in (response.headers.get("vary"), "Origin") if v)
+    return response
 
 
 @app.middleware("http")

@@ -299,6 +299,10 @@ async function termsNotice() {
   trackHeaderHeight();          // полоса меняет высоту шапки — пересчитать
 }
 
+// Граф открыт только вошедшим: гостю сервер отдаёт эту же страницу с меткой
+// locked, и на ней есть только окно входа (app/main.py, members_only).
+const LOCKED = document.body.classList.contains("locked");
+
 // Вход и регистрация — два режима одной формы, а не одна форма с полями
 // «при регистрации». Пришедший войти видит два поля и кнопку «Войти»;
 // пришедший заводить аккаунт — пять полей, согласие и «Создать аккаунт».
@@ -455,6 +459,7 @@ async function doAuthOnce(path) {
     }
     ME = out;
     if (AUTH_NEXT) { location.href = AUTH_NEXT; return; }
+    if (LOCKED) { location.reload(); return; }   // теперь сервер отдаст граф
     renderAuthUI();
     closeAuth();
     // Вход ничего не перезагружает, а бейдж вклада читается один раз на
@@ -534,9 +539,7 @@ async function resendVerification(username, password, btn) {
 
 async function doLogout() {
   await api("/api/auth/logout", { method: "POST" });
-  ME = null;
-  renderAuthUI();
-  toast(__("вышел"));
+  location.href = "/";          // без входа читать нельзя — сервер покажет окно входа
 }
 
 // Дерево — рабочий экран, а не каталог всего: показываются темы, которые
@@ -4150,6 +4153,7 @@ $("#authPass").addEventListener("keydown", (e) => {
   doAuth(AUTH_MODE === "register" ? "/api/auth/register" : "/api/auth/login");
 });
 (async function boot() {
+  if (LOCKED) { openAuth(null, AUTH_INTENT); return; }
   try {
     updateHintsBtn();
     renderEmptyDetail();

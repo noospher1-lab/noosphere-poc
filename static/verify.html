@@ -9,33 +9,15 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="theme-color" content="#03050a" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Saira:wght@400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Saira:wght@400&family=Exo+2:wght@400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/tokens.css" />
 <link rel="stylesheet" href="/brand.css" />
-<style>
-  * { box-sizing:border-box; }
-  html,body { margin:0; background:var(--bg); color:var(--ivory);
-    font-family:var(--sans); font-size:15px; line-height:1.5; }
-  a { color: var(--bronze); text-decoration: none; }
-  #wrap { max-width:420px; margin:0 auto; padding:12svh 18px; }
-  h1 { font-size:20px; font-weight:600; margin:0 0 6px; }
-  p.lead { color:var(--dim); margin:0 0 18px; }
-  button { width:100%; padding:12px; margin-top:10px; border-radius:8px;
-    border:1px solid var(--bronze); background:#2a2110; color:var(--bronze);
-    font-weight:600; font-size:15px; cursor:pointer; }
-  button:hover { background:#342815; }
-  button:disabled { opacity:.5; cursor:default; }
-  .msg { padding:11px 14px; border-radius:8px; margin:14px 0; font-size:14px; }
-  .msg.err { background:rgba(236,107,102,.1); border:1px solid rgba(236,107,102,.35); color:#ffb3b0; }
-  .msg.ok { background:rgba(95,209,143,.1); border:1px solid rgba(95,209,143,.35); color:#9ae7bd; }
-  .hidden { display:none; }
-  .foot { margin-top:20px; color:var(--dim2); font-size:13px; }
-</style>
+<link rel="stylesheet" href="/auth.css" />
 <script src="/safe.js"></script>
 <script src="/i18n/catalog.js"></script>
 <script src="/i18n.js"></script>
 </head>
-<body>
+<body class="auth-page">
 <div id="wrap">
   <div class="word"><canvas class="brand-mark" width="96" height="96" aria-hidden="true"></canvas><span class="header-word">Noosphere</span></div>
 
