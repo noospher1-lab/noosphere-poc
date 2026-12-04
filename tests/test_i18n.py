@@ -144,12 +144,26 @@ def test_catalog_js_carries_the_language_catalog(client):
 @pytest.mark.parametrize("al,marker", [
     ("ru", "Условия участия в закрытом тесте"),
     ("en", "Terms of participation in the closed test"),
-    ("uk", "Умови участі в закритому тесті"),
+    ("uk", "Terms of participation in the closed test"),   # украинский текст в запасе
     ("de", "Terms of participation in the closed test"),   # нет языка — по умолчанию
 ])
 def test_terms_are_served_in_the_reader_language(client, al, marker):
     r = client.get("/tos.html", headers={"Accept-Language": al})
     assert r.status_code == 200 and marker in r.text
+
+
+@pytest.mark.parametrize("lang,marker", [
+    ("ru", "Условия участия в закрытом тесте"),
+    ("en", "Terms of participation in the closed test"),
+])
+def test_terms_follow_the_page_they_were_opened_from(client, lang, marker):
+    """Со страницы сайта на русском открывается русский текст, даже если в графе
+    когда-то выбрали другой язык (04.12.2026: всегда открывался украинский)."""
+    client.cookies.set("noo_lang", "uk")
+    try:
+        assert marker in client.get(f"/tos.html?lang={lang}").text
+    finally:
+        client.cookies.clear()
 
 
 # ------------------------------------------------------------ каталоги

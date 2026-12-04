@@ -1,0 +1,28 @@
+/* Условия участия (tos.html, tos.en.html): тот же вид, что у noosphere.live. */
+html, body { margin: 0; background: #03050a; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 24px; }
+body { background: radial-gradient(ellipse 90% 600px at 50% 0, rgba(20,32,58,.55), transparent 70%), #03050a; color: #b9c4d3; font-family: var(--sans); font-size: 17px; line-height: 1.65; }
+#wrap { max-width: 720px; margin: 0 auto; padding: 24px 20px 80px; }
+.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 56px; }
+.top .word { margin: 0; }
+.langs { display: flex; gap: 4px; }
+.langs a, .langs span { min-width: 44px; padding: 10px; text-align: center; font-size: 15px; color: #8592a5; text-decoration: none; }
+.langs span { color: #eef2f8; }
+h1, h2 { font-family: 'Exo 2', var(--sans); font-weight: 400; color: #eef2f8; line-height: 1.25; }
+h1 { margin: 0 0 14px; font-size: clamp(28px, 5vw, 40px); }
+h2 { margin: 48px 0 12px; font-size: 24px; }
+h2 .num { margin-right: 12px; color: #78acff; }
+p { margin: 0 0 14px; }
+ul { margin: 0 0 14px; padding-left: 22px; }
+li { margin-bottom: 8px; }
+li::marker { color: #78acff; }
+strong { color: #eef2f8; font-weight: 500; }
+a { color: #eef2f8; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgba(120,172,255,.55); }
+a:hover { color: #fff; text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid #78acff; outline-offset: 3px; }
+.date { margin-bottom: 32px; font-size: 15px; color: #8592a5; }
+.callout { margin: 24px 0; padding: 20px 22px; border-radius: 16px; background: rgba(120,172,255,.07); }
+.callout.warn { background: rgba(236,107,102,.1); }
+.callout p:last-child { margin-bottom: 0; }
+.foot { margin-top: 56px; font-size: 15px; color: #8592a5; }

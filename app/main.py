@@ -1320,7 +1320,7 @@ MEMBERS_ONLY = os.environ.get("NOOSPHERE_MEMBERS_ONLY", "1") != "0"
 # под своим ключом (X-Admin-Token) — сессии у админского скрипта нет.
 _OPEN_PREFIXES = ("/api/auth/", "/api/dev/", "/i18n/")
 _OPEN_PATHS = {"/healthz", "/api/config", "/verify.html", "/reset.html",
-               "/tos.html", "/tos.en.html", "/tos.uk.html"}
+               "/tos.html", "/tos.en.html"}
 _OPEN_ASSETS = (".js", ".css", ".png", ".ico", ".svg", ".webmanifest", ".woff2")
 
 

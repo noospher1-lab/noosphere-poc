@@ -283,11 +283,16 @@ def install(app, static_dir: Path | None = None) -> None:
         return catalog(lang, section) if lang != config()["source"] else {}
 
     # Длинные документы переводятся целиком, файлом рядом: tos.en.html.
-    # Нет файла на этом языке — отдаётся исходный.
+    # Нет файла на этом языке — запасной язык, затем исходный. Украинский текст
+    # условий лежит в запасе (locales/reserve/tos.uk.html, Alex 04.12.2026).
     for doc in ("tos.html",):
         def _make(name):
             async def _doc(request: Request):
-                lang = request_lang(request)
+                # Язык в ссылке сильнее куки: документ открывают со страницы на
+                # этом языке (окно входа noosphere.live), а кука могла остаться
+                # от другого выбора в графе.
+                asked = request.query_params.get("lang")
+                lang = asked if asked in codes() else request_lang(request)
                 stem, ext = name.rsplit(".", 1)
                 for code in chain(lang):
                     p = static / f"{stem}.{code}.{ext}"
